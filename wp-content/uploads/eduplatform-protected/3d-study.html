@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MasterGanitWala — Human Body Explorer</title>
+<meta name="description" content="Interactive Grade 10 human body systems lesson">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --sky:#74c8ea;
+  --sky-deep:#4fb3d9;
+  --logo-pink:#fbdcec;
+  --magenta:#e6178f;
+  --pink-light:#ef8fc0;
+  --mint:#d7f2d3;
+  --mint-deep:#bfe8bb;
+  --yellow:#f6d84b;
+  --yellow-deep:#e0bd2a;
+  --green-btn:#7fd13a;
+  --green-btn-deep:#5fae22;
+  --navy:#1c3652;
+  --navy-deep:#12263c;
+  --sidebar-green:#14a35a;
+  --sidebar-green-deep:#0d8a49;
+  --wood:#cf9f6e;
+  --paper:#fffdf8;
+  --rule:#bcd8f2;
+  --margin:#f0a8b0;
+  --ink:#232323;
+  --skin:#f6dcc4;
+  --skin-stroke:#e3bb95;
+  --font-display:'Playfair Display', Georgia, serif;
+  --font-body:'Baloo 2','Noto Sans Devanagari','Nirmala UI',sans-serif;
+  --radius-lg:26px;
+  --radius-md:14px;
+  --shadow-soft:0 4px 14px rgba(0,0,0,0.14);
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; min-height:100%; font-family:var(--font-body); color:var(--ink); }
+body{ background:#eef6f1; }
+button,input{ font-family:inherit; }
+button{ cursor:pointer; }
+:focus-visible{ outline:3px solid #1c3652; outline-offset:2px; }
+
+/* ============================= APP FRAME ============================= */
+.app-frame{
+  max-width:1360px; margin:0 auto; min-height:100vh;
+  display:flex; flex-direction:column;
+  background:#f4f9f5;
+  box-shadow:var(--shadow-soft);
+}
+
+/* ---- Header ---- */
+.top-bar{
+  background:linear-gradient(180deg,var(--sky),var(--sky-deep));
+  padding:12px 26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  border-bottom:3px solid #3a9dc4;
+}
+.logo-badge{ display:flex; flex-direction:column; align-items:center; gap:2px; flex:0 0 auto; }
+.logo-mark{ width:66px; height:66px; border-radius:50%; box-shadow:var(--shadow-soft); background:var(--logo-pink); }
+.logo-caption{ font-size:10px; font-weight:700; color:#c8590a; letter-spacing:.02em; }
+.brand-title{
+  flex:1 1 320px; text-align:center; margin:0; font-family:var(--font-display);
+  font-size:clamp(26px,4vw,44px); font-weight:900; letter-spacing:.01em;
+  text-shadow:1px 1px 0 rgba(255,255,255,.35);
+}
+.t-black{ color:#161616; }
+.t-magenta{ color:var(--magenta); }
+.t-pink{ color:var(--pink-light); }
+.shapes-wrap{ position:relative; flex:0 0 auto; }
+.shapes-btn{
+  display:flex; align-items:center; gap:6px; background:#fff; color:var(--sky-deep);
+  border:2px solid var(--magenta); border-radius:999px; padding:8px 16px; font-weight:700; font-size:14px;
+  box-shadow:var(--shadow-soft);
+}
+.shapes-btn .caret{ font-size:11px; }
+.shapes-menu{
+  display:none; position:absolute; right:0; top:calc(100% + 6px); background:#fff; border-radius:12px;
+  box-shadow:var(--shadow-soft); padding:6px; min-width:150px; z-index:40; flex-direction:column; gap:2px;
+}
+.shapes-menu.open{ display:flex; }
+.shapes-menu button{ background:none; border:none; text-align:left; padding:9px 12px; border-radius:8px; font-size:14px; font-weight:600; color:var(--ink); }
+.shapes-menu button:hover{ background:var(--mint); }
+
+/* ---- Tool row ---- */
+.tool-row{
+  background:linear-gradient(180deg,var(--mint),var(--mint-deep));
+  padding:10px 26px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+}
+.pen-toolbar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.pen-tool-label{ font-size:10px; font-weight:800; line-height:1.1; color:#2a6b3f; text-align:center; }
+.icon-btn{
+  width:38px; height:38px; border-radius:50%; background:#fff; border:2px solid #bcdec0; font-size:17px;
+  display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-soft);
+}
+.icon-btn.active{ border-color:var(--navy); background:#eaf6ff; }
+.color-dot{ width:22px; height:22px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1.5px #9c9c9c; padding:0; }
+.color-dot.active-color{ box-shadow:0 0 0 2.5px var(--navy); }
+.clear-btn{ background:none; border:none; color:#c31d1d; font-weight:800; font-size:14px; text-decoration:underline; padding:6px; }
+.nav-buttons{ display:flex; gap:10px; }
+.back-btn,.next-btn{
+  border:none; border-radius:999px; padding:9px 18px; font-weight:800; font-size:14px; color:#1c1c1c;
+  box-shadow:var(--shadow-soft);
+}
+.back-btn{ background:linear-gradient(180deg,var(--yellow),var(--yellow-deep)); }
+.next-btn{ background:linear-gradient(180deg,var(--green-btn),var(--green-btn-deep)); }
+
+/* ---- Meta row ---- */
+.meta-row{
+  background:var(--mint-deep); padding:10px 26px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.author-tag{
+  background:#c9f0c9; color:#c31d1d; font-weight:800; font-size:14px; padding:7px 16px; border-radius:10px;
+}
+.fullscreen-btn{
+  background:linear-gradient(180deg,var(--navy),var(--navy-deep)); color:#fff; font-weight:800; font-size:13px;
+  border:none; border-radius:8px; padding:9px 16px; letter-spacing:.03em;
+}
+.lang-toggle{ display:flex; background:var(--navy-deep); border-radius:999px; padding:3px; gap:2px; }
+.lang-seg{ border:none; background:none; color:#9fd6a5; font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; }
+.lang-seg.active{ background:#fff; color:var(--navy-deep); }
+.grade-badge{
+  margin-left:auto; background:#fff; border:2px solid #999; color:#161616; font-weight:800; font-size:14px;
+  padding:8px 16px; border-radius:10px;
+}
+
+/* ============================= MAIN BODY ============================= */
+.main-body{ flex:1; display:flex; min-height:0; }
+
+/* ---- Sidebar ---- */
+.sidebar{
+  width:180px; flex:0 0 180px; background:linear-gradient(180deg,var(--sidebar-green),var(--sidebar-green-deep));
+  border-radius:0 0 0 0; padding:16px 12px; display:flex; flex-direction:column; gap:10px; overflow-y:auto;
+}
+.search-input{
+  border:none; border-radius:10px; padding:9px 12px; font-size:13px; width:100%; box-shadow:var(--shadow-soft);
+}
+.search-input.no-match{ box-shadow:0 0 0 2px #ff5252; }
+.system-nav{ display:flex; flex-direction:column; gap:6px; }
+.system-btn{
+  display:flex; align-items:center; gap:8px; text-align:left; background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25); color:#fff; border-radius:10px; padding:9px 10px; font-size:12.5px; font-weight:600;
+}
+.system-btn.active{ background:#fff; color:var(--sidebar-green-deep); font-weight:800; }
+.sys-dot{ width:10px; height:10px; border-radius:50%; flex:0 0 auto; background:#fff; }
+.system-btn[data-system="nervous"] .sys-dot{ background:#f4c96b; }
+.system-btn[data-system="circulatory"] .sys-dot{ background:#e05a5a; }
+.system-btn[data-system="respiratory"] .sys-dot{ background:#8fd0ea; }
+.system-btn[data-system="digestive"] .sys-dot{ background:#e8a33e; }
+.system-btn[data-system="excretory"] .sys-dot{ background:#a85a8a; }
+.system-btn[data-system="skeletal"] .sys-dot{ background:#e8d9b5; }
+.system-btn[data-system="muscular"] .sys-dot{ background:#d97a6e; }
+.system-btn[data-system="integumentary"] .sys-dot{ background:#f4c9a0; }
+
+/* ---- Notebook ---- */
+.notebook{
+  flex:1; position:relative; margin:14px; border:10px solid var(--wood); border-radius:var(--radius-lg);
+  background:var(--paper); display:flex; overflow:hidden; box-shadow:var(--shadow-soft);
+}
+#annotCanvas{ position:absolute; inset:0; width:100%; height:100%; z-index:10; pointer-events:none; touch-action:none; }
+.page{
+  flex:1; position:relative; padding:40px 28px 28px 44px; overflow-y:auto;
+  background-image:repeating-linear-gradient(to bottom, transparent, transparent 26px, var(--rule) 26px, var(--rule) 27px);
+  background-position:0 44px;
+}
+.page::before{
+  content:""; position:absolute; top:0; bottom:0; left:26px; width:2px; background:var(--margin); opacity:.55;
+}
+.page-divider{ width:2px; background:#2b2b2b; opacity:.55; margin:14px 0; flex:0 0 2px; }
+.diagram-hint{ margin:0 0 6px; font-size:13px; font-weight:700; color:#4a7a5a; text-align:center; }
+.view-toggle{ display:flex; justify-content:center; gap:6px; margin-bottom:10px; }
+.view-seg{ border:2px solid #1c3652; background:#fff; color:#1c3652; font-weight:800; font-size:12px; padding:5px 13px; border-radius:999px; }
+.view-seg.active{ background:#1c3652; color:#fff; }
+#bodySvg{ width:100%; height:calc(100% - 26px); display:block; margin:0 auto; max-height:560px; }
+#threeContainer{ display:none; width:100%; height:520px; max-height:65vh; border-radius:14px; overflow:hidden; touch-action:none; background:radial-gradient(circle at 50% 30%, rgba(116,200,234,.12), transparent 70%); }
+#threeContainer canvas{ display:block; }
+#realContainer{ display:none; }
+#realContainer iframe{ width:100%; height:480px; max-height:60vh; border:0; border-radius:14px; display:block; background:#eef2f5; }
+.real-note{ background:#fff3cd; border:1px solid #f0d98a; border-radius:8px; padding:7px 12px; font-size:11.5px; color:#6b5410; margin-bottom:8px; line-height:1.4; }
+.real-caption{ margin-top:8px; font-size:11px; color:#666; line-height:1.4; }
+.real-caption a{ color:#1c3652; }
+.organ-tooltip{ position:absolute; background:#1c3652; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px; pointer-events:none; z-index:30; opacity:0; transition:opacity .12s ease; transform:translate(-50%,-135%); white-space:nowrap; }
+.organ-tooltip.show{ opacity:1; }
+
+/* Organ interactivity */
+.organ-hotspot{ cursor:pointer; opacity:.92; }
+.organ-hotspot :is(path,circle,ellipse){ stroke:rgba(0,0,0,.28); stroke-width:1.5; transition:opacity .25s ease, filter .25s ease; }
+.organ-hotspot:hover{ filter:brightness(1.08); }
+.organ-hotspot:focus{ outline:none; }
+.organ-hotspot:focus-visible :is(path,circle,ellipse){ stroke:#1c3652; stroke-width:3; }
+.organ-hotspot.dimmed{ opacity:.2; }
+.organ-hotspot.in-system :is(path,circle,ellipse){ stroke:#1c3652; stroke-width:2.5; }
+.organ-hotspot.selected{ animation:pulseGlow 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes pulseGlow{
+  0%,100%{ filter:drop-shadow(0 0 5px rgba(28,54,82,.55)); }
+  50%{ filter:drop-shadow(0 0 14px rgba(28,54,82,.9)); }
+}
+@media (prefers-reduced-motion:reduce){
+  .organ-hotspot.selected{ animation:none; filter:drop-shadow(0 0 10px rgba(28,54,82,.85)); }
+}
+.body-base{ fill:url(#gradSkin); stroke:var(--skin-stroke); stroke-width:2; }
+.fill-nervous{ fill:url(#gradNervous); }
+.fill-circulatory{ fill:url(#gradCirculatory); }
+.fill-respiratory{ fill:url(#gradRespiratory); }
+.fill-liver{ fill:url(#gradLiver); }
+.fill-stomach{ fill:url(#gradStomach); }
+.fill-intestines{ fill:url(#gradIntestines); }
+.fill-excretory{ fill:url(#gradExcretory); }
+.organ-label{ transition:opacity .25s ease; }
+.organ-label text{ font-size:10.5px; font-weight:700; fill:#3a3a3a; font-family:var(--font-body); }
+.organ-label line{ stroke:#9a9a9a; stroke-width:0.75; }
+.organ-label.dimmed{ opacity:.25; }
+.landmark-label text{ font-size:9.5px; font-weight:700; fill:#4a4a4a; font-family:var(--font-body); }
+.landmark-label line{ stroke:#9a9a9a; stroke-width:0.75; }
+#skeletonLayer,#muscleLayer,#nervousLayer,#circulatoryLayer,#respiratoryLayer,#excretoryLayer,#digestiveLayer,#integumentaryLayer{ opacity:0; pointer-events:none; transition:opacity .35s ease; }
+#skeletonLayer.active,#muscleLayer.active,#nervousLayer.active,#circulatoryLayer.active,#respiratoryLayer.active,#excretoryLayer.active,#digestiveLayer.active,#integumentaryLayer.active{ opacity:1; }
+.bone-shape{ fill:url(#gradBone); stroke:#c9bc9c; stroke-width:1.2; }
+.bone-line{ stroke:#f5f0e6; stroke-linecap:round; fill:none; }
+.muscle-shape{ fill:url(#gradMuscle); stroke:#b85c50; stroke-width:0.75; }
+.nerve-line{ stroke:#e0b64e; fill:none; stroke-linecap:round; }
+.nerve-dot{ fill:#e0b64e; }
+.artery-line{ stroke:#c73737; fill:none; stroke-linecap:round; }
+.vein-line{ stroke:#8a3a5e; fill:none; stroke-linecap:round; }
+.airway-line{ stroke:#5aa9cc; fill:none; stroke-linecap:round; }
+.urinary-line{ stroke:#a85a8a; fill:none; stroke-linecap:round; }
+.urinary-shape{ fill:#c68fb0; stroke:#8a3a5e; stroke-width:1; }
+.digestive-line{ stroke:#e0983e; fill:none; stroke-linecap:round; }
+.skin-inset-box{ fill:#fffdf8; stroke:#232323; stroke-width:1.5; }
+.skin-epidermis{ fill:#f0c8a0; }
+.skin-dermis{ fill:#e8a898; }
+.skin-hypodermis{ fill:#f6d84b; }
+.skin-inset text{ font-size:8px; font-weight:700; fill:#3a3a3a; font-family:var(--font-body); }
+.skin-inset text.skin-inset-caption{ font-size:9.5px; font-weight:800; fill:#2a6b3f; }
+.skin-inset line{ stroke:#8a8a8a; stroke-width:0.6; }
+
+/* ---- Info panel ---- */
+.info-eyebrow{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#4fb3d9; margin-bottom:2px; }
+.info-title{ font-family:var(--font-display); font-size:28px; margin:0 0 10px; color:#1c3652; }
+.info-block{ margin-bottom:14px; }
+.info-label{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; background:var(--mint); color:#2a6b3f; padding:3px 9px; border-radius:6px; margin-bottom:4px; }
+.info-block p{ margin:6px 0 0; font-size:14.5px; line-height:1.5; }
+.fact-block p{ font-style:italic; }
+.click-prompt{ font-weight:700; color:#4a7a5a; }
+.chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+.organ-chip{ background:#fff; border:2px solid #cfe4d6; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; color:#1c3652; box-shadow:var(--shadow-soft); }
+.organ-chip:hover{ border-color:#1c3652; }
+.system-overview{ font-size:14.5px; line-height:1.5; }
+
+.info-image-block{ margin:0 0 16px; background:#fff; border:1.5px solid #cfe4d6; border-radius:var(--radius-md); padding:10px; box-shadow:var(--shadow-soft); }
+.info-image-block img{ display:block; width:100%; max-height:320px; object-fit:contain; border-radius:8px; background:#fdfdfd; }
+.info-image-caption{ font-size:13px; font-weight:700; color:#1c3652; margin:8px 0 2px; line-height:1.4; }
+.info-image-credit{ font-size:11px; color:#7a8a7a; line-height:1.4; }
+.info-image-credit a{ color:#4a7a9a; }
+.info-image-fallback{ display:flex; align-items:center; justify-content:center; min-height:120px; font-size:13px; color:#8a9a8a; text-align:center; padding:14px; }
+
+.ai-tutor{ margin-top:20px; background:#fff8ec; border:2px dashed #e8c98a; border-radius:var(--radius-md); padding:14px; }
+.ai-tutor-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.ai-tutor-head h3{ margin:0; font-size:15px; color:#8a5a1a; }
+.ai-key-btn{ background:#fff; border:1px solid #cfae70; border-radius:8px; width:30px; height:30px; font-size:15px; cursor:pointer; line-height:1; flex:0 0 auto; }
+.ai-key-btn:hover{ background:#fff3d9; }
+.ai-key-panel{ background:#fffdf6; border:1px solid #e8c98a; border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+.ai-key-panel p{ margin:0 0 8px; font-size:12px; line-height:1.5; color:#6a5a3a; }
+.ai-key-row{ display:flex; gap:6px; }
+#aiKeyInput{ flex:1; border:1px solid #cfae70; border-radius:8px; padding:8px 10px; font-size:13px; min-width:0; }
+.ai-key-row button{ border:none; border-radius:8px; padding:8px 12px; font-weight:700; font-size:12.5px; cursor:pointer; flex:0 0 auto; }
+#aiKeySaveBtn{ background:var(--navy); color:#fff; }
+#aiKeyClearBtn{ background:#eee; color:#444; }
+.ai-key-status{ font-size:11.5px; margin-top:6px; color:#5a8a5a; font-weight:600; min-height:14px; }
+.ai-tutor h3{ margin:0 0 8px; font-size:15px; color:#8a5a1a; }
+.ai-log{ max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.ai-msg{ font-size:13.5px; line-height:1.45; padding:8px 11px; border-radius:10px; max-width:92%; }
+.ai-q{ align-self:flex-end; background:#1c3652; color:#fff; font-weight:600; }
+.ai-a{ align-self:flex-start; background:#fff; border:1px solid #e8c98a; }
+.ai-loading{ opacity:.7; font-style:italic; }
+#aiForm{ display:flex; gap:8px; }
+#aiInput{ flex:1; border:1px solid #cfae70; border-radius:8px; padding:9px 11px; font-size:13.5px; }
+#aiForm button{ background:var(--navy); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-weight:700; font-size:13.5px; }
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width:900px){
+  .main-body{ flex-direction:column; }
+  .sidebar{ width:100%; flex:0 0 auto; flex-direction:row; align-items:center; overflow-x:auto; border-radius:0; }
+  .system-nav{ flex-direction:row; }
+  .search-input{ width:150px; flex:0 0 auto; }
+  .notebook{ flex-direction:column; }
+  .page-divider{ width:auto; height:2px; margin:0 14px; }
+  #bodySvg{ max-height:380px; }
+  .grade-badge{ margin-left:0; }
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:2rem;font-family:sans-serif;">This interactive lesson needs JavaScript enabled to work. Please enable JavaScript in your browser.</p></noscript>
+
+<div class="app-frame" id="appFrame">
+
+  <!-- ============ HEADER ============ -->
+  <header class="top-bar">
+    <div class="logo-badge">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" fill="var(--logo-pink)"/>
+        <path d="M25,68 L25,32 L40,55 L55,32 L55,68" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M48,68 L48,32 L63,55 L78,32 L78,68" fill="none" stroke="var(--magenta)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+      </svg>
+      <span class="logo-caption">MasterGanitWala</span>
+    </div>
+    <h1 class="brand-title">
+      <span class="t-black">MASTER</span><span class="t-magenta">G</span><span class="t-black">ANIT</span><span class="t-pink">W</span><span class="t-black">ALA</span>
+    </h1>
+    <div class="shapes-wrap">
+      <button class="shapes-btn" id="shapesBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span id="shapesLabel">Shapes</span><span class="caret">▾</span>
+      </button>
+      <div class="shapes-menu" id="shapesMenu">
+        <button type="button" data-shape="rectangle">Rectangle</button>
+        <button type="button" data-shape="circle">Circle</button>
+        <button type="button" data-shape="arrow">Arrow</button>
+        <button type="button" data-shape="line">Line</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ TOOL ROW ============ -->
+  <div class="tool-row">
+    <div class="pen-toolbar">
+      <div class="pen-tool-label">PEN<br>TOOL</div>
+      <button class="icon-btn" id="penBtn" type="button" aria-label="Pen">✏️</button>
+      <button class="icon-btn" id="eraserBtn" type="button" aria-label="Eraser">🧹</button>
+      <button class="color-dot active-color" data-color="#1a1a1a" style="background:#1a1a1a" type="button" aria-label="Black"></button>
+      <button class="color-dot" data-color="#d92b2b" style="background:#d92b2b" type="button" aria-label="Red"></button>
+      <button class="color-dot" data-color="#2b6fd9" style="background:#2b6fd9" type="button" aria-label="Blue"></button>
+      <button class="clear-btn" id="clearBtn" type="button">Clear</button>
+    </div>
+    <div class="nav-buttons">
+      <button class="back-btn" id="backBtn" type="button">◄ Back</button>
+      <button class="next-btn" id="nextBtn" type="button">Next ►</button>
+    </div>
+  </div>
+
+  <!-- ============ META ROW ============ -->
+  <div class="meta-row">
+    <div class="author-tag">[By: Radhe Shyam Yadav]</div>
+    <button class="fullscreen-btn" id="fullscreenBtn" type="button">FULL SCREEN</button>
+    <div class="lang-toggle" id="langToggle">
+      <button class="lang-seg active" data-lang="en" type="button">EN</button>
+      <button class="lang-seg" data-lang="ne" type="button">नेपाली</button>
+    </div>
+    <div class="grade-badge" id="gradeBadge">GRADE - 10</div>
+  </div>
+
+  <!-- ============ MAIN BODY ============ -->
+  <div class="main-body">
+    <aside class="sidebar" id="sidebar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search an organ…">
+      <nav class="system-nav">
+        <button class="system-btn active" data-system="all" type="button"><span class="sys-label">Overview</span></button>
+        <button class="system-btn" data-system="nervous" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+        <button class="system-btn" data-system="circulatory" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+        <button class="system-btn" data-system="respiratory" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+        <button class="system-btn" data-system="digestive" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+        <button class="system-btn" data-system="excretory" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+        <button class="system-btn" data-system="skeletal" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+        <button class="system-btn" data-system="muscular" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+        <button class="system-btn" data-system="integumentary" type="button"><span class="sys-dot"></span><span class="sys-label"></span></button>
+      </nav>
+    </aside>
+
+    <div class="notebook" id="notebook">
+      <canvas id="annotCanvas"></canvas>
+      <div class="organ-tooltip" id="organTooltip"></div>
+
+      <div class="page page-left">
+        <p class="diagram-hint" id="diagramHint">Click any part of the body to explore it.</p>
+        <div class="view-toggle" id="viewToggle">
+          <button class="view-seg active" data-view="2d" type="button">2D</button>
+          <button class="view-seg" data-view="3d" type="button">3D</button>
+          <button class="view-seg" data-view="real" type="button" id="realTabBtn">Real 3D</button>
+        </div>
+        <svg id="bodySvg" viewBox="-50 0 400 620" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="gradSkin" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#fdeee0"/><stop offset="55%" stop-color="#f6dcc4"/><stop offset="100%" stop-color="#dcb48c"/>
+            </radialGradient>
+            <radialGradient id="gradNervous" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#fbe3a8"/><stop offset="60%" stop-color="#f4c96b"/><stop offset="100%" stop-color="#c99a3a"/>
+            </radialGradient>
+            <radialGradient id="gradCirculatory" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#f19999"/><stop offset="60%" stop-color="#e05a5a"/><stop offset="100%" stop-color="#a83232"/>
+            </radialGradient>
+            <radialGradient id="gradRespiratory" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#c9ecfa"/><stop offset="60%" stop-color="#8fd0ea"/><stop offset="100%" stop-color="#529cc0"/>
+            </radialGradient>
+            <radialGradient id="gradLiver" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#dd9c62"/><stop offset="60%" stop-color="#c97a3e"/><stop offset="100%" stop-color="#8f4f24"/>
+            </radialGradient>
+            <radialGradient id="gradStomach" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#f3c07f"/><stop offset="60%" stop-color="#e8a33e"/><stop offset="100%" stop-color="#b5701d"/>
+            </radialGradient>
+            <radialGradient id="gradIntestines" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#f5ddb0"/><stop offset="60%" stop-color="#e8c18a"/><stop offset="100%" stop-color="#c99a5c"/>
+            </radialGradient>
+            <radialGradient id="gradExcretory" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#cd8fb5"/><stop offset="60%" stop-color="#a85a8a"/><stop offset="100%" stop-color="#743a5c"/>
+            </radialGradient>
+            <radialGradient id="gradBone" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#fffaf0"/><stop offset="55%" stop-color="#f5f0e6"/><stop offset="100%" stop-color="#d4c4a0"/>
+            </radialGradient>
+            <radialGradient id="gradMuscle" cx="35%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#f0a599"/><stop offset="60%" stop-color="#d97a6e"/><stop offset="100%" stop-color="#a04a3e"/>
+            </radialGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+
+          <!-- Base silhouette -->
+          <g id="baseBody" class="body-base" filter="url(#softShadow)">
+            <circle cx="150" cy="58" r="40"/>
+            <rect x="134" y="93" width="32" height="30" rx="10"/>
+            <path d="M100,118 C72,120 62,145 66,175 L80,325 C83,352 95,368 118,370 L182,370 C205,368 217,352 220,325 L234,175 C238,145 228,120 200,118 C185,108 115,108 100,118 Z"/>
+            <path d="M33,142 Q34,128 50,128 Q66,128 67,142 L63,268 Q61,282 50,282 Q39,282 37,268 Z" transform="rotate(9 50 128)"/>
+            <path d="M233,142 Q234,128 250,128 Q266,128 267,142 L263,268 Q261,282 250,282 Q239,282 237,268 Z" transform="rotate(-9 250 128)"/>
+            <path d="M102,375 Q103,365 124,365 Q145,365 146,375 L140,535 Q138,550 124,550 Q110,550 108,535 Z"/>
+            <path d="M154,375 Q155,365 176,365 Q197,365 198,375 L192,535 Q190,550 176,550 Q162,550 160,535 Z"/>
+            <ellipse cx="124" cy="556" rx="26" ry="13"/>
+            <ellipse cx="176" cy="556" rx="26" ry="13"/>
+          </g>
+
+          <!-- Lungs: single organic lobe silhouette per side (concave medial border facing the heart) plus an oblique fissure separating upper/lower lobes -->
+          <g class="organ-hotspot fill-respiratory" data-organ="lungs" tabindex="0" role="button">
+            <title>Lungs</title>
+            <path d="M110,152 C94,144 76,154 71,180 C67,204 70,232 84,248 C94,258 108,256 114,244 C119,232 118,214 117,196 C117,180 119,162 110,152 Z"/>
+            <path d="M76,197 Q96,207 113,195" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>
+            <path d="M190,152 C206,144 224,154 229,180 C233,204 230,232 216,248 C206,258 192,256 186,244 C181,232 182,214 183,196 C183,180 181,162 190,152 Z"/>
+            <path d="M224,197 Q204,207 187,195" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>
+          </g>
+
+          <!-- Liver: single wedge-shaped lobe (larger right lobe blending into the smaller left lobe) instead of two stuck-together ellipses -->
+          <g class="organ-hotspot fill-liver" data-organ="liver" tabindex="0" role="button">
+            <title>Liver</title>
+            <path d="M72,254 C68,248 70,238 78,236 C92,232 114,233 128,241 C136,247 139,258 136,270 C133,284 121,292 105,290 C89,288 76,282 72,274 C69,268 70,260 72,254 Z"/>
+            <path d="M96,240 Q104,258 100,284" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>
+          </g>
+
+          <!-- Stomach: single J-shaped body (fundus, greater curvature, tapering pylorus) -->
+          <g class="organ-hotspot fill-stomach" data-organ="stomach" tabindex="0" role="button">
+            <title>Stomach</title>
+            <path d="M186,248 C176,250 174,262 180,272 C184,280 192,286 202,292 C212,297 220,294 218,282 C216,272 218,260 212,252 C206,244 194,244 186,248 Z"/>
+          </g>
+
+          <!-- Kidneys: bean shape via an inset body-toned notch -->
+          <g class="organ-hotspot fill-excretory" data-organ="kidneys" tabindex="0" role="button">
+            <title>Kidneys</title>
+            <ellipse cx="80" cy="318" rx="15" ry="20"/>
+            <circle cx="92" cy="318" r="15" class="body-base"/>
+            <ellipse cx="220" cy="318" rx="15" ry="20"/>
+            <circle cx="208" cy="318" r="15" class="body-base"/>
+          </g>
+
+          <!-- Intestines: coiled loops with connecting seam lines suggesting one continuous tube -->
+          <g class="organ-hotspot fill-intestines" data-organ="intestines" tabindex="0" role="button">
+            <title>Intestines</title>
+            <ellipse cx="128" cy="336" rx="22" ry="14"/>
+            <ellipse cx="172" cy="336" rx="22" ry="14"/>
+            <ellipse cx="120" cy="361" rx="20" ry="13"/>
+            <ellipse cx="180" cy="361" rx="20" ry="13"/>
+            <ellipse cx="150" cy="380" rx="27" ry="16"/>
+            <path d="M138,330 Q150,322 162,330 M112,348 Q128,354 138,346 M162,346 Q172,354 188,348 M128,368 Q150,376 172,368" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.3"/>
+          </g>
+
+          <!-- Heart: four-chamber silhouette with a septum line and great-vessel stubs where the aorta / pulmonary vessels attach -->
+          <g class="organ-hotspot fill-circulatory" data-organ="heart" tabindex="0" role="button">
+            <title>Heart</title>
+            <path d="M163,190 C163,178 175,170 185,178 C195,186 193,203 163,228 C133,203 131,186 141,178 C151,170 163,178 163,190 Z"/>
+            <path d="M163,182 Q160,204 163,222" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>
+            <path d="M159,175 L165,163" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M172,175 L180,168" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Brain: cerebrum with cortical-fold hints and a brainstem stub leading into the spinal cord -->
+          <g class="organ-hotspot fill-nervous" data-organ="brain" tabindex="0" role="button">
+            <title>Brain</title>
+            <ellipse cx="150" cy="54" rx="29" ry="24"/>
+            <path d="M150,32 Q145,54 150,76" fill="none"/>
+            <path d="M128,44 Q139,39 149,43" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+            <path d="M151,43 Q161,39 172,44" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+            <path d="M133,61 Q150,56 167,61" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+            <line x1="150" y1="77" x2="150" y2="93" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Margin labels (poster-chart style leader lines) -->
+          <g id="labelLayer">
+            <g class="organ-label" data-organ="brain">
+              <line x1="179" y1="46" x2="300" y2="20"/>
+              <text x="304" y="24" text-anchor="start" data-organ="brain">Brain</text>
+            </g>
+            <g class="organ-label" data-organ="lungs">
+              <line x1="218" y1="178" x2="300" y2="152"/>
+              <text x="304" y="156" text-anchor="start" data-organ="lungs">Lungs</text>
+            </g>
+            <g class="organ-label" data-organ="heart">
+              <line x1="191" y1="198" x2="300" y2="197"/>
+              <text x="304" y="201" text-anchor="start" data-organ="heart">Heart</text>
+            </g>
+            <g class="organ-label" data-organ="kidneys">
+              <line x1="233" y1="316" x2="300" y2="242"/>
+              <text x="304" y="246" text-anchor="start" data-organ="kidneys">Kidneys</text>
+            </g>
+            <g class="organ-label" data-organ="liver">
+              <line x1="72" y1="270" x2="-30" y2="272"/>
+              <text x="-34" y="276" text-anchor="end" data-organ="liver">Liver</text>
+            </g>
+            <g class="organ-label" data-organ="stomach">
+              <line x1="178" y1="266" x2="-30" y2="317"/>
+              <text x="-34" y="321" text-anchor="end" data-organ="stomach">Stomach</text>
+            </g>
+            <g class="organ-label" data-organ="intestines">
+              <line x1="101" y1="358" x2="-30" y2="362"/>
+              <text x="-34" y="366" text-anchor="end" data-organ="intestines">Intestines</text>
+            </g>
+          </g>
+
+          <!-- Skeleton overlay (bone shapes are generated by buildOverlayLayers() in JS, inserted before the labels) -->
+          <g id="skeletonLayer">
+            <g class="landmark-label">
+              <line x1="115" y1="40" x2="-30" y2="42"/><text x="-34" y="46" text-anchor="end" data-landmark="skull">Skull</text>
+              <line x1="185" y1="190" x2="-30" y2="160"/><text x="-34" y="164" text-anchor="end" data-landmark="ribs">Ribs</text>
+              <line x1="110" y1="362" x2="-30" y2="395"/><text x="-34" y="399" text-anchor="end" data-landmark="pelvis">Pelvis</text>
+              <line x1="124" y1="430" x2="-30" y2="470"/><text x="-34" y="474" text-anchor="end" data-landmark="femur">Femur</text>
+              <line x1="205" y1="135" x2="300" y2="90"/><text x="304" y="94" text-anchor="start" data-landmark="clavicle">Clavicle</text>
+              <line x1="150" y1="250" x2="300" y2="285"/><text x="304" y="289" text-anchor="start" data-landmark="spine">Spine</text>
+              <line x1="252" y1="210" x2="300" y2="355"/><text x="304" y="359" text-anchor="start" data-landmark="humerus">Humerus</text>
+              <line x1="176" y1="500" x2="300" y2="515"/><text x="304" y="519" text-anchor="start" data-landmark="shin">Tibia / Fibula</text>
+            </g>
+          </g>
+
+          <!-- Muscle overlay (muscle shapes are generated by buildOverlayLayers() in JS, inserted before the labels) -->
+          <g id="muscleLayer">
+            <g class="landmark-label">
+              <line x1="125" y1="155" x2="-30" y2="110"/><text x="-34" y="114" text-anchor="end" data-landmark="pectoralis">Pectoralis Major</text>
+              <line x1="150" y1="260" x2="-30" y2="230"/><text x="-34" y="234" text-anchor="end" data-landmark="rectus">Rectus Abdominis</text>
+              <line x1="124" y1="505" x2="-30" y2="500"/><text x="-34" y="504" text-anchor="end" data-landmark="gastrocnemius">Gastrocnemius</text>
+              <line x1="228" y1="145" x2="300" y2="60"/><text x="304" y="64" text-anchor="start" data-landmark="deltoid">Deltoid</text>
+              <line x1="252" y1="205" x2="300" y2="290"/><text x="304" y="294" text-anchor="start" data-landmark="biceps">Biceps Brachii</text>
+              <line x1="176" y1="420" x2="300" y2="420"/><text x="304" y="424" text-anchor="start" data-landmark="quadriceps">Quadriceps</text>
+              <line x1="80" y1="270" x2="-30" y2="300"/><text x="-34" y="304" text-anchor="end" data-landmark="obliques">Obliques</text>
+              <line x1="150" y1="112" x2="300" y2="122"/><text x="304" y="126" text-anchor="start" data-landmark="trapezius">Trapezius</text>
+            </g>
+          </g>
+
+          <!-- Nervous system overlay (built by buildOverlayLayers() in JS) -->
+          <g id="nervousLayer">
+            <g class="landmark-label">
+              <line x1="150" y1="260" x2="300" y2="230"/><text x="304" y="234" text-anchor="start" data-landmark="spinalcord">Spinal Cord</text>
+              <line x1="75" y1="200" x2="-30" y2="215"/><text x="-34" y="219" text-anchor="end" data-landmark="nerves">Peripheral Nerves</text>
+            </g>
+          </g>
+
+          <!-- Circulatory system overlay (built by buildOverlayLayers() in JS) -->
+          <g id="circulatoryLayer">
+            <g class="landmark-label">
+              <line x1="163" y1="175" x2="300" y2="140"/><text x="304" y="144" text-anchor="start" data-landmark="aorta">Aorta</text>
+              <line x1="70" y1="230" x2="-30" y2="245"/><text x="-34" y="249" text-anchor="end" data-landmark="vessels">Blood Vessels</text>
+            </g>
+          </g>
+
+          <!-- Respiratory system overlay (built by buildOverlayLayers() in JS) -->
+          <g id="respiratoryLayer">
+            <g class="landmark-label">
+              <line x1="150" y1="130" x2="300" y2="108"/><text x="304" y="112" text-anchor="start" data-landmark="trachea">Trachea</text>
+            </g>
+          </g>
+
+          <!-- Excretory system overlay (built by buildOverlayLayers() in JS) -->
+          <g id="excretoryLayer">
+            <g class="landmark-label">
+              <line x1="150" y1="345" x2="-30" y2="350"/><text x="-34" y="354" text-anchor="end" data-landmark="ureter">Ureter</text>
+              <line x1="150" y1="392" x2="300" y2="400"/><text x="304" y="404" text-anchor="start" data-landmark="bladder">Bladder</text>
+            </g>
+          </g>
+
+          <!-- Digestive tract overlay (built by buildOverlayLayers() in JS) -->
+          <g id="digestiveLayer">
+            <g class="landmark-label">
+              <line x1="150" y1="140" x2="300" y2="170"/><text x="304" y="174" text-anchor="start" data-landmark="esophagus">Esophagus</text>
+            </g>
+          </g>
+
+          <!-- Integumentary (skin) cross-section inset, built by buildOverlayLayers() in JS -->
+          <g id="integumentaryLayer"></g>
+
+        </svg>
+        <div id="threeContainer"></div>
+        <div id="realContainer">
+          <p class="real-note" id="realNote">Real, professionally-built model (external) — currently showing the skeleton only. Rotate and zoom freely; it isn't wired to the info panel.</p>
+          <iframe id="realIframe" title="CT-Derived Human Skeleton" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+          <p class="real-caption" id="realCaption">3D model: <a href="https://sketchfab.com/3d-models/ct-derived-human-skeleton-7235c83248574ce986dd9e8b35159afa" target="_blank" rel="noopener">CT-Derived Human Skeleton</a> by Terrie Simmons-Ehrhardt, CC BY 4.0, via Sketchfab — segmented from CT scan data on the NIH 3D Print Exchange.</p>
+        </div>
+      </div>
+
+      <div class="page-divider" aria-hidden="true"></div>
+
+      <div class="page page-right" id="infoPanel"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============================================================
+   DATA — organs, systems, and bilingual UI strings
+   ============================================================ */
+const ORGANS = {
+  brain: { system:"nervous",
+    name:{en:"Brain", ne:"मस्तिष्क"},
+    location:{en:"Inside the skull, cushioned by fluid and protected by bone.", ne:"खोपडीभित्र, हड्डी र तरल पदार्थले सुरक्षित।"},
+    fn:{en:"The brain is the body's control centre. It receives signals from the senses, makes decisions, and sends instructions to muscles and organs through the spinal cord and nerves. It also stores memories and controls thinking, emotion, and balance.", ne:"मस्तिष्क शरीरको नियन्त्रण केन्द्र हो। यसले इन्द्रियबाट सङ्केत लिन्छ, निर्णय गर्छ, र स्नायुमार्फत मांसपेशी तथा अंगहरूलाई आदेश पठाउँछ।"},
+    fact:{en:"An adult brain is only about 2% of body weight, yet it uses close to a fifth of the body's energy.", ne:"वयस्क मस्तिष्कको तौल शरीरको जम्मा तौलको करिब २% मात्र भए पनि यसले शरीरको ऊर्जाको ठूलो अंश खपत गर्छ।"} },
+  heart: { system:"circulatory",
+    name:{en:"Heart", ne:"हृदय"},
+    location:{en:"In the chest, between the lungs and tilted slightly to the left.", ne:"छातीमा, दुई फोक्सोको बीचमा, अलि बायाँतिर।"},
+    fn:{en:"The heart is a muscular pump with four chambers. It sends oxygen-poor blood to the lungs to pick up oxygen, then pumps oxygen-rich blood out to every part of the body through arteries, receiving it back through veins.", ne:"हृदय चार कोठा भएको मांसपेशीय पम्प हो। यसले अक्सिजनरहित रगत फोक्सोतिर पठाउँछ र अक्सिजनयुक्त रगत धमनीहरूमार्फत सारा शरीरमा पुर्‍याउँछ।"},
+    fact:{en:"A resting heart beats about 60–100 times a minute — roughly 100,000 times a day.", ne:"विश्रामको अवस्थामा हृदयले प्रति मिनेट झण्डै ६०–१०० पटक धड्किन्छ — दिनको झण्डै एक लाख पटक।"} },
+  lungs: { system:"respiratory",
+    name:{en:"Lungs", ne:"फोक्सो"},
+    location:{en:"A pair of spongy organs filling most of the chest, one on each side of the heart.", ne:"छातीको प्रायः सम्पूर्ण ठाउँ ओगट्ने, हृदयको दुवैतर्फ रहेका दुई अंग।"},
+    fn:{en:"The lungs bring oxygen from the air into the blood and remove carbon dioxide, a waste gas, from it. Air travels down the windpipe into millions of tiny air sacs called alveoli, where this exchange happens.", ne:"फोक्सोले हावाबाट अक्सिजन रगतमा मिसाउँछ र रगतबाट कार्बन डाइअक्साइड बाहिर निकाल्छ। यो काम एल्भियोलाई भनिने लाखौं साना हावा-थैलीमा हुन्छ।"},
+    fact:{en:"People living in Nepal's high mountains gradually develop greater lung capacity and more red blood cells to cope with thinner air — a real example of the body adapting to its environment.", ne:"उच्च हिमाली क्षेत्रमा बस्नेको फोक्सो र रगतमा समयसँगै अनुकूलन हुन्छ, जसले पातलो हावामा पनि पर्याप्त अक्सिजन लिन मद्दत गर्छ।"} },
+  liver: { system:"digestive",
+    name:{en:"Liver", ne:"कलेजो"},
+    location:{en:"Upper right side of the abdomen, just under the ribs.", ne:"पेटको माथिल्लो दायाँ भागमा, करेजुमुनि।"},
+    fn:{en:"The liver is the body's chemical processing plant. It filters toxins from the blood, produces bile to help digest fats, stores energy as glycogen, and helps regulate blood sugar.", ne:"कलेजो शरीरको रासायनिक प्रशोधन केन्द्र हो। यसले रगतबाट विषाक्त पदार्थ हटाउँछ, फ्याट पचाउन पित्त बनाउँछ, र ऊर्जा भण्डारण गर्छ।"},
+    fact:{en:"The liver is the only internal organ that can regrow much of its original size after part of it is removed.", ne:"कलेजो एक मात्र यस्तो आन्तरिक अंग हो जुन क्षति पुगे पनि फेरि बढ्न सक्छ।"} },
+  stomach: { system:"digestive",
+    name:{en:"Stomach", ne:"आमाशय"},
+    location:{en:"Upper left side of the abdomen, just below the ribs.", ne:"पेटको माथिल्लो बायाँ भागमा।"},
+    fn:{en:"The stomach is a muscular, J-shaped bag that churns food and mixes it with acid and enzymes, breaking it down into a soupy mixture before it moves into the small intestine.", ne:"आमाशयले खानालाई एसिड र इन्जाइमसँग मुछेर पातलो अवस्थामा परिणत गर्छ, त्यसपछि यो सानो आन्द्रामा जान्छ।"},
+    fact:{en:"The stomach lining renews itself every few days so its own acid does not digest it.", ne:"आमाशयको भित्री तह आफैंलाई पग्लिनबाट जोगाउन बारम्बार नयाँ बन्दैरहन्छ।"} },
+  intestines: { system:"digestive",
+    name:{en:"Intestines", ne:"आन्द्रा"},
+    location:{en:"Coiled tubes filling the lower abdomen — small intestine first, then large intestine.", ne:"पेटको तल्लो भागमा बटारिएर रहेका नली — पहिले सानो आन्द्रा, त्यसपछि ठूलो आन्द्रा।"},
+    fn:{en:"The small intestine absorbs nutrients from digested food into the blood. The large intestine absorbs water and forms waste for elimination.", ne:"सानो आन्द्राले पचेको खानाबाट पोषक तत्व रगतमा सोस्छ। ठूलो आन्द्राले पानी सोस्छ र फोहोर पदार्थ बनाउँछ।"},
+    fact:{en:"Laid out flat, the small intestine is roughly 6–7 metres long — taller than a giraffe.", ne:"सिधा पारे सानो आन्द्रा झण्डै ६–७ मिटर लामो हुन्छ।"} },
+  kidneys: { system:"excretory",
+    name:{en:"Kidneys", ne:"मृगौला"},
+    location:{en:"A pair of bean-shaped organs at the back of the abdomen, below the ribs.", ne:"पेटको पछाडिपट्टि, करेसामुनि रहेका सिमीजस्ता आकारका दुई अंग।"},
+    fn:{en:"The kidneys filter waste and extra water out of the blood to make urine. They also help control blood pressure and keep the body's chemical balance steady.", ne:"मृगौलाले रगतबाट फोहोर पदार्थ र अतिरिक्त पानी छानेर पिसाब बनाउँछ, र शरीरको रासायनिक सन्तुलन कायम राख्छ।"},
+    fact:{en:"Together, the kidneys filter the body's entire blood supply roughly 40 times a day.", ne:"दुवै मृगौलाले मिलेर दिनको झण्डै ४० पटक शरीरको सम्पूर्ण रगत छान्छन्।"} },
+  skeleton: { system:"skeletal",
+    name:{en:"Skeleton", ne:"हाडपिँजरा"},
+    location:{en:"The internal framework of bones supporting the whole body.", ne:"सम्पूर्ण शरीरलाई साथ दिने हड्डीहरूको आन्तरिक ढाँचा।"},
+    fn:{en:"Bones give the body its shape and support, protect organs like the brain, heart and lungs, work with muscles to allow movement, and produce blood cells inside bone marrow.", ne:"हड्डीले शरीरलाई आकार र सहारा दिन्छ, मस्तिष्क-हृदय-फोक्सो जस्ता अंग जोगाउँछ, र मांसपेशीसँग मिलेर चाल चलाउँछ।"},
+    fact:{en:"A baby is born with about 300 bones; many fuse together, so an adult has 206.", ne:"बच्चा जन्मँदा झण्डै ३०० हड्डी हुन्छन्, तर ठूलो हुँदा जोडिएर वयस्कमा २०६ मात्र रहन्छन्।"} },
+  muscles: { system:"muscular",
+    name:{en:"Muscles", ne:"मांसपेशी"},
+    location:{en:"Layered over the skeleton, all over the body.", ne:"हड्डीमाथि तह बनेर सारा शरीरमा फैलिएका।"},
+    fn:{en:"Muscles contract and relax to move bones at the joints, and also power the heartbeat, breathing, and digestion. Skeletal muscles are the ones you control on purpose, like when you walk or write.", ne:"मांसपेशी खुम्चिएर र फैलिएर हड्डीलाई चाल्छन्। केही मांसपेशी आफैं काम गर्छन् (जस्तै हृदयको), केही हामी आफैं चलाउँछौं (जस्तै हातखुट्टाका)।"},
+    fact:{en:"The body has over 600 muscles, making up roughly 40% of body weight.", ne:"शरीरमा ६०० भन्दा बढी मांसपेशी हुन्छन्, जुन शरीरको तौलको झण्डै ४०% हुन्छ।"} },
+  skin: { system:"integumentary",
+    name:{en:"Skin", ne:"छाला"},
+    location:{en:"Covers the entire outside of the body.", ne:"सम्पूर्ण शरीरको बाहिरी सतह ढाक्ने।"},
+    fn:{en:"Skin is the body's largest organ. It protects against injury, germs and sunlight, helps control body temperature through sweat, and lets you feel touch, heat, cold and pain.", ne:"छाला शरीरको सबैभन्दा ठूलो अंग हो। यसले चोटपटक, किटाणु र घामबाट जोगाउँछ, पसिनाद्वारा तापक्रम नियन्त्रण गर्छ, र छुनु-गर्मी-चिसो महसुस गराउँछ।"},
+    fact:{en:"Skin renews itself constantly — the outer layer is fully replaced roughly once a month.", ne:"छालाले आफूलाई निरन्तर नवीकरण गर्छ — बाहिरी तह झण्डै महिनैपिच्छे फेरिन्छ।"} }
+};
+
+const ORGAN_ORDER = ["brain","heart","lungs","liver","stomach","intestines","kidneys","skeleton","muscles","skin"];
+
+const LANDMARKS = {
+  skull:{en:"Skull", ne:"खोपडी"}, ribs:{en:"Ribs", ne:"करेस (पाँजर)"}, pelvis:{en:"Pelvis", ne:"श्रोणि"},
+  femur:{en:"Femur", ne:"तिघ्राको हड्डी"}, clavicle:{en:"Clavicle", ne:"ह्यांसुली"}, spine:{en:"Spine", ne:"मेरुदण्ड"},
+  humerus:{en:"Humerus", ne:"पाखुराको हड्डी"}, shin:{en:"Tibia / Fibula", ne:"पिँडुलाको हड्डी"},
+  deltoid:{en:"Deltoid", ne:"डेल्टोइड"}, pectoralis:{en:"Pectoralis Major", ne:"पेक्टोरालिस मेजर"},
+  biceps:{en:"Biceps Brachii", ne:"बाइसेप्स"}, rectus:{en:"Rectus Abdominis", ne:"पेटको मांसपेशी"},
+  quadriceps:{en:"Quadriceps", ne:"क्वाड्रिसेप्स"}, gastrocnemius:{en:"Gastrocnemius", ne:"पिँडुलाको मांसपेशी"},
+  obliques:{en:"Obliques", ne:"ओब्लिक्स"}, trapezius:{en:"Trapezius", ne:"ट्रापिजियस"},
+  spinalcord:{en:"Spinal Cord", ne:"मेरुरज्जु"}, nerves:{en:"Peripheral Nerves", ne:"स्नायु"},
+  aorta:{en:"Aorta", ne:"महाधमनी"}, vessels:{en:"Blood Vessels", ne:"रक्तनली"},
+  trachea:{en:"Trachea", ne:"श्वासनली"}, ureter:{en:"Ureter", ne:"मूत्रनली"}, bladder:{en:"Bladder", ne:"मूत्राशय"},
+  esophagus:{en:"Esophagus", ne:"आहारनली"},
+  epidermis:{en:"Epidermis", ne:"बाहिरी तह"}, dermis:{en:"Dermis", ne:"मध्य तह"}, hypodermis:{en:"Hypodermis", ne:"भित्री तह"}
+};
+
+const SYSTEMS = {
+  nervous:{ name:{en:"Nervous System", ne:"स्नायु प्रणाली"}, organs:["brain"],
+    overview:{en:"The brain, spinal cord, and nerves form the body's communication network, carrying signals to and from every part of the body.", ne:"मस्तिष्क, मेरुदण्ड र स्नायुले मिलेर शरीरको सञ्चार सञ्जाल बनाउँछन्।"} },
+  circulatory:{ name:{en:"Circulatory System", ne:"रक्त परिसंचरण प्रणाली"}, organs:["heart"],
+    overview:{en:"The heart, blood vessels, and blood move oxygen, nutrients, and waste around the body, completing a full circuit in under a minute.", ne:"हृदय, रक्तनली र रगतले मिलेर सारा शरीरमा अक्सिजन र पोषक तत्व पुर्‍याउँछन्।"} },
+  respiratory:{ name:{en:"Respiratory System", ne:"श्वासप्रश्वास प्रणाली"}, organs:["lungs"],
+    overview:{en:"This system moves air in and out of the lungs and exchanges oxygen for carbon dioxide thousands of times a day.", ne:"यस प्रणालीले फोक्सोमा हावा ल्याउँछ र अक्सिजन-कार्बन डाइअक्साइड साटासाट गर्छ।"} },
+  digestive:{ name:{en:"Digestive System", ne:"पाचन प्रणाली"}, organs:["liver","stomach","intestines"],
+    overview:{en:"A long tube running from mouth to anus, helped by the liver, breaks food down and absorbs its nutrients.", ne:"मुखदेखि गुदासम्म फैलिएको लामो नलीले खाना पचाउँछ र पोषक तत्व सोस्छ।"} },
+  excretory:{ name:{en:"Excretory System", ne:"उत्सर्जन प्रणाली"}, organs:["kidneys"],
+    overview:{en:"The kidneys, along with the ureters and bladder, filter the blood and remove waste from the body as urine.", ne:"मृगौला, मूत्रनली र मूत्राशयले रगत छानेर फोहोर पिसाबको रूपमा बाहिर पठाउँछ।"} },
+  skeletal:{ name:{en:"Skeletal System", ne:"हाड प्रणाली"}, organs:["skeleton"],
+    overview:{en:"Around 206 bones form the adult skeleton. Together they support the body, protect vital organs, and anchor the muscles that move you.", ne:"वयस्क शरीरमा २०६ हड्डी हुन्छन्, जसले शरीरलाई सहारा दिन्छ र महत्वपूर्ण अंग जोगाउँछ।"} },
+  muscular:{ name:{en:"Muscular System", ne:"मांसपेशी प्रणाली"}, organs:["muscles"],
+    overview:{en:"Muscles pull on bones to create movement, and keep organs like the heart working nonstop.", ne:"मांसपेशीले हड्डी तानेर चाल उत्पन्न गर्छ र हृदयजस्ता अंगलाई निरन्तर चलाउँछ।"} },
+  integumentary:{ name:{en:"Integumentary System (Skin)", ne:"छाला प्रणाली"}, organs:["skin"],
+    overview:{en:"Skin, hair, and nails form a protective barrier and the body's largest sensory surface.", ne:"छाला, कपाल र नङले शरीरको सुरक्षा तह बनाउँछन्।"} }
+};
+
+/* ============================================================
+   STUDY IMAGES (realistic 3D renders — Blausen Medical / Anatomography (CC BY)
+   ============================================================ */
+const COMMONS_BASE = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+const IMAGES = {
+  /* organs — realistic 3D medical renders (Blausen Medical / Anatomography / OpenStax) */
+  brain:{ file:"Blausen 0115 BrainStructures.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Brain structures — realistic 3D view", ne:"मस्तिष्कका संरचनाहरू — यथार्थ 3D दृश्य" } },
+  heart:{ file:"Blausen 0462 HeartAnatomy.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Anatomy of the heart — realistic 3D", ne:"मुटुको 3D संरचना — यथार्थ चित्र" } },
+  lungs:{ file:"Blausen 0770 RespiratorySystem 02.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Lungs and respiratory system — realistic 3D", ne:"फोक्सो र श्वास प्रणाली — यथार्थ 3D" } },
+  liver:{ file:"Liver 01 anterior view.png", credit:"Anatomography / BodyParts3D / Wikimedia Commons (CC BY 2.1 JP)",
+    caption:{ en:"Liver, front view — realistic 3D model", ne:"कलेजो, अगाडिको दृश्य — यथार्थ 3D मोडेल" } },
+  stomach:{ file:"Blausen 0432 GastroIntestinalSystem.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Stomach in the gastrointestinal system — realistic 3D", ne:"पाचन प्रणालीमा पेट — यथार्थ 3D" } },
+  intestines:{ file:"Blausen 0817 SmallIntestine Anatomy.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Small intestine — realistic 3D", ne:"सानो आन्द्रा — यथार्थ 3D" } },
+  kidneys:{ file:"Blausen 0592 KidneyAnatomy 01.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Kidney anatomy — realistic 3D", ne:"मृगौलाको 3D संरचना — यथार्थ" } },
+  skeleton:{ file:"Axial Skeleton.png", credit:"OpenStax / Wikimedia Commons (CC BY 4.0)",
+    caption:{ en:"Axial skeleton — realistic 3D", ne:"अक्षीय कंकाल — यथार्थ 3D" } },
+  muscles:{ file:"1105 Anterior and Posterior Views of Muscles.jpg", credit:"OpenStax / Wikimedia Commons (CC BY 4.0)",
+    caption:{ en:"Muscles, front and back views — realistic", ne:"अगाडि-पछाडिका मांसपेशी — यथार्थ" } },
+  skin:{ file:"Blausen 0810 SkinAnatomy 01.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Skin layers — realistic 3D", ne:"छालाका तहहरू — यथार्थ 3D" } },
+  /* systems — realistic 3D */
+  nervous:{ file:"Blausen 0216 CerebrospinalSystem.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Brain and spinal cord — cerebrospinal system", ne:"मस्तिष्क र सुषुम्ना — स्नायु प्रणाली" } },
+  circulatory:{ file:"Blausen 0462 HeartAnatomy.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Heart and circulation — realistic 3D", ne:"मुटु र रक्तसञ्चार — यथार्थ 3D" } },
+  respiratory:{ file:"Blausen 0770 RespiratorySystem 02.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Respiratory system — realistic 3D", ne:"श्वासप्रश्वास प्रणाली — यथार्थ 3D" } },
+  digestive:{ file:"Blausen 0316 DigestiveSystem.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Digestive system — realistic 3D", ne:"पाचन प्रणाली — यथार्थ 3D" } },
+  excretory:{ file:"Blausen 0593 KidneyAnatomy 02.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Kidney and urinary system — realistic 3D", ne:"मृगौला र मूत्र प्रणाली — यथार्थ 3D" } },
+  skeletal:{ file:"Axial Skeleton.png", credit:"OpenStax / Wikimedia Commons (CC BY 4.0)",
+    caption:{ en:"Skeletal system — realistic 3D", ne:"कंकाल प्रणाली — यथार्थ 3D" } },
+  muscular:{ file:"1105 Anterior and Posterior Views of Muscles.jpg", credit:"OpenStax / Wikimedia Commons (CC BY 4.0)",
+    caption:{ en:"Muscular system — realistic", ne:"मांसपेशी प्रणाली — यथार्थ" } },
+  integumentary:{ file:"Blausen 0810 SkinAnatomy 01.png", credit:"Blausen Medical / Wikimedia Commons (CC BY 3.0)",
+    caption:{ en:"Skin and integumentary system — realistic 3D", ne:"छाला र आवरण प्रणाली — यथार्थ 3D" } }
+};
+
+function imageBlockHtml(id){
+  var im = IMAGES[id];
+  if(!im) return "";
+  var src = COMMONS_BASE + encodeURIComponent(im.file) + "?width=600";
+  var pageUrl = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(im.file);
+  return '<div class="info-image-block">' +
+    '<img src="' + src + '" alt="' + im.caption[state.lang] + '" loading="lazy">' +
+    '<div class="info-image-caption">' + im.caption[state.lang] + '</div>' +
+    '<div class="info-image-credit">' + t("imageSource") + ': <a href="' + pageUrl + '" target="_blank" rel="noopener">' + im.credit + '</a></div>' +
+    '</div>';
+}
+
+function bindImageFallback(){
+  var img = infoPanel.querySelector(".info-image-block img");
+  if(img){
+    img.addEventListener("error", function(){
+      var block = img.closest(".info-image-block");
+      if(block) block.innerHTML = '<div class="info-image-fallback">' + t("imageUnavailable") + "</div>";
+    });
+  }
+}
+
+const UI = {
+  en:{ searchPlaceholder:"Search an organ…", allSystems:"Overview", clickPrompt:"Click any part of the body to explore it.",
+    welcomeTitle:"Welcome, Grade 10 explorers!",
+    welcomeBody:"The human body is a living structure made of trillions of cells working together as tissues, organs, and systems. This notebook lets you explore ten major parts — tap one on the diagram, or pick a system from the green panel, to begin.",
+    locationLabel:"Location", functionLabel:"Function", factLabel:"Quick fact", systemLabel:"System",
+    askTutor:"Ask the AI Tutor", askPlaceholder:"Ask a question about this organ…", askButton:"Ask", thinking:"Thinking…",
+    back:"Back", next:"Next", fullscreen:"FULL SCREEN", exitFullscreen:"EXIT SCREEN", grade:"GRADE - 10",
+    clear:"Clear", shapes:"Shapes", rectangle:"Rectangle", circle:"Circle", arrow:"Arrow", line:"Line",
+    organsInSystem:"Organs in this system", aiError:"Couldn't reach the AI tutor. Please try again.",
+    aiKeySettings:"AI Tutor API key settings", aiKeyNote:"This page calls Anthropic's API straight from the browser, so live answers need your own Anthropic API key saved on this device. Get one at console.anthropic.com. ⚠️ Anyone using this browser can see this key in network requests — fine for your own testing, but for a public class site, send requests through a small server-side proxy instead so students never see the key.",
+    aiKeyPlaceholder:"sk-ant-…", aiKeySave:"Save", aiKeyClear:"Remove", aiKeySaved:"Key saved on this device.", aiKeyRemoved:"Key removed.",
+    aiNoKey:"The AI Tutor needs an Anthropic API key to answer outside Claude.ai. Click ⚙ above and add your own key to turn this on.",
+    aiBadKey:"That API key was rejected. Double-check it in the ⚙ settings.",
+    real3d:"Real 3D", realNoteTemplate:"Real, professionally-built model (external) — now showing the {system}. Rotate and zoom freely; picking a part inside it won't change the notebook's info panel.",
+    by:"by", viaSketchfab:"via Sketchfab", real3dModelLabel:"3D model:", imageSource:"Source", imageUnavailable:"Image could not be loaded. Please check your internet connection." },
+  ne:{ searchPlaceholder:"अंग खोज्नुहोस्…", allSystems:"सम्पूर्ण", clickPrompt:"थप जान्न शरीरको कुनै पनि भागमा क्लिक गर्नुहोस्।",
+    welcomeTitle:"स्वागत छ, कक्षा १० का विद्यार्थीहरू!",
+    welcomeBody:"मानव शरीर करोडौं कोषले मिलेर बनेको जीवित संरचना हो, जुन तन्तु, अंग र प्रणालीमा व्यवस्थित छ। यो नोटबुकमा दायाँतिरको चित्रमा कुनै अंगमा थिच्नुहोस् वा बायाँको हरियो प्यानलबाट प्रणाली छान्नुहोस्।",
+    locationLabel:"स्थान", functionLabel:"काम", factLabel:"रोचक तथ्य", systemLabel:"प्रणाली",
+    askTutor:"एआई शिक्षकलाई सोध्नुहोस्", askPlaceholder:"यस अंगको बारेमा प्रश्न सोध्नुहोस्…", askButton:"सोध्नुहोस्", thinking:"सोच्दै…",
+    back:"पछाडि", next:"अगाडि", fullscreen:"पूर्ण स्क्रिन", exitFullscreen:"स्क्रिनबाट बाहिर", grade:"कक्षा - १०",
+    clear:"मेटाउनुहोस्", shapes:"आकार", rectangle:"आयत", circle:"गोलो", arrow:"काँड", line:"रेखा",
+    organsInSystem:"यस प्रणालीका अंगहरू", aiError:"एआईसँग जडान गर्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।",
+    aiKeySettings:"एआई शिक्षक API कुञ्जी सेटिङ", aiKeyNote:"यो पृष्ठले ब्राउजरबाटै सिधै Anthropic को API लाई अनुरोध पठाउँछ, त्यसैले प्रत्यक्ष जवाफका लागि यस डिभाइसमा तपाईंको आफ्नै Anthropic API कुञ्जी सुरक्षित हुनुपर्छ। console.anthropic.com बाट लिन सकिन्छ। ⚠️ यो ब्राउजर प्रयोग गर्ने जो कोहीले नेटवर्क अनुरोधमा यो कुञ्जी देख्न सक्छ — आफ्नै परीक्षणका लागि ठिक छ, तर सार्वजनिक कक्षा साइटका लागि विद्यार्थीले कुञ्जी कहिल्यै नदेख्ने गरी सानो सर्भर-साइड प्रोक्सी प्रयोग गर्नुहोस्।",
+    aiKeyPlaceholder:"sk-ant-…", aiKeySave:"सुरक्षित गर्नुहोस्", aiKeyClear:"हटाउनुहोस्", aiKeySaved:"कुञ्जी यस डिभाइसमा सुरक्षित भयो।", aiKeyRemoved:"कुञ्जी हटाइयो।",
+    aiNoKey:"Claude.ai बाहिर जवाफ दिन एआई शिक्षकलाई Anthropic API कुञ्जी चाहिन्छ। माथिको ⚙ मा क्लिक गरी आफ्नो कुञ्जी थप्नुहोस्।",
+    aiBadKey:"त्यो API कुञ्जी अस्वीकृत भयो। ⚙ सेटिङमा जाँच गर्नुहोस्।",
+    real3d:"वास्तविक 3D", realNoteTemplate:"वास्तविक, व्यावसायिक स्तरको मोडेल (बाह्य) — हाल {system} देखाइएको छ। घुमाउन र जुम गर्न मिल्छ; यसभित्र कुनै भाग छान्दा नोटबुकको सूचना प्यानल परिवर्तन हुँदैन।",
+    by:"द्वारा", viaSketchfab:"Sketchfab मार्फत", real3dModelLabel:"3D मोडेल:", imageSource:"स्रोत", imageUnavailable:"तस्बिर लोड हुन सकेन। इन्टरनेट जडान जाँच गर्नुहोस्।" }
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = { lang:"en", selectedOrgan:null, selectedSystem:"all", tool:"select", penColor:"#1a1a1a", drawing:false, dragStart:null, organIndex:-1 };
+function t(key){ return UI[state.lang][key]; }
+
+/* ============================================================
+   ELEMENT REFS
+   ============================================================ */
+const appFrame = document.getElementById("appFrame");
+const notebook = document.getElementById("notebook");
+const canvas = document.getElementById("annotCanvas");
+const ctx = canvas.getContext("2d");
+const infoPanel = document.getElementById("infoPanel");
+const fsBtn = document.getElementById("fullscreenBtn");
+const shapesBtn = document.getElementById("shapesBtn");
+const shapesMenu = document.getElementById("shapesMenu");
+const searchInput = document.getElementById("searchInput");
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderChrome(){
+  searchInput.placeholder = t("searchPlaceholder");
+  document.getElementById("backBtn").textContent = "◄ " + t("back");
+  document.getElementById("nextBtn").textContent = t("next") + " ►";
+  document.getElementById("clearBtn").textContent = t("clear");
+  document.getElementById("shapesLabel").textContent = t("shapes");
+  document.querySelectorAll("#shapesMenu button").forEach(function(b){ b.textContent = t(b.dataset.shape); });
+  document.getElementById("gradeBadge").textContent = t("grade");
+  document.getElementById("diagramHint").textContent = t("clickPrompt");
+  document.getElementById("realTabBtn").textContent = t("real3d");
+  updateFsLabel();
+  document.querySelectorAll(".system-btn").forEach(function(b){
+    var sys = b.dataset.system;
+    var label = sys === "all" ? t("allSystems") : SYSTEMS[sys].name[state.lang];
+    b.querySelector(".sys-label").textContent = label;
+  });
+}
+
+function updateDiagramClasses(){
+  document.querySelectorAll(".organ-hotspot").forEach(function(el){
+    var id = el.dataset.organ;
+    el.classList.remove("dimmed","in-system","selected");
+    if(state.selectedOrgan){
+      if(id === state.selectedOrgan) el.classList.add("selected");
+      else el.classList.add("dimmed");
+    } else if(state.selectedSystem !== "all"){
+      var sys = SYSTEMS[state.selectedSystem];
+      if(sys.organs.indexOf(id) !== -1) el.classList.add("in-system");
+      else el.classList.add("dimmed");
+    }
+  });
+  document.querySelectorAll(".organ-label").forEach(function(el){
+    var id = el.dataset.organ;
+    el.classList.remove("dimmed");
+    if(state.selectedOrgan && id !== state.selectedOrgan) el.classList.add("dimmed");
+    else if(!state.selectedOrgan && state.selectedSystem !== "all" && SYSTEMS[state.selectedSystem].organs.indexOf(id) === -1) el.classList.add("dimmed");
+  });
+  document.getElementById("skeletonLayer").classList.toggle("active", state.selectedSystem === "skeletal");
+  document.getElementById("muscleLayer").classList.toggle("active", state.selectedSystem === "muscular");
+  document.getElementById("nervousLayer").classList.toggle("active", state.selectedSystem === "nervous");
+  document.getElementById("circulatoryLayer").classList.toggle("active", state.selectedSystem === "circulatory");
+  document.getElementById("respiratoryLayer").classList.toggle("active", state.selectedSystem === "respiratory");
+  document.getElementById("excretoryLayer").classList.toggle("active", state.selectedSystem === "excretory");
+  document.getElementById("digestiveLayer").classList.toggle("active", state.selectedSystem === "digestive");
+  document.getElementById("integumentaryLayer").classList.toggle("active", state.selectedSystem === "integumentary");
+  if(typeof threeState !== "undefined" && threeState) updateThreeSelection();
+  if(document.getElementById("realTabBtn").classList.contains("active")) updateRealModel();
+}
+
+function updateTitlesAndLabels(){
+  document.querySelectorAll(".organ-hotspot").forEach(function(el){
+    var id = el.dataset.organ;
+    var name = ORGANS[id].name[state.lang];
+    var titleEl = el.querySelector("title");
+    if(titleEl) titleEl.textContent = name;
+    el.setAttribute("aria-label", name);
+  });
+  document.querySelectorAll("#labelLayer text[data-organ]").forEach(function(el){
+    el.textContent = ORGANS[el.dataset.organ].name[state.lang];
+  });
+  document.querySelectorAll("[data-landmark]").forEach(function(el){
+    el.textContent = LANDMARKS[el.dataset.landmark][state.lang];
+  });
+}
+
+function highlightSidebarSystem(){
+  document.querySelectorAll(".system-btn").forEach(function(b){
+    b.classList.toggle("active", b.dataset.system === state.selectedSystem);
+  });
+}
+
+function renderInfoPanel(){
+  if(state.selectedOrgan){
+    var o = ORGANS[state.selectedOrgan];
+    infoPanel.innerHTML =
+      '<div class="info-eyebrow">' + SYSTEMS[o.system].name[state.lang] + '</div>' +
+      '<h2 class="info-title">' + o.name[state.lang] + '</h2>' +
+      imageBlockHtml(state.selectedOrgan) +
+      '<div class="info-block"><span class="info-label">' + t("locationLabel") + '</span><p>' + o.location[state.lang] + '</p></div>' +
+      '<div class="info-block"><span class="info-label">' + t("functionLabel") + '</span><p>' + o.fn[state.lang] + '</p></div>' +
+      '<div class="info-block fact-block"><span class="info-label">' + t("factLabel") + '</span><p>' + o.fact[state.lang] + '</p></div>' +
+      '<div class="ai-tutor"><div class="ai-tutor-head"><h3>🎓 ' + t("askTutor") + '</h3><button type="button" class="ai-key-btn" id="aiKeyBtn" title="' + t("aiKeySettings") + '">⚙</button></div>' +
+      '<div class="ai-key-panel" id="aiKeyPanel" style="display:none"><p>' + t("aiKeyNote") + '</p>' +
+      '<div class="ai-key-row"><input id="aiKeyInput" type="password" autocomplete="off" placeholder="' + t("aiKeyPlaceholder") + '"><button type="button" id="aiKeySaveBtn">' + t("aiKeySave") + '</button><button type="button" id="aiKeyClearBtn">' + t("aiKeyClear") + '</button></div>' +
+      '<div class="ai-key-status" id="aiKeyStatus"></div></div>' +
+      '<div class="ai-log" id="aiLog"></div>' +
+      '<form id="aiForm"><input id="aiInput" type="text" autocomplete="off" placeholder="' + t("askPlaceholder") + '"><button type="submit">' + t("askButton") + '</button></form></div>';
+    document.getElementById("aiForm").addEventListener("submit", handleAskSubmit);
+    initAiKeyPanel();
+    bindImageFallback();
+  } else if(state.selectedSystem !== "all"){
+    var s = SYSTEMS[state.selectedSystem];
+    var chips = s.organs.map(function(id){
+      return '<button class="organ-chip" data-organ="' + id + '">' + ORGANS[id].name[state.lang] + "</button>";
+    }).join("");
+    infoPanel.innerHTML =
+      '<div class="info-eyebrow">' + t("systemLabel") + '</div>' +
+      '<h2 class="info-title">' + s.name[state.lang] + '</h2>' +
+      imageBlockHtml(state.selectedSystem) +
+      '<p class="system-overview">' + s.overview[state.lang] + '</p>' +
+      '<div class="info-block"><span class="info-label">' + t("organsInSystem") + '</span><div class="chip-row">' + chips + '</div></div>';
+    infoPanel.querySelectorAll(".organ-chip").forEach(function(btn){
+      btn.addEventListener("click", function(){ selectOrgan(btn.dataset.organ); });
+    });
+    bindImageFallback();
+  } else {
+    infoPanel.innerHTML =
+      '<h2 class="info-title">' + t("welcomeTitle") + '</h2>' +
+      '<p>' + t("welcomeBody") + '</p>' +
+      '<p class="click-prompt">' + t("clickPrompt") + '</p>';
+  }
+}
+
+/* ============================================================
+   SELECTION LOGIC
+   ============================================================ */
+function selectOrgan(id){
+  state.selectedOrgan = id;
+  state.selectedSystem = ORGANS[id].system;
+  var idx = ORGAN_ORDER.indexOf(id);
+  if(idx !== -1) state.organIndex = idx;
+  updateDiagramClasses();
+  renderInfoPanel();
+  highlightSidebarSystem();
+}
+function selectSystem(sysId){
+  state.selectedSystem = sysId;
+  state.selectedOrgan = null;
+  updateDiagramClasses();
+  renderInfoPanel();
+  highlightSidebarSystem();
+}
+function showOverview(){
+  state.selectedSystem = "all";
+  state.selectedOrgan = null;
+  updateDiagramClasses();
+  renderInfoPanel();
+  highlightSidebarSystem();
+}
+function nextOrgan(){
+  state.organIndex = (state.organIndex + 1) % ORGAN_ORDER.length;
+  selectOrgan(ORGAN_ORDER[state.organIndex]);
+}
+function prevOrgan(){
+  state.organIndex = (state.organIndex - 1 + ORGAN_ORDER.length) % ORGAN_ORDER.length;
+  selectOrgan(ORGAN_ORDER[state.organIndex]);
+}
+
+document.querySelectorAll(".organ-hotspot").forEach(function(el){
+  el.addEventListener("click", function(){ selectOrgan(el.dataset.organ); });
+  el.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); selectOrgan(el.dataset.organ); }
+  });
+  el.addEventListener("mouseenter", function(){ showTooltip(el); });
+  el.addEventListener("mouseleave", hideTooltip);
+  el.addEventListener("focus", function(){ showTooltip(el); });
+  el.addEventListener("blur", hideTooltip);
+});
+var organTooltip = document.getElementById("organTooltip");
+function showTooltip(el){
+  var id = el.dataset.organ;
+  var rect = el.getBoundingClientRect();
+  var hostRect = notebook.getBoundingClientRect();
+  organTooltip.textContent = ORGANS[id].name[state.lang];
+  organTooltip.style.left = (rect.left + rect.width/2 - hostRect.left) + "px";
+  organTooltip.style.top = (rect.top - hostRect.top) + "px";
+  organTooltip.classList.add("show");
+}
+function hideTooltip(){ organTooltip.classList.remove("show"); }
+document.querySelectorAll(".system-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var sys = btn.dataset.system;
+    if(sys === "all") showOverview(); else selectSystem(sys);
+  });
+});
+document.getElementById("backBtn").addEventListener("click", prevOrgan);
+document.getElementById("nextBtn").addEventListener("click", nextOrgan);
+
+searchInput.addEventListener("keydown", function(e){
+  if(e.key === "Enter"){
+    var q = e.target.value.trim().toLowerCase();
+    var match = ORGAN_ORDER.find(function(id){
+      return ORGANS[id].name.en.toLowerCase().indexOf(q) !== -1 || ORGANS[id].name.ne.indexOf(e.target.value.trim()) !== -1;
+    });
+    if(match){ selectOrgan(match); }
+    else {
+      searchInput.classList.add("no-match");
+      setTimeout(function(){ searchInput.classList.remove("no-match"); }, 600);
+    }
+  }
+});
+
+/* ============================================================
+   LANGUAGE TOGGLE
+   ============================================================ */
+document.querySelectorAll(".lang-seg").forEach(function(seg){
+  seg.addEventListener("click", function(){
+    state.lang = seg.dataset.lang;
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll(".lang-seg").forEach(function(s){ s.classList.toggle("active", s === seg); });
+    renderChrome();
+    renderInfoPanel();
+    updateTitlesAndLabels();
+    if(document.getElementById("realTabBtn").classList.contains("active")) updateRealModel();
+  });
+});
+
+/* ============================================================
+   FULLSCREEN
+   ============================================================ */
+function updateFsLabel(){
+  var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  fsBtn.textContent = isFs ? t("exitFullscreen") : t("fullscreen");
+}
+fsBtn.addEventListener("click", function(){
+  var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if(!isFs){
+    var req = appFrame.requestFullscreen || appFrame.webkitRequestFullscreen;
+    if(req) req.call(appFrame);
+  } else {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if(exit) exit.call(document);
+  }
+});
+document.addEventListener("fullscreenchange", updateFsLabel);
+document.addEventListener("webkitfullscreenchange", updateFsLabel);
+
+/* ============================================================
+   SHAPES DROPDOWN
+   ============================================================ */
+shapesBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  shapesMenu.classList.toggle("open");
+});
+document.addEventListener("click", function(){ shapesMenu.classList.remove("open"); });
+shapesMenu.querySelectorAll("button").forEach(function(btn){
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    state.tool = "shape-" + btn.dataset.shape;
+    updateToolUI();
+    shapesMenu.classList.remove("open");
+  });
+});
+
+/* ============================================================
+   PEN / ERASER / COLOR / CLEAR
+   ============================================================ */
+var penBtn = document.getElementById("penBtn");
+var eraserBtn = document.getElementById("eraserBtn");
+function setTool(tool){
+  state.tool = (state.tool === tool) ? "select" : tool;
+  updateToolUI();
+}
+function updateToolUI(){
+  var drawing = state.tool !== "select";
+  canvas.style.pointerEvents = drawing ? "auto" : "none";
+  canvas.style.cursor = drawing ? "crosshair" : "default";
+  penBtn.classList.toggle("active", state.tool === "pen");
+  eraserBtn.classList.toggle("active", state.tool === "eraser");
+  shapesBtn.classList.toggle("active", state.tool.indexOf("shape-") === 0);
+}
+penBtn.addEventListener("click", function(){ setTool("pen"); });
+eraserBtn.addEventListener("click", function(){ setTool("eraser"); });
+document.querySelectorAll(".color-dot").forEach(function(dot){
+  dot.addEventListener("click", function(){
+    state.penColor = dot.dataset.color;
+    if(state.tool === "select") state.tool = "pen";
+    updateToolUI();
+    document.querySelectorAll(".color-dot").forEach(function(d){ d.classList.toggle("active-color", d === dot); });
+  });
+});
+document.getElementById("clearBtn").addEventListener("click", function(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+/* ============================================================
+   ANNOTATION CANVAS
+   ============================================================ */
+function resizeCanvas(){
+  var rect = notebook.getBoundingClientRect();
+  var dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  canvas.style.width = rect.width + "px";
+  canvas.style.height = rect.height + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+}
+window.addEventListener("resize", resizeCanvas);
+
+var lastPoint = null, snapshotData = null;
+function getPos(evt){
+  var rect = canvas.getBoundingClientRect();
+  var clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+  var clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+  return { x: clientX - rect.left, y: clientY - rect.top };
+}
+function onPointerDown(evt){
+  if(state.tool === "select") return;
+  evt.preventDefault();
+  var p = getPos(evt);
+  state.drawing = true;
+  lastPoint = p;
+  if(state.tool.indexOf("shape-") === 0){
+    snapshotData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    state.dragStart = p;
+  } else if(state.tool === "pen"){
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = state.penColor;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  } else if(state.tool === "eraser"){
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  }
+}
+function onPointerMove(evt){
+  if(!state.drawing) return;
+  evt.preventDefault();
+  var p = getPos(evt);
+  if(state.tool === "pen" || state.tool === "eraser"){
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  } else if(state.tool.indexOf("shape-") === 0 && state.dragStart){
+    ctx.putImageData(snapshotData, 0, 0);
+    drawShapePreview(state.dragStart, p);
+  }
+  lastPoint = p;
+}
+function onPointerUp(){
+  if(!state.drawing) return;
+  state.drawing = false;
+  if(state.tool.indexOf("shape-") === 0 && state.dragStart && lastPoint){
+    ctx.putImageData(snapshotData, 0, 0);
+    drawShapePreview(state.dragStart, lastPoint);
+    snapshotData = null;
+    state.dragStart = null;
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+function drawShapePreview(start, end){
+  ctx.save();
+  ctx.strokeStyle = state.penColor;
+  ctx.lineWidth = 3;
+  var kind = state.tool.replace("shape-", "");
+  ctx.beginPath();
+  if(kind === "rectangle"){
+    ctx.strokeRect(Math.min(start.x,end.x), Math.min(start.y,end.y), Math.abs(end.x-start.x), Math.abs(end.y-start.y));
+  } else if(kind === "circle"){
+    var rx = Math.max(Math.abs(end.x-start.x)/2, 1), ry = Math.max(Math.abs(end.y-start.y)/2, 1);
+    var cx = (start.x+end.x)/2, cy = (start.y+end.y)/2;
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI*2);
+    ctx.stroke();
+  } else if(kind === "line"){
+    ctx.moveTo(start.x, start.y); ctx.lineTo(end.x, end.y); ctx.stroke();
+  } else if(kind === "arrow"){
+    ctx.moveTo(start.x, start.y); ctx.lineTo(end.x, end.y); ctx.stroke();
+    var angle = Math.atan2(end.y-start.y, end.x-start.x);
+    var headLen = 12;
+    ctx.beginPath();
+    ctx.moveTo(end.x, end.y);
+    ctx.lineTo(end.x - headLen*Math.cos(angle-Math.PI/6), end.y - headLen*Math.sin(angle-Math.PI/6));
+    ctx.moveTo(end.x, end.y);
+    ctx.lineTo(end.x - headLen*Math.cos(angle+Math.PI/6), end.y - headLen*Math.sin(angle+Math.PI/6));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+canvas.addEventListener("mousedown", onPointerDown);
+canvas.addEventListener("mousemove", onPointerMove);
+window.addEventListener("mouseup", onPointerUp);
+canvas.addEventListener("touchstart", onPointerDown, {passive:false});
+canvas.addEventListener("touchmove", onPointerMove, {passive:false});
+canvas.addEventListener("touchend", onPointerUp);
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+document.addEventListener("keydown", function(e){
+  var tag = (document.activeElement && document.activeElement.tagName) || "";
+  if(tag === "INPUT" || tag === "TEXTAREA") return;
+  if(e.key === "ArrowRight"){ nextOrgan(); }
+  else if(e.key === "ArrowLeft"){ prevOrgan(); }
+  else if(e.key.toLowerCase() === "f"){ fsBtn.click(); }
+});
+
+/* ============================================================
+   AI ANATOMY TUTOR (calls Claude via the Anthropic API)
+
+   Two ways this can reach the API:
+   1. Running inside a Claude.ai Artifact — the platform proxies and
+      authenticates calls to api.anthropic.com automatically, so no
+      key is needed (this is the ORIGINAL behaviour, unchanged below
+      when no local key is configured).
+   2. Opened as a standalone file outside Claude.ai (a real browser
+      hitting api.anthropic.com directly) — this needs a real API
+      key and Anthropic's CORS opt-in header, since a bare browser
+      fetch to the API is otherwise blocked. The settings (⚙) panel
+      lets whoever runs this page paste their own key, stored only
+      in this browser's localStorage — see the on-screen note for
+      why that's fine for personal/testing use but not for a public
+      class site (the key would be visible to anyone using the page).
+   ============================================================ */
+function getStoredApiKey(){
+  try{ return window.localStorage.getItem("mgw_ai_tutor_key") || ""; }catch(e){ return ""; }
+}
+function setStoredApiKey(key){
+  try{ window.localStorage.setItem("mgw_ai_tutor_key", key); return true; }catch(e){ return false; }
+}
+function clearStoredApiKey(){
+  try{ window.localStorage.removeItem("mgw_ai_tutor_key"); return true; }catch(e){ return false; }
+}
+function initAiKeyPanel(){
+  var btn = document.getElementById("aiKeyBtn");
+  var panel = document.getElementById("aiKeyPanel");
+  var input = document.getElementById("aiKeyInput");
+  var status = document.getElementById("aiKeyStatus");
+  if(!btn || !panel || !input) return;
+  input.value = getStoredApiKey();
+  btn.addEventListener("click", function(){
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("aiKeySaveBtn").addEventListener("click", function(){
+    var v = input.value.trim();
+    if(!v) return;
+    setStoredApiKey(v);
+    status.textContent = t("aiKeySaved");
+  });
+  document.getElementById("aiKeyClearBtn").addEventListener("click", function(){
+    clearStoredApiKey();
+    input.value = "";
+    status.textContent = t("aiKeyRemoved");
+  });
+}
+async function askAiTutor(organKey, question, lang){
+  var organ = ORGANS[organKey];
+  var organName = organ.name[lang];
+  var sys = lang === "ne"
+    ? ("तपाईं नेपालका कक्षा १० विद्यार्थीका लागि मैत्रीपूर्ण जीवविज्ञान शिक्षक हुनुहुन्छ। हाल छानिएको अंग हो: " + organName + "। प्रश्नको उत्तर सरल, वैज्ञानिक रूपमा सही, र छोटो (३-५ वाक्य) नेपालीमा दिनुहोस्।")
+    : ("You are a friendly Grade 10 biology tutor. The student is currently exploring: " + organName + ". Answer clearly, scientifically accurately, and concisely (3-5 sentences) in English, suited to a 15-16 year old student.");
+  var apiKey = getStoredApiKey();
+  var headers = { "Content-Type": "application/json" };
+  if(apiKey){
+    headers["x-api-key"] = apiKey;
+    headers["anthropic-version"] = "2023-06-01";
+    headers["anthropic-dangerous-direct-browser-access"] = "true";
+  }
+  try{
+    var res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        model: "claude-haiku-4-5-20251001",
+        max_tokens: 1000,
+        system: sys,
+        messages: [{ role: "user", content: question }]
+      })
+    });
+    if(!res.ok){
+      return res.status === 401 ? (apiKey ? t("aiBadKey") : t("aiNoKey")) : t("aiError");
+    }
+    var data = await res.json();
+    var text = (data.content || []).map(function(b){ return b.text || ""; }).join("\n").trim();
+    return text || t("aiError");
+  } catch(err){
+    return apiKey ? t("aiError") : t("aiNoKey");
+  }
+}
+async function handleAskSubmit(e){
+  e.preventDefault();
+  var input = document.getElementById("aiInput");
+  var q = input.value.trim();
+  if(!q) return;
+  var log = document.getElementById("aiLog");
+  var qDiv = document.createElement("div");
+  qDiv.className = "ai-msg ai-q";
+  qDiv.textContent = q;
+  log.appendChild(qDiv);
+  input.value = "";
+  var loadingDiv = document.createElement("div");
+  loadingDiv.className = "ai-msg ai-a ai-loading";
+  loadingDiv.textContent = t("thinking");
+  log.appendChild(loadingDiv);
+  log.scrollTop = log.scrollHeight;
+  var organId = state.selectedOrgan;
+  var lang = state.lang;
+  var answer = await askAiTutor(organId, q, lang);
+  loadingDiv.textContent = answer;
+  loadingDiv.classList.remove("ai-loading");
+  log.scrollTop = log.scrollHeight;
+}
+
+/* ============================================================
+   3D VIEW (Three.js) — a rotatable, see-through low-poly figure
+   built from the same organ ids and colors as the 2D diagram
+   ============================================================ */
+var ORGAN_COLOR = {
+  brain:0xf4c96b, heart:0xe05a5a, lungs:0x8fd0ea, liver:0xc97a3e,
+  stomach:0xe8a33e, intestines:0xe8c18a, kidneys:0xa85a8a
+};
+var SYSTEM_TINT = { skeletal:0xe8d9b5, muscular:0xd97a6e, integumentary:0xf4c9a0 };
+var threeState = null;
+
+function ensureThree(){
+  if(threeState) return threeState;
+  var container = document.getElementById("threeContainer");
+  if(typeof THREE === "undefined"){
+    container.innerHTML = '<p style="padding:24px;text-align:center;color:#a33;font-size:13px;">The 3D view needs an internet connection to load its graphics library. Please check your connection and try again.</p>';
+    return null;
+  }
+  var w = container.clientWidth || 600, h = container.clientHeight || 520;
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, w/h, 1, 3000);
+  camera.position.set(0, 300, 560);
+  camera.lookAt(0, 260, 0);
+  var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.domElement.style.cursor = "grab";
+  renderer.domElement.style.touchAction = "none";
+  container.innerHTML = "";
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.55);
+  dl.position.set(150, 400, 250);
+  scene.add(dl);
+  var dl2 = new THREE.DirectionalLight(0xffffff, 0.25);
+  dl2.position.set(-150, 100, -200);
+  scene.add(dl2);
+
+  var humanGroup = new THREE.Group();
+  scene.add(humanGroup);
+  var bodyMeshes = [];
+  var meshes = {};
+
+  function addBody(geo, x, y, z, rotZ){
+    var mat = new THREE.MeshStandardMaterial({ color:0xf6dcc4, transparent:true, opacity:0.38, roughness:0.7 });
+    var m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    if(rotZ) m.rotation.z = rotZ;
+    humanGroup.add(m);
+    bodyMeshes.push(m);
+    return m;
+  }
+  function addOrgan(id, geo, x, y, z, scaleXYZ, rotX){
+    var mat = new THREE.MeshStandardMaterial({ color:ORGAN_COLOR[id], roughness:0.5, transparent:true, opacity:1 });
+    var m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    if(scaleXYZ) m.scale.set(scaleXYZ[0], scaleXYZ[1], scaleXYZ[2]);
+    if(rotX) m.rotation.x = rotX;
+    m.userData.organ = id;
+    humanGroup.add(m);
+    if(!meshes[id]) meshes[id] = [];
+    meshes[id].push(m);
+    return m;
+  }
+
+  // Body (see-through container)
+  addBody(new THREE.SphereGeometry(27, 20, 16), 0, 377, 0);
+  addBody(new THREE.CylinderGeometry(9, 9, 10, 12), 0, 345, 0);
+  addBody(new THREE.CylinderGeometry(48, 40, 112, 18), 0, 284, 0);
+  addBody(new THREE.CylinderGeometry(15, 12, 190, 12), -63, 235, 0, 0.14);
+  addBody(new THREE.CylinderGeometry(15, 12, 190, 12), 63, 235, 0, -0.14);
+  addBody(new THREE.CylinderGeometry(22, 17, 228, 14), -24, 114, 0);
+  addBody(new THREE.CylinderGeometry(22, 17, 228, 14), 24, 114, 0);
+
+  // Organs (positioned inside the torso / head)
+  addOrgan("lungs", new THREE.SphereGeometry(12, 14, 10), -22, 310, 14, [1, 1.6, 0.7]);
+  addOrgan("lungs", new THREE.SphereGeometry(12, 14, 10), 22, 310, 14, [1, 1.6, 0.7]);
+  addOrgan("heart", new THREE.SphereGeometry(13, 14, 10), 6, 298, 22);
+  addOrgan("liver", new THREE.SphereGeometry(16, 14, 10), -20, 268, 18, [1, 0.8, 0.9]);
+  addOrgan("stomach", new THREE.SphereGeometry(14, 14, 10), 20, 266, 18);
+  addOrgan("intestines", new THREE.TorusGeometry(14, 5, 10, 20), 0, 244, 16, null, Math.PI/2);
+  addOrgan("kidneys", new THREE.SphereGeometry(10, 12, 8), -33, 254, -6, [0.8, 1.3, 0.6]);
+  addOrgan("kidneys", new THREE.SphereGeometry(10, 12, 8), 33, 254, -6, [0.8, 1.3, 0.6]);
+  addOrgan("brain", new THREE.SphereGeometry(16, 14, 10), 0, 377, 4);
+
+  // System-specific groups: each body system gets its own real geometry (bones, muscle
+  // bulges, nerve/vessel/airway/urinary trees) instead of a flat colour tint, so every
+  // system looks distinct and anatomically legible when picked from the sidebar.
+  function tubeFromPoints(pts, radius, color){
+    var curve = new THREE.CatmullRomCurve3(pts.map(function(p){ return new THREE.Vector3(p[0], p[1], p[2]); }));
+    var geo = new THREE.TubeGeometry(curve, 20, radius, 6, false);
+    var mat = new THREE.MeshStandardMaterial({ color:color, roughness:0.55 });
+    return new THREE.Mesh(geo, mat);
+  }
+  function boneMat(){ return new THREE.MeshStandardMaterial({ color:0xf0e8d8, roughness:0.6 }); }
+
+  function addSkeletonGroup(){
+    var grp = new THREE.Group();
+    var skull = new THREE.Mesh(new THREE.SphereGeometry(24, 14, 10), boneMat());
+    skull.position.set(0, 379, 2); grp.add(skull);
+    var spine = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, 148, 8), boneMat());
+    spine.position.set(0, 300, -16); grp.add(spine);
+    for(var i=0;i<5;i++){
+      var rib = new THREE.Mesh(new THREE.TorusGeometry(27, 2, 6, 16), boneMat());
+      rib.rotation.x = Math.PI/2;
+      rib.position.set(0, 300 - i*13, 0);
+      grp.add(rib);
+    }
+    var pelvis = new THREE.Mesh(new THREE.TorusGeometry(26, 7, 8, 16), boneMat());
+    pelvis.rotation.x = Math.PI/2;
+    pelvis.position.set(0, 226, 0);
+    grp.add(pelvis);
+    [[-63,0.14],[63,-0.14]].forEach(function(a){
+      var upper = new THREE.Mesh(new THREE.CylinderGeometry(4,4,88,8), boneMat());
+      upper.position.set(a[0], 285, 0); upper.rotation.z = a[1]; grp.add(upper);
+      var lower = new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.5,88,8), boneMat());
+      lower.position.set(a[0], 195, 0); lower.rotation.z = a[1]; grp.add(lower);
+      var elbow = new THREE.Mesh(new THREE.SphereGeometry(5,8,8), boneMat());
+      elbow.position.set(a[0], 240, 0); grp.add(elbow);
+    });
+    [-24,24].forEach(function(x){
+      var femur = new THREE.Mesh(new THREE.CylinderGeometry(6,5,110,8), boneMat());
+      femur.position.set(x, 172, 0); grp.add(femur);
+      var tib = new THREE.Mesh(new THREE.CylinderGeometry(4.5,4,110,8), boneMat());
+      tib.position.set(x, 58, 0); grp.add(tib);
+      var knee = new THREE.Mesh(new THREE.SphereGeometry(6.5,8,8), boneMat());
+      knee.position.set(x, 116, 0); grp.add(knee);
+    });
+    return grp;
+  }
+  function addMuscleGroup(){
+    function mat(){ return new THREE.MeshStandardMaterial({ color:0xd97a6e, roughness:0.6, transparent:true, opacity:0.75 }); }
+    var grp = new THREE.Group();
+    [[-63,0.14],[63,-0.14]].forEach(function(a){
+      var delt = new THREE.Mesh(new THREE.SphereGeometry(15,10,8), mat());
+      delt.position.set(a[0], 325, 6); grp.add(delt);
+      var bicep = new THREE.Mesh(new THREE.SphereGeometry(10,10,8), mat());
+      bicep.position.set(a[0], 285, 8); grp.add(bicep);
+    });
+    var chestL = new THREE.Mesh(new THREE.SphereGeometry(20,10,8), mat());
+    chestL.position.set(-16,318,22); chestL.scale.set(1,0.7,0.7); grp.add(chestL);
+    var chestR = new THREE.Mesh(new THREE.SphereGeometry(20,10,8), mat());
+    chestR.position.set(16,318,22); chestR.scale.set(1,0.7,0.7); grp.add(chestR);
+    [-24,24].forEach(function(x){
+      var quad = new THREE.Mesh(new THREE.SphereGeometry(17,10,8), mat());
+      quad.position.set(x,165,14); quad.scale.set(1,1.8,0.9); grp.add(quad);
+      var calf = new THREE.Mesh(new THREE.SphereGeometry(12,10,8), mat());
+      calf.position.set(x,55,-10); calf.scale.set(1,1.4,1); grp.add(calf);
+    });
+    return grp;
+  }
+  function addNerveGroup(){
+    var grp = new THREE.Group();
+    grp.add(tubeFromPoints([[0,345,-14],[0,300,-16],[0,228,-14]], 2.5, 0xe0b64e));
+    grp.add(tubeFromPoints([[0,320,-10],[-40,318,4],[-63,290,10]], 1.4, 0xe0b64e));
+    grp.add(tubeFromPoints([[0,320,-10],[40,318,4],[63,290,10]], 1.4, 0xe0b64e));
+    grp.add(tubeFromPoints([[0,232,-10],[-24,220,6],[-24,110,8],[-24,20,6]], 1.6, 0xe0b64e));
+    grp.add(tubeFromPoints([[0,232,-10],[24,220,6],[24,110,8],[24,20,6]], 1.6, 0xe0b64e));
+    return grp;
+  }
+  function addVesselGroup(){
+    var grp = new THREE.Group();
+    grp.add(tubeFromPoints([[6,310,26],[6,330,10],[-10,338,-8],[0,300,-16],[0,236,-14]], 2.6, 0xc73737));
+    grp.add(tubeFromPoints([[6,330,10],[10,355,0],[8,375,4]], 1.6, 0xc73737));
+    grp.add(tubeFromPoints([[-4,320,10],[-40,315,6],[-63,290,8]], 1.6, 0xc73737));
+    grp.add(tubeFromPoints([[16,320,10],[40,315,6],[63,290,8]], 1.6, 0xc73737));
+    grp.add(tubeFromPoints([[0,236,-14],[-20,225,-6],[-24,110,6],[-24,20,4]], 1.8, 0xc73737));
+    grp.add(tubeFromPoints([[0,236,-14],[20,225,-6],[24,110,6],[24,20,4]], 1.8, 0xc73737));
+    return grp;
+  }
+  function addAirwayGroup(){
+    var grp = new THREE.Group();
+    grp.add(tubeFromPoints([[0,352,4],[0,325,10]], 3, 0x5aa9cc));
+    grp.add(tubeFromPoints([[0,325,10],[-20,312,14]], 2.2, 0x5aa9cc));
+    grp.add(tubeFromPoints([[0,325,10],[20,312,14]], 2.2, 0x5aa9cc));
+    return grp;
+  }
+  function addUrinaryGroup(){
+    var grp = new THREE.Group();
+    grp.add(tubeFromPoints([[-33,248,-4],[-14,238,-8],[0,232,-10]], 1.6, 0xa85a8a));
+    grp.add(tubeFromPoints([[33,248,-4],[14,238,-8],[0,232,-10]], 1.6, 0xa85a8a));
+    var bladder = new THREE.Mesh(new THREE.SphereGeometry(9,10,8), new THREE.MeshStandardMaterial({ color:0xc68fb0, roughness:0.5 }));
+    bladder.position.set(0,230,-4);
+    grp.add(bladder);
+    return grp;
+  }
+  function addDigestiveGroup(){
+    var grp = new THREE.Group();
+    grp.add(tubeFromPoints([[0,350,6],[10,300,16],[20,270,18]], 2.2, 0xe0983e));
+    return grp;
+  }
+  var systemGroups = {
+    skeletal: addSkeletonGroup(), muscular: addMuscleGroup(), nervous: addNerveGroup(),
+    circulatory: addVesselGroup(), respiratory: addAirwayGroup(), excretory: addUrinaryGroup(),
+    digestive: addDigestiveGroup()
+  };
+  Object.keys(systemGroups).forEach(function(key){ systemGroups[key].visible = false; humanGroup.add(systemGroups[key]); });
+
+  var raycaster = new THREE.Raycaster();
+  var pointer = new THREE.Vector2();
+
+  threeState = { scene:scene, camera:camera, renderer:renderer, humanGroup:humanGroup, meshes:meshes, bodyMeshes:bodyMeshes, systemGroups:systemGroups, raycaster:raycaster, pointer:pointer, container:container };
+  wireThreeInteraction(threeState);
+  requestAnimationFrame(animateThree);
+  return threeState;
+}
+
+function wireThreeInteraction(ts){
+  var el = ts.renderer.domElement;
+  var dragging = false, moved = false, lastX = 0, lastY = 0;
+  el.addEventListener("pointerdown", function(e){
+    dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+    el.style.cursor = "grabbing";
+    try{ el.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  el.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if(Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+    ts.humanGroup.rotation.y += dx * 0.008;
+    ts.humanGroup.rotation.x += dy * 0.006;
+    ts.humanGroup.rotation.x = Math.max(-0.5, Math.min(0.5, ts.humanGroup.rotation.x));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  el.addEventListener("pointerup", function(e){
+    dragging = false;
+    el.style.cursor = "grab";
+    if(!moved) handleThreeClick(e, ts);
+  });
+  el.addEventListener("wheel", function(e){
+    e.preventDefault();
+    ts.camera.position.z = Math.max(300, Math.min(850, ts.camera.position.z + e.deltaY * 0.4));
+  }, { passive:false });
+}
+
+function handleThreeClick(e, ts){
+  var rect = ts.renderer.domElement.getBoundingClientRect();
+  ts.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  ts.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  ts.raycaster.setFromCamera(ts.pointer, ts.camera);
+  var organMeshes = [];
+  Object.keys(ts.meshes).forEach(function(id){ organMeshes = organMeshes.concat(ts.meshes[id]); });
+  var hits = ts.raycaster.intersectObjects(organMeshes);
+  if(hits.length) selectOrgan(hits[0].object.userData.organ);
+}
+
+function animateThree(){
+  if(!threeState) return;
+  threeState.renderer.render(threeState.scene, threeState.camera);
+  requestAnimationFrame(animateThree);
+}
+
+function updateThreeSelection(){
+  if(!threeState) return;
+  var tint = SYSTEM_TINT[state.selectedSystem];
+  if(threeState.systemGroups){
+    Object.keys(threeState.systemGroups).forEach(function(key){
+      threeState.systemGroups[key].visible = (state.selectedSystem === key);
+    });
+  }
+  threeState.bodyMeshes.forEach(function(m){
+    if(tint){
+      m.material.emissive.setHex(tint);
+      m.material.emissiveIntensity = 0.5;
+      m.material.opacity = 0.8;
+    } else {
+      m.material.emissive.setHex(0x000000);
+      m.material.opacity = 0.38;
+    }
+  });
+  Object.keys(threeState.meshes).forEach(function(id){
+    threeState.meshes[id].forEach(function(m){
+      var isSelected = state.selectedOrgan === id;
+      var inSystem = !state.selectedOrgan && state.selectedSystem !== "all" && SYSTEMS[state.selectedSystem] && SYSTEMS[state.selectedSystem].organs.indexOf(id) !== -1;
+      if(isSelected){
+        m.material.emissive.setHex(0xffffff);
+        m.material.emissiveIntensity = 0.5;
+        m.material.opacity = 1;
+      } else if(inSystem){
+        m.material.emissive.setHex(0x333333);
+        m.material.emissiveIntensity = 0.25;
+        m.material.opacity = 1;
+      } else if(state.selectedOrgan || (state.selectedSystem !== "all" && !tint)){
+        m.material.emissive.setHex(0x000000);
+        m.material.opacity = 0.25;
+      } else {
+        m.material.emissive.setHex(0x000000);
+        m.material.opacity = 1;
+      }
+    });
+  });
+}
+
+/* Real, professionally-built external models, one per system — each verified CC-licensed
+   and embeddable via Sketchfab's standard embed iframe (same pattern as the original skeleton). */
+const REAL_MODELS = {
+  skeletal:{ uid:"7235c83248574ce986dd9e8b35159afa", title:"CT-Derived Human Skeleton", author:"Terrie Simmons-Ehrhardt", license:"CC BY 4.0", sourceUrl:"https://sketchfab.com/3d-models/ct-derived-human-skeleton-7235c83248574ce986dd9e8b35159afa" },
+  muscular:{ uid:"31b40fd809b14665b93773936d67c52c", title:"Myology (Z-Anatomy)", author:"Z-Anatomy", license:"CC BY-SA 4.0", sourceUrl:"https://sketchfab.com/3d-models/myology-31b40fd809b14665b93773936d67c52c" },
+  nervous:{ uid:"c9c9d4d671b94345952d012cc2ea7a24", title:"Human Brain", author:"AH", license:"CC BY 4.0", sourceUrl:"https://sketchfab.com/3d-models/human-brain-c9c9d4d671b94345952d012cc2ea7a24" },
+  circulatory:{ uid:"54fa880728d14c11afff78be8721620a", title:"Anatomically Correct Human Heart", author:"Pigcraft", license:"CC BY 4.0", sourceUrl:"https://sketchfab.com/3d-models/anatomically-correct-human-heart-54fa880728d14c11afff78be8721620a" },
+  respiratory:{ uid:"a7ac43a140644662a9b896b8a8a10f57", title:"Respiratory System", author:"Vikrama Raghuraman", license:"CC BY 4.0", sourceUrl:"https://sketchfab.com/3d-models/respiratory-system-a7ac43a140644662a9b896b8a8a10f57" },
+  digestive:{ uid:"6e072566838d4797a10b849cce737f3a", title:"Digestive System", author:"HelixDogma", license:"CC BY 4.0", sourceUrl:"https://sketchfab.com/3d-models/digestive-system-2-6e072566838d4797a10b849cce737f3a" },
+  excretory:{ uid:"4258252eb7c04e748ab7501eb5f1abb1", title:"Urinary System", author:"Hannah Koffman", license:"CC BY 4.0", sourceUrl:"https://sketchfab.com/3d-models/urinary-system-final-4258252eb7c04e748ab7501eb5f1abb1" },
+  integumentary:{ uid:"95d4231eec6c4c75bdd3e0edfae26b82", title:"Integumentary System", author:"cherryfleee", license:"CC BY 4.0", sourceUrl:"https://sketchfab.com/3d-models/integumentary-system-95d4231eec6c4c75bdd3e0edfae26b82" }
+};
+var realModelLoadedFor = null;
+function updateRealModel(){
+  var sys = state.selectedSystem;
+  if(sys === "all" || !REAL_MODELS[sys]) sys = "skeletal";
+  var m = REAL_MODELS[sys];
+  if(realModelLoadedFor !== sys){
+    realModelLoadedFor = sys;
+    document.getElementById("realIframe").src = "https://sketchfab.com/models/" + m.uid + "/embed?ui_theme=dark";
+  }
+  var sysLabel = SYSTEMS[sys].name[state.lang];
+  document.getElementById("realNote").textContent = t("realNoteTemplate").replace("{system}", sysLabel);
+  document.getElementById("realCaption").innerHTML = t("real3dModelLabel") + ' <a href="' + m.sourceUrl + '" target="_blank" rel="noopener">' + m.title + "</a> " + t("by") + " " + m.author + ", " + m.license + ", " + t("viaSketchfab") + ".";
+}
+document.querySelectorAll(".view-seg").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".view-seg").forEach(function(b){ b.classList.toggle("active", b === btn); });
+    var mode = btn.dataset.view;
+    var svg = document.getElementById("bodySvg");
+    var threeEl = document.getElementById("threeContainer");
+    var realEl = document.getElementById("realContainer");
+    svg.style.display = mode === "2d" ? "block" : "none";
+    threeEl.style.display = mode === "3d" ? "block" : "none";
+    realEl.style.display = mode === "real" ? "block" : "none";
+    if(mode === "3d"){
+      var ts = ensureThree();
+      if(ts) updateThreeSelection();
+    } else if(mode === "real"){
+      updateRealModel();
+    }
+  });
+});
+window.addEventListener("resize", function(){
+  if(threeState){
+    var c = threeState.container;
+    var w = c.clientWidth, h = c.clientHeight;
+    if(w && h){
+      threeState.camera.aspect = w / h;
+      threeState.camera.updateProjectionMatrix();
+      threeState.renderer.setSize(w, h);
+    }
+  }
+});
+
+/* ============================================================
+   ANATOMY OVERLAYS (2D) — procedurally builds the skeleton, muscle,
+   nervous, circulatory, respiratory, excretory, digestive-tract and
+   skin-cross-section artwork so every system gets its own realistic,
+   correctly-proportioned layer instead of a flat colour tint.
+   Coordinates are hand-derived from the #baseBody silhouette so
+   nothing renders outside the skin outline.
+   ============================================================ */
+const SVGNS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs){
+  var el = document.createElementNS(SVGNS, tag);
+  if(attrs){ Object.keys(attrs).forEach(function(k){ el.setAttribute(k, attrs[k]); }); }
+  return el;
+}
+function torsoHalfWidth(y){
+  if(y<=118) return 50;
+  if(y<=175) return 50 + (84-50)*(y-118)/(175-118);
+  if(y<=325) return 84 + (70-84)*(y-175)/(325-175);
+  if(y<=370) return 70 + (32-70)*(y-325)/(370-325);
+  return 32;
+}
+
+function buildSkull(){
+  var g = svgEl("g",{});
+  g.appendChild(svgEl("circle",{cx:150,cy:54,r:37,fill:"none",class:"bone-shape"}));
+  g.appendChild(svgEl("path",{d:"M120,78 Q150,100 180,78 Q168,91 150,92 Q132,91 120,78 Z", class:"bone-shape"}));
+  g.appendChild(svgEl("circle",{cx:138,cy:56,r:4.5, class:"bone-shape"}));
+  g.appendChild(svgEl("circle",{cx:162,cy:56,r:4.5, class:"bone-shape"}));
+  return g;
+}
+function buildSpine(){
+  var g = svgEl("g",{});
+  var top=102, bottom=362, n=14;
+  for(var i=0;i<n;i++){
+    var y = top + (bottom-top)*i/(n-1);
+    g.appendChild(svgEl("ellipse",{cx:150,cy:y.toFixed(1),rx:7,ry:5,class:"bone-shape"}));
+  }
+  return g;
+}
+function buildRibcage(){
+  var g = svgEl("g",{});
+  g.appendChild(svgEl("rect",{x:146,y:128,width:8,height:96,rx:3,class:"bone-shape"}));
+  for(var i=0;i<7;i++){
+    var y = 136 + i*13;
+    var hw = torsoHalfWidth(y)*0.76;
+    g.appendChild(svgEl("path",{d:"M154,"+y+" Q"+(150+hw*0.6).toFixed(1)+","+(y+4)+" "+(150+hw).toFixed(1)+","+(y+14), class:"bone-line","stroke-width":2}));
+    g.appendChild(svgEl("path",{d:"M146,"+y+" Q"+(150-hw*0.6).toFixed(1)+","+(y+4)+" "+(150-hw).toFixed(1)+","+(y+14), class:"bone-line","stroke-width":2}));
+  }
+  return g;
+}
+function buildClaviclesScapulae(){
+  var g = svgEl("g",{});
+  g.appendChild(svgEl("path",{d:"M150,124 Q120,118 66,140", fill:"none", class:"bone-line","stroke-width":4}));
+  g.appendChild(svgEl("path",{d:"M150,124 Q180,118 234,140", fill:"none", class:"bone-line","stroke-width":4}));
+  g.appendChild(svgEl("path",{d:"M70,148 L90,160 L72,178 Z", class:"bone-shape", opacity:0.7}));
+  g.appendChild(svgEl("path",{d:"M230,148 L210,160 L228,178 Z", class:"bone-shape", opacity:0.7}));
+  return g;
+}
+function buildPelvisBone(){
+  return svgEl("path",{d:"M105,333 Q98,345 104,358 Q110,368 122,368 L150,353 L178,368 Q190,368 196,358 Q202,345 195,333 Q150,322 105,333 Z", class:"bone-shape"});
+}
+function buildArmBones(cx, rotateDeg, pivotX, pivotY){
+  var g = svgEl("g",{transform:"rotate("+rotateDeg+" "+pivotX+" "+pivotY+")"});
+  var shoulderY=131, elbowY=206, wristY=278;
+  g.appendChild(svgEl("line",{x1:cx,y1:shoulderY,x2:cx,y2:elbowY, class:"bone-line","stroke-width":9}));
+  g.appendChild(svgEl("circle",{cx:cx,cy:elbowY,r:5.5, class:"bone-shape"}));
+  g.appendChild(svgEl("line",{x1:cx-5,y1:elbowY,x2:cx-5,y2:wristY, class:"bone-line","stroke-width":4}));
+  g.appendChild(svgEl("line",{x1:cx+5,y1:elbowY,x2:cx+5,y2:wristY, class:"bone-line","stroke-width":4}));
+  g.appendChild(svgEl("circle",{cx:cx,cy:wristY,r:4.5, class:"bone-shape"}));
+  return g;
+}
+function buildLegBones(cx){
+  var g = svgEl("g",{});
+  var hipY=369, kneeY=460, ankleY=544;
+  g.appendChild(svgEl("line",{x1:cx,y1:hipY,x2:cx,y2:kneeY, class:"bone-line","stroke-width":11}));
+  g.appendChild(svgEl("circle",{cx:cx,cy:kneeY,r:6.5, class:"bone-shape"}));
+  g.appendChild(svgEl("line",{x1:cx-6,y1:kneeY,x2:cx-6,y2:ankleY, class:"bone-line","stroke-width":5}));
+  g.appendChild(svgEl("line",{x1:cx+6,y1:kneeY,x2:cx+6,y2:ankleY, class:"bone-line","stroke-width":5}));
+  g.appendChild(svgEl("circle",{cx:cx,cy:ankleY,r:5, class:"bone-shape"}));
+  g.appendChild(svgEl("path",{d:"M"+(cx-16)+",555 L"+(cx+16)+",555", class:"bone-line","stroke-width":3}));
+  return g;
+}
+
+function buildMuscles(){
+  var g = svgEl("g",{});
+  g.appendChild(svgEl("path",{d:"M120,96 Q150,88 180,96 L200,130 Q150,116 100,130 Z", class:"muscle-shape", opacity:0.55}));
+  g.appendChild(svgEl("path",{d:"M66,128 Q84,132 82,152 Q78,166 62,160 Q50,150 54,136 Q58,128 66,128 Z", class:"muscle-shape", opacity:0.55}));
+  g.appendChild(svgEl("path",{d:"M234,128 Q216,132 218,152 Q222,166 238,160 Q250,150 246,136 Q242,128 234,128 Z", class:"muscle-shape", opacity:0.55}));
+  g.appendChild(svgEl("path",{d:"M112,136 Q150,124 150,158 Q150,174 116,168 Q102,152 112,136 Z", class:"muscle-shape", opacity:0.5}));
+  g.appendChild(svgEl("path",{d:"M188,136 Q150,124 150,158 Q150,174 184,168 Q198,152 188,136 Z", class:"muscle-shape", opacity:0.5}));
+  [[50,9,50,128],[250,-9,250,128]].forEach(function(a){
+    var lg = svgEl("g",{transform:"rotate("+a[1]+" "+a[2]+" "+a[3]+")"});
+    lg.appendChild(svgEl("ellipse",{cx:a[0],cy:168,rx:13,ry:26, class:"muscle-shape", opacity:0.5}));
+    lg.appendChild(svgEl("ellipse",{cx:a[0],cy:238,rx:10,ry:26, class:"muscle-shape", opacity:0.42}));
+    g.appendChild(lg);
+  });
+  [233,255,277].forEach(function(y){
+    g.appendChild(svgEl("rect",{x:129,y:y,width:19,height:17,rx:5, class:"muscle-shape", opacity:0.42}));
+    g.appendChild(svgEl("rect",{x:152,y:y,width:19,height:17,rx:5, class:"muscle-shape", opacity:0.42}));
+  });
+  g.appendChild(svgEl("path",{d:"M112,232 Q100,258 110,292 Q122,296 128,286 Q118,258 126,234 Z", class:"muscle-shape", opacity:0.4}));
+  g.appendChild(svgEl("path",{d:"M188,232 Q200,258 190,292 Q178,296 172,286 Q182,258 174,234 Z", class:"muscle-shape", opacity:0.4}));
+  [124,176].forEach(function(cx){
+    g.appendChild(svgEl("path",{d:"M"+(cx-7)+",392 L"+(cx+7)+",392 L"+(cx+9)+",452 Q"+cx+",460 "+(cx-9)+",452 Z", class:"muscle-shape", opacity:0.45}));
+    g.appendChild(svgEl("path",{d:"M"+(cx-16)+",400 Q"+(cx-18)+",428 "+(cx-12)+",450 Q"+(cx-17)+",438 "+(cx-16)+",400 Z", class:"muscle-shape", opacity:0.4}));
+    g.appendChild(svgEl("path",{d:"M"+(cx+16)+",400 Q"+(cx+18)+",428 "+(cx+12)+",450 Q"+(cx+17)+",438 "+(cx+16)+",400 Z", class:"muscle-shape", opacity:0.4}));
+    g.appendChild(svgEl("ellipse",{cx:cx-6,cy:487,rx:9,ry:30, class:"muscle-shape", opacity:0.45}));
+    g.appendChild(svgEl("ellipse",{cx:cx+6,cy:487,rx:9,ry:30, class:"muscle-shape", opacity:0.45}));
+  });
+  return g;
+}
+
+function buildNervous(){
+  var g = svgEl("g",{});
+  g.appendChild(svgEl("path",{d:"M150,94 L150,363", class:"nerve-line","stroke-width":3}));
+  function branch(d){ g.appendChild(svgEl("path",{d:d, class:"nerve-line","stroke-width":1.6})); }
+  function dot(x,y){ g.appendChild(svgEl("circle",{cx:x,cy:y,r:2.4,class:"nerve-dot"})); }
+  branch("M150,136 Q120,138 96,148"); dot(96,148);
+  branch("M150,136 Q180,138 204,148"); dot(204,148);
+  branch("M150,175 Q120,178 96,186");
+  branch("M150,175 Q180,178 204,186");
+  branch("M150,210 Q125,212 100,220");
+  branch("M150,210 Q175,212 200,220");
+  branch("M150,335 Q132,340 124,368 Q120,410 124,452"); dot(124,368);
+  branch("M150,335 Q168,340 176,368 Q180,410 176,452"); dot(176,368);
+  return g;
+}
+function buildCirculatory(){
+  var g = svgEl("g",{});
+  function art(d){ g.appendChild(svgEl("path",{d:d, fill:"none", class:"artery-line","stroke-width":3})); }
+  function vein(d){ g.appendChild(svgEl("path",{d:d, fill:"none", class:"vein-line","stroke-width":2.2, opacity:0.75})); }
+  art("M163,176 Q163,158 148,150 Q140,146 132,150");
+  art("M160,182 L156,340");
+  art("M148,150 Q145,120 148,96"); vein("M156,150 Q158,120 158,96");
+  art("M141,180 Q110,182 92,200"); vein("M148,186 Q116,190 98,208");
+  art("M185,180 Q214,182 228,200"); vein("M178,186 Q208,190 222,208");
+  art("M156,330 Q132,345 124,375 Q120,420 124,460");
+  art("M156,330 Q172,345 176,375 Q180,420 176,460");
+  vein("M150,335 Q130,350 122,380 Q118,422 122,458");
+  vein("M150,335 Q174,350 180,380 Q182,422 180,458");
+  return g;
+}
+function buildRespiratory(){
+  var g = svgEl("g",{});
+  g.appendChild(svgEl("path",{d:"M150,108 L150,150", fill:"none", class:"airway-line","stroke-width":6}));
+  g.appendChild(svgEl("path",{d:"M150,150 Q130,158 116,172", fill:"none", class:"airway-line","stroke-width":4}));
+  g.appendChild(svgEl("path",{d:"M150,150 Q170,158 184,172", fill:"none", class:"airway-line","stroke-width":4}));
+  return g;
+}
+function buildExcretory(){
+  var g = svgEl("g",{});
+  g.appendChild(svgEl("path",{d:"M80,336 Q104,352 128,362", fill:"none", class:"urinary-line","stroke-width":2.5}));
+  g.appendChild(svgEl("path",{d:"M220,336 Q196,352 172,362", fill:"none", class:"urinary-line","stroke-width":2.5}));
+  g.appendChild(svgEl("ellipse",{cx:150,cy:362,rx:16,ry:11, class:"urinary-shape"}));
+  return g;
+}
+function buildDigestive(){
+  return svgEl("path",{d:"M150,108 Q152,180 158,240 Q168,252 186,250", fill:"none", class:"digestive-line","stroke-width":3.5});
+}
+function buildIntegumentary(){
+  var g = svgEl("g",{"class":"skin-inset"});
+  var bx=206, by=528, bw=92, bh=84;
+  g.appendChild(svgEl("rect",{x:bx,y:by,width:bw,height:bh,rx:5, class:"skin-inset-box"}));
+  g.appendChild(svgEl("rect",{x:bx+3,y:by+3,width:bw-6,height:17, class:"skin-epidermis"}));
+  g.appendChild(svgEl("rect",{x:bx+3,y:by+20,width:bw-6,height:34, class:"skin-dermis"}));
+  g.appendChild(svgEl("rect",{x:bx+3,y:by+54,width:bw-6,height:27, class:"skin-hypodermis"}));
+  g.appendChild(svgEl("path",{d:"M"+(bx+18)+","+(by+3)+" Q"+(bx+14)+","+(by+26)+" "+(bx+18)+","+(by+54)+" Q"+(bx+21)+","+(by+66)+" "+(bx+17)+","+(by+79), fill:"none", stroke:"#6b4a2a","stroke-width":1.6}));
+  g.appendChild(svgEl("circle",{cx:bx+66,cy:by+37,r:2.6, fill:"#c73737"}));
+  g.appendChild(svgEl("circle",{cx:bx+66,cy:by+37,r:5.5, fill:"none", stroke:"#c73737","stroke-width":1}));
+  [["epidermis",by+15],["dermis",by+39],["hypodermis",by+69]].forEach(function(p){
+    var txt = svgEl("text",{x:bx+bw/2,y:p[1],"text-anchor":"middle","data-landmark":p[0]});
+    txt.textContent = LANDMARKS[p[0]][state.lang];
+    g.appendChild(txt);
+  });
+  var title = svgEl("text",{x:bx+bw/2,y:by-6,"text-anchor":"middle", class:"skin-inset-caption"});
+  title.textContent = state.lang === "ne" ? "छालाको काटछाँट" : "Skin cross-section";
+  g.appendChild(title);
+  return g;
+}
+
+function buildOverlayLayers(){
+  function prepend(layerId, els){
+    var layer = document.getElementById(layerId);
+    var ref = layer.firstChild;
+    els.forEach(function(el){ layer.insertBefore(el, ref); });
+  }
+  prepend("skeletonLayer", [buildSkull(), buildSpine(), buildRibcage(), buildClaviclesScapulae(), buildPelvisBone(),
+    buildArmBones(50,9,50,128), buildArmBones(250,-9,250,128), buildLegBones(124), buildLegBones(176)]);
+  prepend("muscleLayer", [buildMuscles()]);
+  prepend("nervousLayer", [buildNervous()]);
+  prepend("circulatoryLayer", [buildCirculatory()]);
+  prepend("respiratoryLayer", [buildRespiratory()]);
+  prepend("excretoryLayer", [buildExcretory()]);
+  prepend("digestiveLayer", [buildDigestive()]);
+  document.getElementById("integumentaryLayer").appendChild(buildIntegumentary());
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+  resizeCanvas();
+  buildOverlayLayers();
+  updateTitlesAndLabels();
+  renderChrome();
+  renderInfoPanel();
+  highlightSidebarSystem();
+}
+window.addEventListener("load", init);
+</script>
+</body>
+</html>

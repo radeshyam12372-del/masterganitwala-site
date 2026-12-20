@@ -1,0 +1,91 @@
+/* =========================================================================
+   LAYOUT — container, 12-col grid, responsive breakpoints
+   Mobile-first: base rules target mobile, min-width queries progressively
+   enhance for tablet -> laptop -> desktop.
+   ========================================================================= */
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 480px) {  .container { max-width: var(--container-sm); } }
+@media (min-width: 768px) {  .container { max-width: var(--container-md); padding-inline: var(--space-5); } }
+@media (min-width: 1024px) { .container { max-width: var(--container-lg); } }
+@media (min-width: 1280px) { .container { max-width: var(--container-xl); } }
+@media (min-width: 1440px) { .container { max-width: var(--container-2xl); } }
+
+.grid {
+  display: grid;
+  gap: var(--grid-gutter);
+  grid-template-columns: repeat(4, 1fr); /* mobile: 4 col */
+}
+@media (min-width: 768px)  { .grid { grid-template-columns: repeat(8, 1fr); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(var(--grid-columns), 1fr); } }
+
+/* Generic span utilities (desktop 12-col reference) */
+
+/* Mobile (<768px, .grid is 4 columns): every column-span utility
+   becomes a full-width row — Module 12B found this breakpoint had no
+   rule at all (only ≥1024px was defined below), so every `.col-*`
+   card grid and every single-page two-column layout (`.col-8` +
+   sidebar) collapsed to a 1-track-wide sliver on mobile. One card per
+   row is the deliberate mobile layout this design system calls for,
+   not an accident of a missing rule. */
+.col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+.col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+  grid-column: span 4;
+}
+
+/* Tablet (768–1023px, .grid is 8 columns): two cards per row for the
+   card-grid spans (col-1 through col-4), full width for the wider
+   single-page layout spans (col-5+) so a sidebar stacks below the
+   main content rather than being squeezed into a sliver next to it. */
+@media (min-width: 768px) {
+  .col-1, .col-2 { grid-column: span 2; }
+  .col-3, .col-4 { grid-column: span 4; }
+  .col-5, .col-6, .col-7, .col-8, .col-9, .col-10, .col-11, .col-12 { grid-column: span 8; }
+}
+
+/* Desktop (≥1024px, .grid is 12 columns): the original literal spans. */
+@media (min-width: 1024px) {
+  .col-1  { grid-column: span 1; }
+  .col-2  { grid-column: span 2; }
+  .col-3  { grid-column: span 3; }
+  .col-4  { grid-column: span 4; }
+  .col-5  { grid-column: span 5; }
+  .col-6  { grid-column: span 6; }
+  .col-7  { grid-column: span 7; }
+  .col-8  { grid-column: span 8; }
+  .col-9  { grid-column: span 9; }
+  .col-10 { grid-column: span 10; }
+  .col-11 { grid-column: span 11; }
+  .col-12 { grid-column: span 12; }
+}
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-5 { gap: var(--space-5); }
+
+.section { padding-block: var(--space-8); }
+@media (min-width: 1024px) { .section { padding-block: var(--space-10); } }
+
+.hide-mobile { display: none; }
+@media (min-width: 768px) { .hide-mobile { display: initial; } }
+.hide-desktop { display: initial; }
+@media (min-width: 768px) { .hide-desktop { display: none; } }
+
+/* ---------- Image presentation utilities (Module 12A) ----------
+   Foundation for future modules' card thumbnails, teacher portraits,
+   subject/news images, video/PDF thumbnails, and hero media — same
+   pattern .card-media already uses, exposed as standalone utilities
+   for markup that isn't a .card. No images are hardcoded here. */
+.aspect-video  { aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-gray-100); }
+.aspect-square { aspect-ratio: 1 / 1;  overflow: hidden; background: var(--color-gray-100); }
+.img-cover { width: 100%; height: 100%; object-fit: cover; display: block; }

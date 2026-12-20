@@ -1,0 +1,11 @@
+{
+    "name": "MasterGanitWala",
+    "short_name": "MasterGanitWala",
+    "description": "MasterGanitWala \u2014 grades, subjects, video lessons, and downloadable notes.",
+    "start_url": "https://radheshyamyadav555.com.np/",
+    "display": "standalone",
+    "orientation": "any",
+    "lang": "en-US",
+    "theme_color": "#2563eb",
+    "background_color": "#ffffff"
+}

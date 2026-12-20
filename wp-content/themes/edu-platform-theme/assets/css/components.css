@@ -1,0 +1,1889 @@
+/* =========================================================================
+   COMPONENTS — buttons, forms, cards, tables, alerts, nav, footer, icons
+   Mirrors what is documented in COMPONENT_LIBRARY.md — keep both in sync.
+   ========================================================================= */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  text-decoration: none;
+}
+.btn-primary {
+  /* Module 1 slice (v3.6.0 line): sourced from Website Profile ->
+     Branding when set, falling back to the original hard-coded
+     gray-900/gray-700 so this is unchanged until an admin configures
+     Website Profile. See inc/website-profile.php. */
+  background: var(--wp-button-color, var(--color-gray-900));
+  color: var(--color-white);
+}
+.btn-primary:hover { background: var(--wp-hover-color, var(--color-gray-700)); color: var(--color-white); }
+.btn-primary:active { background: var(--color-gray-800); }
+.btn-secondary {
+  background: var(--color-white);
+  color: var(--color-text); /* v3.7.7 part 7: was raw gray-900 — background above is themed, text/border must be too or it goes invisible in Dark Mode. */
+  border-color: var(--color-text);
+}
+.btn-secondary:hover { background: var(--color-gray-50); }
+.btn-secondary:active { background: var(--color-gray-100); }
+.btn-outline {
+  background: transparent;
+  color: var(--color-brand-600);
+  border-color: var(--color-brand-500);
+}
+.btn-outline:hover { background: var(--color-brand-50); color: var(--color-brand-700); }
+.btn-outline:active { background: var(--color-brand-100); }
+.btn-ghost {
+  background: transparent;
+  color: var(--color-gray-700);
+  border-color: transparent;
+}
+.btn-ghost:hover { background: var(--color-bg-muted); color: var(--color-text); } /* v3.7.7 part 7: themed aliases instead of raw grays */
+.btn-ghost:active { background: var(--color-gray-200); }
+.btn-link {
+  background: transparent;
+  color: var(--color-link);
+  padding-inline: 0;
+}
+.btn-link:active { color: var(--color-brand-700); }
+.btn-danger { background: var(--color-danger); color: var(--color-white); }
+.btn-danger:hover { background: #941f19; color: var(--color-white); }
+.btn-danger:active { background: #7a1a14; }
+.btn-sm { padding: var(--space-2) var(--space-3); font-size: var(--font-size-xs); }
+.btn-md { padding: var(--space-3) var(--space-5); font-size: var(--font-size-sm); } /* same as the .btn default — named explicitly so future markup can be self-documenting */
+.btn-lg { padding: var(--space-4) var(--space-6); font-size: var(--font-size-md); }
+.btn:disabled,
+.btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* ---------- Forms ---------- */
+.form-group { margin-bottom: var(--space-4); }
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-2);
+  color: var(--color-gray-700);
+}
+.form-control {
+  width: 100%;
+  font-size: var(--font-size-base);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast);
+}
+.form-control:focus { border-color: var(--color-brand-500); box-shadow: var(--shadow-focus); }
+.form-hint { font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: var(--space-1); }
+.form-error { font-size: var(--font-size-xs); color: var(--color-danger); margin-top: var(--space-1); }
+.form-success { font-size: var(--font-size-xs); color: var(--color-success); margin-top: var(--space-1); }
+.form-control.is-invalid { border-color: var(--color-danger); }
+.form-control.is-invalid:focus { box-shadow: 0 0 0 3px var(--color-danger-bg); }
+
+/* Checkbox / radio — native controls, lightly themed via accent-color
+   (broadly supported, purely visual, no markup/behavior change so
+   existing "remember me" and any future checkbox/radio inputs pick
+   this up automatically without template edits). */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-brand-500);
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+}
+.card:hover { box-shadow: var(--shadow-md); border-color: var(--color-border-strong); transform: translateY(-2px); }
+.card-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-gray-100); flex: none; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-body { padding: var(--space-4); display: flex; flex-direction: column; flex: 1; }
+.card-title { font-size: var(--font-size-md); margin-bottom: var(--space-2); }
+.card-meta { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+/* Module 12B — monogram fallback for cards whose post has no
+   featured image yet (grade/subject/teacher). Purely decorative and
+   data-derived (first letter of the post's own title, rendered by
+   the calling template) — never a hardcoded image or stock photo. */
+.card-media--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-media--fallback span {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-400);
+  text-transform: uppercase;
+}
+
+/* Module 12B — consistent bottom-of-card call-to-action. Works as a
+   plain <span> (card itself is already the link — grade/subject
+   cards) or an <a> (card isn't a link — teacher/video cards).
+   `margin-top: auto` on a flex-column .card-body pushes it to the
+   bottom of every card in a row, regardless of how much text sits
+   above it, which is what actually keeps a row of cards reading as
+   the same height rather than just matching their outer border. */
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-600);
+  text-decoration: none;
+}
+a.card-cta:hover { color: var(--color-brand-700); text-decoration: underline; }
+.card-cta > span { display: inline-block; transition: transform var(--transition-fast); }
+a.card-cta:hover > span,
+.card:hover .card-cta > span { transform: translateX(3px); }
+.card-cta-btn { margin-top: auto; align-self: flex-start; }
+
+/* ---------- Tables ---------- */
+.table { font-size: var(--font-size-sm); }
+.table th, .table td {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.table th { font-weight: var(--font-weight-semibold); color: var(--color-gray-700); background: var(--color-gray-50); }
+.table tbody tr:hover { background: var(--color-gray-50); }
+
+/* ---------- Alerts ---------- */
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: var(--font-size-sm);
+}
+.alert-info    { background: var(--color-info-bg);    color: var(--color-info); }
+.alert-success { background: var(--color-success-bg); color: var(--color-success); }
+.alert-warning { background: var(--color-warning-bg); color: var(--color-warning); }
+.alert-danger  { background: var(--color-danger-bg);  color: var(--color-danger); }
+
+/* ---------- Site Header / Primary Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 64px;
+}
+.site-logo img { height: 36px; width: auto; }
+/* Module 12B: on the front page, .site-branding's child is a real
+   <h1> for correct heading hierarchy (see header.php) — reset it to
+   look identical to the plain wrapper it replaces on every other
+   page, since browsers apply default h1 margin/font-size otherwise. */
+.site-branding__title,
+.site-branding__logo-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1;
+}
+.primary-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-5); }
+.primary-nav a {
+  color: var(--color-gray-700);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+.primary-nav .current-menu-item > a { color: var(--color-text); } /* v3.7.7 part 7: was raw gray-900, invisible on a dark header in Dark Mode */
+.primary-nav .menu-item-has-children { position: relative; }
+.primary-nav .sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%; left: 0;
+  min-width: 220px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2);
+  z-index: var(--z-dropdown);
+}
+.primary-nav .menu-item-has-children:hover > .sub-menu,
+.primary-nav .menu-item-has-children:focus-within > .sub-menu { display: block; }
+.primary-nav .sub-menu li { display: block; }
+.primary-nav .sub-menu a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+.primary-nav .sub-menu a:hover { background: var(--color-gray-50); text-decoration: none; }
+
+/* Mobile nav toggle */
+.mobile-nav-toggle {
+  display: inline-flex;
+  background: none;
+  border: none;
+  padding: var(--space-2);
+  cursor: pointer;
+}
+@media (min-width: 1024px) { .mobile-nav-toggle { display: none; } }
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(320px, 85vw);
+  background: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-modal);
+  padding: var(--space-5);
+  overflow-y: auto;
+}
+.mobile-nav.is-open { display: block; }
+.mobile-nav-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(16,14,11,0.4);
+  z-index: var(--z-modal-backdrop);
+}
+.mobile-nav-backdrop.is-open { display: block; }
+
+@media (min-width: 1024px) {
+  .primary-nav { display: block; }
+}
+@media (max-width: 1023.98px) {
+  .primary-nav { display: none; }
+}
+
+/* Search placeholder (functional search built in later module) */
+.header-search-toggle { background: none; border: none; cursor: pointer; padding: var(--space-2); }
+
+/* ---------- Breadcrumbs ---------- */
+.breadcrumbs {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  padding-block: var(--space-3);
+}
+.breadcrumbs a { color: var(--color-text-muted); }
+.breadcrumbs .sep { margin-inline: var(--space-2); }
+.breadcrumbs [aria-current="page"] { color: var(--color-gray-700); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--color-gray-900);
+  color: var(--color-gray-300);
+  padding-block: var(--space-8);
+}
+.site-footer a { color: var(--color-gray-300); }
+.site-footer a:hover { color: var(--color-white); }
+.site-footer h4 {
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-4);
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: var(--space-2); font-size: var(--font-size-sm); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-400);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Module 12 (v3.6.0 line): standard 4-column footer layout. */
+.footer-grid {
+  row-gap: var(--space-7);
+}
+.footer-col__title {
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 var(--space-4);
+}
+.footer-col--brand .footer-logo,
+.footer-col--brand .eduplatform-site-logo,
+.footer-col--brand .custom-logo {
+  max-height: 40px;
+  width: auto;
+  margin-bottom: var(--space-4);
+  filter: brightness(0) invert(1); /* logo on a dark footer background */
+}
+.footer-tagline {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin: 0 0 var(--space-4);
+  max-width: 26rem;
+}
+.footer-contact {
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--space-5);
+  line-height: var(--line-height-relaxed);
+}
+.footer-newsletter__copy {
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--space-3);
+  line-height: var(--line-height-relaxed);
+}
+.footer-newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.footer-newsletter__form .form-control {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--color-white);
+}
+.footer-newsletter__form [disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@media (max-width: 767px) {
+  .footer-col { text-align: left; }
+}
+
+/* ---------- Icons ---------- */
+.icon {
+  display: inline-block;
+  width: 1em; height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+/* =========================================================================
+   MODULE 2 — Homepage section components
+   ========================================================================= */
+
+.section-header {
+  margin-bottom: var(--space-6);
+}
+.section-header h2 {
+  margin-bottom: 0;
+  font-size: var(--font-size-2xl);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Hero Slider ---------- */
+.hero-slider {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-gray-100);
+}
+.hero-slider__track { position: relative; }
+.hero-slide {
+  position: relative;
+  display: grid;
+}
+.hero-slide[hidden] { display: none; }
+.hero-slide__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+@media (min-width: 640px)  { .hero-slide__media { aspect-ratio: 16 / 9; } }
+@media (min-width: 1024px) { .hero-slide__media { aspect-ratio: 21 / 9; } }
+.hero-slide__media img { width: 100%; height: 100%; object-fit: cover; }
+.hero-slide__content {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  background: linear-gradient(to top, rgba(16,14,11,0.88) 0%, rgba(16,14,11,0.55) 55%, rgba(16,14,11,0) 100%);
+  color: var(--color-white);
+}
+@media (min-width: 768px) {
+  .hero-slide__content { padding: var(--space-8) var(--space-8) var(--space-9); }
+}
+.hero-slide__title {
+  color: var(--color-white);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+  max-width: 42ch;
+  margin-bottom: var(--space-3);
+}
+@media (min-width: 768px) { .hero-slide__title { font-size: var(--font-size-4xl); } }
+.hero-slide__excerpt {
+  color: var(--color-gray-100);
+  max-width: 60ch;
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-5);
+}
+@media (min-width: 768px) { .hero-slide__excerpt { font-size: var(--font-size-md); } }
+
+.hero-slider__prev,
+.hero-slider__next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-white);
+  border: none;
+  border-radius: var(--radius-full);
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+.hero-slider__prev:hover,
+.hero-slider__next:hover { background: var(--color-gray-50); }
+.hero-slider__prev:active,
+.hero-slider__next:active { transform: translateY(-50%) scale(0.94); }
+.hero-slider__prev { left: var(--space-4); }
+.hero-slider__next { right: var(--space-4); }
+
+.hero-slider__dots {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-2);
+}
+.hero-slider__dot {
+  width: 8px; height: 8px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+.hero-slider__dot:hover { background: rgba(255,255,255,0.8); }
+.hero-slider__dot.is-active { background: var(--color-white); transform: scale(1.2); }
+
+/* ---------- Grade Grid ---------- */
+.grade-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+.grade-card:hover { text-decoration: none; }
+.grade-card__badge {
+  display: inline-block;
+  background: var(--color-brand-50);
+  color: var(--color-brand-600);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- Notice List ---------- */
+.notice-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+.notice-list__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.notice-list__title { font-weight: var(--font-weight-medium); }
+.notice-list__date { color: var(--color-text-muted); font-size: var(--font-size-xs); white-space: nowrap; }
+
+/* ---------- Testimonials ---------- */
+.testimonial-card__rating {
+  color: #f5a623;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-3);
+}
+.testimonial-card__quote {
+  margin: 0 0 var(--space-4);
+  font-style: italic;
+  color: var(--color-gray-700);
+}
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+.testimonial-card__avatar {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+.testimonial-card__role {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Video Card ---------- */
+.video-card__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 40px;
+  background: rgba(16,14,11,0.15);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.card:hover .video-card__play { opacity: 1; }
+.video-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.video-card__meta span {
+  background: var(--color-gray-100);
+  border-radius: var(--radius-full);
+  padding: 2px var(--space-3);
+}
+.video-card__meta span:last-child { background: none; padding-left: 0; color: var(--color-text-muted); }
+
+/* ---------- Teacher Card ---------- */
+.teacher-card__media { aspect-ratio: 1 / 1; }
+.teacher-card__bio {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Platform Statistics ---------- */
+.stats-section { background: var(--color-gray-50); }
+.stats-section__header { text-align: center; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  text-align: center;
+}
+@media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+.stat-item__count {
+  display: block;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text); /* v3.7.7 part 7: was raw gray-900; this class is also used by the redesigned homepage stats card, which sits on a themed background */
+  font-variant-numeric: tabular-nums;
+}
+.stat-item__label {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* ---------- CTA Section ---------- */
+.cta-box {
+  background: var(--color-gray-900);
+  color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+@media (min-width: 768px) { .cta-box { padding: var(--space-9) var(--space-8); } }
+.cta-box h2 {
+  color: var(--color-white);
+  margin-bottom: var(--space-3);
+  max-width: 40ch;
+  margin-inline: auto;
+}
+.cta-box p {
+  color: var(--color-gray-300);
+  margin-bottom: var(--space-5);
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+/* ---------- Testimonial Slider ---------- */
+.testimonial-slider {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2);
+  scrollbar-width: none;
+}
+.testimonial-slider::-webkit-scrollbar { display: none; }
+.testimonial-slider__item {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) { .testimonial-slider__item { flex-basis: 45%; } }
+@media (min-width: 1024px) { .testimonial-slider__item { flex-basis: 31%; } }
+.testimonial-slider__controls { display: flex; gap: var(--space-2); }
+.testimonial-slider__prev,
+.testimonial-slider__next {
+  position: static;
+  transform: none;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: none;
+}
+.testimonial-slider__prev:hover,
+.testimonial-slider__next:hover { background: var(--color-gray-50); }
+
+/* =========================================================================
+   MODULE 3 — Grade archive & single page components
+   ========================================================================= */
+
+/* ---------- Grade Archive card extras ---------- */
+.grade-card__subject-count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+/* ---------- Grade Hero ---------- */
+.grade-hero {
+  background: var(--color-gray-50);
+  border-bottom: 1px solid var(--color-border);
+}
+.grade-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+@media (min-width: 1024px) {
+  .grade-hero__inner { flex-direction: row; align-items: center; }
+}
+.grade-hero__media {
+  flex: 0 0 auto;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+@media (min-width: 1024px) { .grade-hero__media { width: 420px; } }
+.grade-hero__title { font-size: var(--font-size-3xl); margin-bottom: var(--space-3); }
+.grade-hero__description { color: var(--color-text-muted); } /* v3.7.7 part 7: was raw gray-600 */
+
+/* ---------- Single Grade two-column layout ---------- */
+.grade-single__layout { padding-block: var(--space-8); align-items: start; }
+.grade-single__main .grade-content-section,
+.grade-single__main .grade-subjects-section,
+.grade-single__main .notices-section {
+  margin-bottom: var(--space-8);
+}
+.grade-single__sidebar { position: sticky; top: calc(64px + var(--space-5)); }
+
+/* ---------- Subject Card (grade page) ---------- */
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--subject-accent, transparent); /* Module 12B: CSS custom property, set inline per-post from subject_color_tag; falls back to transparent (still reserves the 3px so colored/colorless cards match height) rather than an inline border-top rule. Templates that still pass their own inline border-top (template-parts/teacher/subjects.php, template-parts/grade/subjects.php — unchanged, out of this module's scope) simply override this via normal inline-style precedence. */
+}
+
+/* ---------- Sidebar Widgets ---------- */
+.grade-sidebar .widget { margin-bottom: var(--space-7); }
+.grade-sidebar .widget-title {
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted); /* v3.7.7 part 7: was raw gray-500 */
+  margin-bottom: var(--space-3);
+}
+.sidebar-list { list-style: none; margin: 0; padding: 0; }
+.sidebar-list li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+.sidebar-list li:last-child { border-bottom: none; }
+
+/* ---------- Empty / loading / error states (Module 12A) ---------- */
+.empty-state {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  background: var(--color-gray-50);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  text-align: center;
+}
+.empty-state--error {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+  border-style: solid;
+  border-color: transparent;
+}
+/* Module 12C: a whole-page "nothing found" state (empty archive,
+   no search results) — same visual language as the inline
+   .empty-state above, just roomier and with its own heading style
+   since it's the only content on the page rather than a placeholder
+   inside a populated one. */
+.empty-state--page {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+}
+.empty-state--page h2 {
+  color: var(--color-text); /* v3.7.7 part 7: was raw gray-900 */
+  margin-bottom: var(--space-2);
+}
+.empty-state--page .search-form { margin-top: var(--space-5); max-width: 420px; margin-inline: auto; }
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-5);
+}
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-brand-500);
+  border-radius: var(--radius-full);
+  animation: spinner-rotate 0.7s linear infinite;
+}
+@keyframes spinner-rotate { to { transform: rotate(360deg); } }
+/* prefers-reduced-motion is handled globally in base.css, which
+   collapses this animation to a single static frame automatically. */
+
+/* ---------- Responsive: stack sidebar below main on tablet/mobile ---------- */
+@media (max-width: 1023.98px) {
+  .grade-single__sidebar { position: static; margin-top: var(--space-6); }
+}
+
+/* =========================================================================
+   MODULE 4 — Subject archive & single page components
+   ========================================================================= */
+
+/* ---------- Subject Hero ----------
+   Same visual treatment as .grade-hero (Module 3) but kept as its own
+   class rather than reused, since Subject Hero has an extra element
+   (the associated-grade line) that Grade Hero does not. */
+.subject-hero {
+  background: var(--color-gray-50);
+  border-bottom: 1px solid var(--color-border);
+}
+.subject-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+@media (min-width: 1024px) {
+  .subject-hero__inner { flex-direction: row; align-items: center; }
+}
+.subject-hero__media {
+  flex: 0 0 auto;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+@media (min-width: 1024px) { .subject-hero__media { width: 420px; } }
+.subject-hero__grades {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-600);
+  margin-bottom: var(--space-2);
+}
+.subject-hero__title { font-size: var(--font-size-3xl); margin-bottom: var(--space-3); }
+.subject-hero__description { color: var(--color-text-muted); } /* v3.7.7 part 7: was raw gray-600 */
+
+/* ---------- Subject Archive card extras ---------- */
+.subject-card__grades {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-brand-600);
+}
+
+/* =========================================================================
+   MODULE 5 — Video Library System
+   ========================================================================= */
+
+/* ---------- Video Hero / Player ---------- */
+.video-hero { padding-block: var(--space-7); }
+.video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--color-gray-900);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-6);
+}
+.video-player iframe,
+.video-player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-player__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.video-player__fallback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+.video-player__fallback .empty-state { position: relative; z-index: 1; }
+.video-hero__title { font-size: var(--font-size-3xl); margin-bottom: var(--space-3); }
+.video-hero__meta { margin-bottom: var(--space-5); }
+.video-hero__description { color: var(--color-text-muted); max-width: 75ch; } /* v3.7.7 part 7: was raw gray-600 */
+
+/* ---------- Video Card duration + excerpt (Module 2 card, extended) ---------- */
+.video-card__duration {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  background: rgba(16,14,11,0.8);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  z-index: 1;
+}
+.video-card__excerpt {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Video Library filter bar ---------- */
+.video-library-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+  background: var(--color-gray-50);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+.video-library-filters .form-group { margin-bottom: 0; flex: 1 1 160px; }
+.video-library-filters__search { flex: 2 1 240px; }
+.video-library-filters .btn { flex: 0 0 auto; }
+
+/* ---------- Pagination (paginate_links, type=list) ---------- */
+.page-numbers {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: var(--space-7) 0 0;
+}
+.page-numbers li { display: inline-flex; }
+.page-numbers .page-numbers,
+.page-numbers a.page-numbers,
+.page-numbers span.page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+.page-numbers a.page-numbers:hover { background: var(--color-gray-50); }
+.page-numbers .current {
+  background: var(--color-gray-900);
+  border-color: var(--color-gray-900);
+  color: var(--color-white);
+}
+
+/* ---------- Previous / Next Lesson nav ---------- */
+.video-prev-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+.video-prev-next__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+.video-prev-next__link:hover { background: var(--color-gray-50); text-decoration: none; }
+.video-prev-next__next { text-align: right; align-items: flex-end; }
+.video-prev-next__label { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.video-prev-next__title { font-weight: var(--font-weight-medium); color: var(--color-text); } /* v3.7.7 part 7: was raw gray-900 */
+
+/* ---------- Share buttons ---------- */
+.video-share {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.video-share__label { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.video-share__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-100);
+  color: var(--color-gray-700);
+  border: none;
+  cursor: pointer;
+}
+.video-share__link:hover { background: var(--color-gray-200); }
+.video-share__copy { width: auto; padding-inline: var(--space-3); font-size: var(--font-size-xs); }
+
+/* ---------- Downloadable Resource link ---------- */
+.video-resource-link { display: inline-flex; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .video-prev-next { grid-template-columns: 1fr; }
+  .video-prev-next__next { text-align: left; align-items: flex-start; }
+}
+
+/* =========================================================================
+   MODULE 6 — PDF Notes System
+   ========================================================================= */
+
+/* ---------- PDF Preview ---------- */
+.pdf-preview {
+  width: 100%;
+  height: 70vh;
+  min-height: 400px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-gray-50);
+}
+.pdf-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Download Section ---------- */
+.pdf-download-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.pdf-download-button { display: inline-flex; }
+.pdf-download-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .pdf-preview { height: 60vh; min-height: 320px; }
+}
+
+/* =========================================================================
+   MODULE 7 — News & Notices System
+   ========================================================================= */
+
+/* ---------- Rich Notice List Item (archive + related notices) ----------
+   Additive modifier on top of the existing .notice-list__item (Module 2)
+   — that base rule is untouched; this only adds layout for the extra
+   .notice-list__main / .notice-list__side / .notice-list__tags children
+   content-notice.php introduces. */
+.notice-list__item--rich {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.notice-list__main { display: flex; flex-direction: column; gap: var(--space-2); }
+.notice-list__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.notice-list__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.notice-type-badge {
+  display: inline-block;
+  background: var(--color-brand-50);
+  color: var(--color-brand-600);
+  font-weight: var(--font-weight-semibold);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+}
+.notice-list__expired-label {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-medium);
+}
+.notice-list__item--expired .notice-list__title { color: var(--color-text-muted); }
+
+/* ---------- Single Notice header (title + metadata + content) ---------- */
+.notice-single-header { padding-block: var(--space-7) 0; }
+.notice-single__title { font-size: var(--font-size-3xl); margin-bottom: var(--space-3); }
+.notice-single-header .video-hero__meta { margin-bottom: var(--space-5); }
+
+/* ---------- Notice Attachment size label ---------- */
+.notice-attachment__size {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-left: var(--space-1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 599.98px) {
+  .notice-list__item--rich { flex-direction: column; }
+  .notice-list__side { align-items: flex-start; }
+}
+
+/* =========================================================================
+   MODULE 12C — Content & Archive Frontend
+   ========================================================================= */
+
+/* ---------- Long-form article content (single-news.php) ----------
+   the_content() had no prose styling at all before this — only the
+   sitewide p/ul/ol margins from base.css. Headings, links, and
+   blockquotes inside article content need their own rhythm distinct
+   from a card's tight .card-body spacing. */
+.entry-content { max-width: 75ch; font-size: var(--font-size-base); line-height: var(--line-height-relaxed); }
+.entry-content h2 { font-size: var(--font-size-xl); margin: var(--space-7) 0 var(--space-3); }
+.entry-content h3 { font-size: var(--font-size-lg); margin: var(--space-6) 0 var(--space-3); }
+.entry-content a { color: var(--color-link); text-decoration: underline; }
+.entry-content blockquote {
+  margin: var(--space-5) 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.entry-content img { border-radius: var(--radius-md); margin-block: var(--space-4); }
+.entry-content > *:first-child { margin-top: 0; }
+
+/* ---------- Larger monogram fallback for a profile hero ----------
+   Same .card-media--fallback pattern as every card grid, sized up for
+   the prominent, full-width context of a Teacher's own profile page
+   (Step 8/10's "teacher photos are a major visual element" — when
+   there isn't one yet, the fallback should still feel intentional,
+   not like a small icon lost in a large hero). */
+.teacher-hero__media.card-media--fallback span { font-size: var(--font-size-4xl); }
+
+/* ---------- Search result count ---------- */
+.search-result-count { color: var(--color-text-muted); font-size: var(--font-size-sm); margin-top: calc(-1 * var(--space-3)); margin-bottom: var(--space-5); }
+
+/* =========================================================================
+   MODULE 8 — Teacher System
+   ========================================================================= */
+
+/* ---------- Teacher Hero (extends .subject-hero, Module 4) ---------- */
+.teacher-hero__media { border-radius: var(--radius-full); overflow: hidden; aspect-ratio: 1 / 1; width: 220px; }
+.teacher-hero__designation {
+  color: var(--color-brand-600);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-3);
+}
+.teacher-hero__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+.teacher-hero__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.teacher-hero__socials a {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-700);
+}
+.teacher-hero__socials a:hover { background: var(--color-gray-50); text-decoration: none; }
+
+/* ---------- Teacher Card designation line ---------- */
+.teacher-card__designation { color: var(--color-brand-600); font-weight: var(--font-weight-medium); }
+
+/* =========================================================================
+   MODULE 9 — Student Account System
+   ========================================================================= */
+
+/* ---------- Header account link ---------- */
+.header-account-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: var(--radius-full);
+  color: var(--color-gray-700);
+}
+.header-account-link:hover { background: var(--color-gray-50); text-decoration: none; }
+
+/* ---------- Account forms (login/register/forgot-password) ---------- */
+.account-form-wrapper {
+  max-width: 460px;
+  margin-inline: auto;
+  padding-block: var(--space-6);
+}
+.account-form-wrapper--wide { max-width: 640px; }
+.account-form { margin-top: var(--space-5); }
+.account-form__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+.account-form__remember label { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); }
+.account-form__switch { margin-top: var(--space-4); font-size: var(--font-size-sm); text-align: center; }
+
+/* ---------- Dashboard ---------- */
+.dashboard__welcome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+}
+.dashboard__welcome h1 { margin-bottom: var(--space-1); }
+.dashboard__section { padding-block: var(--space-6); }
+.dashboard__activity-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dashboard__activity-type {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  background: var(--color-gray-100);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+}
+.dashboard__actions {
+  display: flex;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-4);
+}
+
+/* ---------- Profile photo (Gravatar or uploaded) ---------- */
+.profile-photo { border-radius: var(--radius-full); object-fit: cover; }
+
+/* ---------- Progress bar ---------- */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--color-gray-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+.progress-bar__fill {
+  height: 100%;
+  background: var(--color-brand-500);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+.progress-bar__label { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+/* ---------- Profile form ---------- */
+.profile-form__photo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.profile-form__divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin-block: var(--space-7);
+}
+
+/* ---------- Account page (saved / history) ---------- */
+.account-page { padding-block: var(--space-6); }
+
+/* ---------- Bookmark + lesson-complete buttons ---------- */
+.video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.bookmark-button-form,
+.lesson-complete-form { display: inline-flex; }
+.bookmark-button.is-saved .icon,
+.lesson-complete-button.is-completed .icon { color: var(--color-success); }
+
+/* ---------- Search type filter chips ---------- */
+.search-type-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+.search-type-filters__chip {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+}
+.search-type-filters__chip:hover { background: var(--color-gray-50); text-decoration: none; }
+.search-type-filters__chip.is-active {
+  background: var(--color-gray-900);
+  border-color: var(--color-gray-900);
+  color: var(--color-white);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 599.98px) {
+  .dashboard__welcome { flex-direction: column; text-align: center; }
+  .dashboard__actions { flex-direction: column; }
+}
+
+/* =========================================================================
+   MODULE 10 — Final QA / hardening pass additions
+   ========================================================================= */
+
+/* ---------- Breadcrumbs list (replaces an inline style, Module 1) ---------- */
+.breadcrumbs__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- 404 page (replaces inline styles, Module 1) ---------- */
+.error-404 { text-align: center; padding-block: var(--space-9); }
+.error-404__search { max-width: 480px; margin: var(--space-6) auto; }
+.error-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Focus-visible hardening for form controls ---------- */
+.search-type-filters__chip:focus-visible,
+.notice-list__title:focus-visible,
+.sidebar-list a:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* =========================================================================
+   MODULE 12D — Student Experience Frontend
+   Additive only: reuses Module 9 tokens/classes (.account-form-wrapper,
+   .btn, .form-control, .stat-item, .progress-bar, .notice-list, etc).
+   No CPT/ACF/auth/schema changes — presentation layer only.
+   ========================================================================= */
+
+/* ---------- Auth split layout (login / register) ---------- */
+.auth-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 560px;
+  max-width: var(--container-lg);
+  margin-inline: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.auth-split__brand {
+  background: var(--color-gray-900);
+  color: var(--color-text-inverse);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.auth-split__brand-logo { font-weight: var(--font-weight-bold); font-size: var(--font-size-lg); }
+.auth-split__brand-heading { font-size: var(--font-size-2xl); line-height: var(--line-height-tight); }
+.auth-split__brand-copy { color: var(--color-gray-300); max-width: 32ch; }
+.auth-split__brand-points { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.auth-split__brand-points li { display: flex; align-items: center; gap: var(--space-3); color: var(--color-gray-200); font-size: var(--font-size-sm); }
+.auth-split__brand-points .icon { flex: none; width: 18px; height: 18px; color: var(--color-brand-500); }
+.auth-split__form {
+  background: var(--color-bg);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.auth-split .account-form-wrapper { max-width: 420px; margin-inline: 0; padding-block: 0; width: 100%; }
+.auth-split .account-form-wrapper--wide { max-width: 480px; }
+
+@media (max-width: 899.98px) {
+  .auth-split { grid-template-columns: 1fr; min-height: 0; }
+  .auth-split__brand { padding: var(--space-6); text-align: center; align-items: center; }
+  .auth-split__brand-points { align-items: flex-start; }
+  .auth-split__form { padding: var(--space-6) var(--space-5); }
+}
+
+/* ---------- Form section heading (register multi-section) ---------- */
+.form-section-heading {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin: var(--space-6) 0 var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.form-section-heading:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+
+/* ---------- Password field (visibility toggle) ---------- */
+.password-field { position: relative; }
+.password-field .form-control { padding-right: var(--space-9); }
+.password-toggle {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-9);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.password-toggle:hover { color: var(--color-text); }
+.password-toggle:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); }
+.password-toggle .icon { width: 18px; height: 18px; }
+.password-toggle .icon--off { display: none; }
+.password-toggle.is-visible .icon--on { display: none; }
+.password-toggle.is-visible .icon--off { display: inline-block; }
+
+/* ---------- Password strength meter (frontend-only estimate) ---------- */
+.password-strength { margin-top: var(--space-2); }
+.password-strength__track {
+  display: flex;
+  gap: var(--space-1);
+  height: 4px;
+}
+.password-strength__segment {
+  flex: 1;
+  background: var(--color-gray-200);
+  border-radius: var(--radius-full);
+  transition: background var(--transition-base);
+}
+.password-strength__label { font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: var(--space-1); display: block; }
+.password-strength[data-level="weak"] .password-strength__segment:nth-child(1) { background: var(--color-danger); }
+.password-strength[data-level="fair"] .password-strength__segment:nth-child(-n+2) { background: var(--color-warning); }
+.password-strength[data-level="good"] .password-strength__segment:nth-child(-n+3) { background: var(--color-brand-500); }
+.password-strength[data-level="strong"] .password-strength__segment { background: var(--color-success); }
+.password-strength[data-level="weak"] .password-strength__label { color: var(--color-danger); }
+.password-strength[data-level="fair"] .password-strength__label { color: var(--color-warning); }
+.password-strength[data-level="good"] .password-strength__label { color: var(--color-brand-600); }
+.password-strength[data-level="strong"] .password-strength__label { color: var(--color-success); }
+
+/* ---------- Password match indicator ---------- */
+.password-match-hint { font-size: var(--font-size-xs); margin-top: var(--space-1); display: none; }
+.password-match-hint.is-visible { display: block; }
+.password-match-hint.is-match { color: var(--color-success); }
+.password-match-hint.is-mismatch { color: var(--color-danger); }
+
+/* ---------- Checkbox rows (remember me / terms) ---------- */
+.form-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+.form-checkbox-row input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px; height: 16px;
+  accent-color: var(--color-gray-900);
+  flex: none;
+}
+.form-checkbox-row a { text-decoration: underline; }
+
+/* ---------- Submit button loading state (progressive enhancement) ---------- */
+.btn[data-loading-text] { position: relative; }
+.btn.is-submitting { color: transparent !important; pointer-events: none; }
+.btn.is-submitting::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 18px; height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: eduplatform-spin 0.6s linear infinite;
+}
+.btn-secondary.is-submitting::after,
+.btn-outline.is-submitting::after,
+.btn-link.is-submitting::after,
+.btn-ghost.is-submitting::after { border-color: rgba(16,14,11,0.2); border-top-color: var(--color-gray-800); }
+@keyframes eduplatform-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-submitting::after { animation-duration: 1.4s; }
+}
+
+/* ---------- Dashboard: welcome card ---------- */
+.dashboard__welcome {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.dashboard__welcome-photo img { width: 64px; height: 64px; }
+.dashboard__welcome-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.dashboard__welcome-meta span { display: inline-flex; align-items: center; gap: var(--space-1); }
+
+/* ---------- Dashboard: quick action cards ---------- */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+.quick-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.quick-action-card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-sm); text-decoration: none; transform: translateY(-1px); }
+.quick-action-card:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.quick-action-card .icon { width: 22px; height: 22px; color: var(--color-brand-500); }
+.quick-action-card__title { font-weight: var(--font-weight-medium); color: var(--color-text); }
+.quick-action-card__desc { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+/* ---------- Dashboard: stat cards refinement ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.stat-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  text-align: center;
+  background: var(--color-bg);
+}
+
+/* ---------- Continue Learning cards (reuses .card / .grid) ---------- */
+.continue-learning-card { position: relative; }
+.continue-learning-card .card-progress {
+  height: 4px;
+  background: var(--color-gray-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--space-2);
+}
+.continue-learning-card .card-progress__fill { height: 100%; background: var(--color-brand-500); }
+
+/* ---------- Profile page: section cards ---------- */
+.profile-page { display: flex; flex-direction: column; gap: var(--space-6); }
+.profile-section {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  background: var(--color-bg);
+}
+.profile-section__heading { margin-bottom: var(--space-4); }
+.profile-section__heading p { color: var(--color-text-muted); font-size: var(--font-size-sm); margin-top: var(--space-1); }
+.profile-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.profile-summary strong { color: var(--color-text); font-weight: var(--font-weight-medium); }
+
+/* ---------- Tabs (Saved Resources: Videos / PDFs) ---------- */
+.tabs__list {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-6);
+  overflow-x: auto;
+}
+.tabs__tab {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  border-bottom: 2px solid transparent;
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tabs__tab:hover { color: var(--color-text); }
+.tabs__tab.is-active { color: var(--color-text); border-bottom-color: var(--color-text); } /* v3.7.7 part 7: was raw gray-900 */
+.tabs__tab:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); }
+.tabs__panel[hidden] { display: none; }
+
+/* ---------- Saved resource card: remove overlay ---------- */
+.saved-card { position: relative; }
+.saved-card__remove {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-full);
+  background: rgba(16,14,11,0.72);
+  color: var(--color-white);
+  border: none;
+  cursor: pointer;
+}
+.saved-card__remove:hover { background: var(--color-gray-900); }
+.saved-card__remove:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.saved-card__remove .icon { width: 14px; height: 14px; }
+
+/* ---------- History: grouped timeline ---------- */
+.history-group { margin-bottom: var(--space-7); }
+.history-group__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+.history-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  background: var(--color-bg);
+}
+.history-card__thumb {
+  flex: none;
+  width: 72px; height: 48px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-400);
+}
+.history-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.history-card__thumb .icon { width: 20px; height: 20px; }
+.history-card__body { flex: 1 1 auto; min-width: 0; }
+.history-card__title { font-weight: var(--font-weight-medium); display: block; }
+.history-card__title:hover { text-decoration: none; }
+.history-card__meta { font-size: var(--font-size-xs); color: var(--color-text-muted); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-top: var(--space-1); }
+.history-card__side { flex: none; }
+
+/* ---------- Enhanced empty states ---------- */
+.empty-state--card {
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+}
+.empty-state--card .icon {
+  width: 40px; height: 40px;
+  color: var(--color-gray-300);
+  margin-bottom: var(--space-3);
+}
+.empty-state--card p { max-width: 40ch; margin-inline: auto; }
+.empty-state--card .btn { margin-top: var(--space-4); }
+
+/* ---------- Mobile student experience ---------- */
+@media (max-width: 599.98px) {
+  .quick-actions { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .profile-form__photo { flex-direction: column; align-items: flex-start; }
+  .history-card { flex-wrap: wrap; }
+  .history-card__side { width: 100%; }
+  .tabs__list { gap: var(--space-1); }
+  .auth-split { border-radius: var(--radius-md); }
+}
+
+/* ---------- Accessibility hardening ---------- */
+.form-control:focus-visible,
+.form-checkbox-row input:focus-visible,
+.tabs__tab:focus-visible,
+.quick-action-card:focus-visible,
+.password-toggle:focus-visible,
+.saved-card__remove:focus-visible,
+.history-card__title:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* =========================================================================
+   MODULE 12F — FINAL UX, MICRO-INTERACTIONS, ACCESSIBILITY & QA POLISH
+   Pure presentation additions on top of Modules 12A–12E's existing
+   design system. No new component families invented where an existing
+   one already covered the need (e.g. .alert, .empty-state--card,
+   .loading-state/.spinner, focus-visible rules already existed —
+   this section only extends them where a genuine gap was found).
+   ========================================================================= */
+
+/* ---------- Micro interaction: card thumbnail hover ----------
+   .card itself already lifts on hover (Module 1); the image inside it
+   was static. A subtle, GPU-cheap zoom gives the same "alive" feedback
+   the play-icon overlay already had for video cards, now on every
+   card type. Respects prefers-reduced-motion via base.css's global rule. */
+.card-media { overflow: hidden; }
+.card-media img {
+  transition: transform var(--transition-slow);
+}
+.card:hover .card-media img,
+.card:focus-within .card-media img {
+  transform: scale(1.045);
+}
+
+/* ---------- Micro interaction: primary nav underline ----------
+   Previously relied on the base `a:hover { text-decoration: underline }`
+   rule, which looked inconsistent against menu item spacing/weight.
+   A sliding underline reads as more intentional; disabling the
+   inherited text-decoration here avoids a double line. */
+.primary-nav > ul > li > a {
+  position: relative;
+  text-decoration: none;
+  padding-block: var(--space-1);
+}
+.primary-nav > ul > li > a:hover { text-decoration: none; }
+.primary-nav > ul > li > a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -2px;
+  height: 2px;
+  background: var(--color-text); /* v3.7.7 part 7: was raw gray-900 — a near-black 2px line vanished on a dark header in Dark Mode */
+  transition: right var(--transition-base);
+}
+.primary-nav > ul > li > a:hover::after,
+.primary-nav > ul > li.current-menu-item > a::after {
+  right: 0;
+}
+
+/* ---------- Form UX: disabled state ----------
+   .form-control had focus/invalid states but no disabled treatment —
+   a disabled field looked identical to an editable one. */
+.form-control:disabled,
+.form-control[readonly] {
+  background: var(--color-gray-50);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* ---------- Alert component: optional dismiss button ----------
+   .alert (used by auth-handlers.php form messages) had no dismiss
+   affordance. Opt-in via a `data-alert-dismissible` wrapper attribute
+   so existing .alert markup elsewhere in the theme is unaffected. */
+.alert { position: relative; }
+[data-alert-dismissible] .alert { padding-right: var(--space-8); }
+.alert__dismiss {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  background: none;
+  border: none;
+  padding: var(--space-1);
+  line-height: 0;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  opacity: 0.6;
+}
+.alert__dismiss:hover { opacity: 1; }
+.alert__dismiss .icon { width: 14px; height: 14px; }
+.alert.is-dismissed { display: none; }
+
+/* ---------- Footer: icon-only social links (Module 12F) ----------
+   See footer.php — was plain duplicated text, now an icon with a
+   single accessible name via .screen-reader-text. */
+.footer-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.08);
+  color: var(--color-gray-300);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.footer-social__link:hover {
+  background: rgba(255,255,255,0.16);
+  color: var(--color-white);
+  text-decoration: none;
+}
+.footer-social__link .icon { width: 18px; height: 18px; }
+
+/* ---------- Footer: back-to-top button (Module 12F) ----------
+   Hidden by default; main.js toggles `.is-visible` once the reader
+   has scrolled past one viewport height. Pure CSS fade/slide, capped
+   by the same global prefers-reduced-motion rule as everything else. */
+.back-to-top {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-toast);
+  width: 44px; height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover { background: var(--color-gray-50); }
+.back-to-top .icon { width: 20px; height: 20px; }
+@media (max-width: 599.98px) {
+  .back-to-top { right: var(--space-4); bottom: var(--space-4); width: 40px; height: 40px; }
+}
+
+/* ---------- Accessibility hardening (Module 12F additions) ---------- */
+.primary-nav > ul > li > a:focus-visible,
+.footer-social__link:focus-visible,
+.back-to-top:focus-visible,
+.alert__dismiss:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* =========================================================================
+   Module 4 + 5 + 14 (v3.6.0 line): header Enroll Now / Book Free
+   Consultation buttons, and the gradient active-nav-item treatment.
+   ========================================================================= */
+
+/* Enroll Now / Book Free Consultation in the sticky header. Hidden
+   below the .primary-nav breakpoint (1024px) since the mobile nav
+   panel (.mobile-nav__actions below) already carries full-width
+   equivalents there — showing both would crowd the header bar next
+   to the hamburger icon. */
+.header-enroll-btn,
+.header-consultation-btn {
+  white-space: nowrap;
+}
+@media (max-width: 1023.98px) {
+  .header-enroll-btn,
+  .header-consultation-btn {
+    display: none;
+  }
+}
+
+.mobile-nav__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.mobile-nav__actions .btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* Module 14: active nav item rendered in gradient text instead of a
+   flat color. Sourced from Website Profile's Gradient Start/End (see
+   inc/website-profile.php's --wp-gradient-start/--wp-gradient-end),
+   falling back to the existing brand tokens. Layered after (and so
+   overriding) the plain `color: var(--color-gray-900)` rule already
+   set on .primary-nav .current-menu-item > a earlier in this file —
+   the underline-on-hover/active effect from that same earlier rule
+   block is untouched, this only changes the text color treatment. */
+.primary-nav .current-menu-item > a,
+.primary-nav .current_page_item > a,
+.mobile-nav #mobile-menu .current-menu-item > a,
+.mobile-nav #mobile-menu .current_page_item > a {
+  background-image: linear-gradient(90deg, var(--wp-gradient-start, var(--color-brand-500)), var(--wp-gradient-end, var(--color-brand-600)));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--wp-primary-color, var(--color-brand-600)); /* fallback for browsers without background-clip: text support */
+  font-weight: var(--font-weight-semibold);
+  transition: background-position var(--transition-base);
+}

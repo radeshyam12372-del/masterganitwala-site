@@ -1,0 +1,207 @@
+/* =========================================================================
+   EDUPLATFORM DESIGN SYSTEM — DESIGN TOKENS
+   Philosophy: Udemy-inspired, minimal, clean, whitespace-first.
+   No gradients, no glassmorphism, no neumorphism, no visual clutter.
+   All components consume these custom properties — never hard-code
+   raw values in component CSS.
+   ========================================================================= */
+
+:root {
+  /* ---------- Color Palette ---------- */
+  /* Neutral scale (primary surface + text colors — Udemy leans heavily
+     on near-black text on white, not pure black) */
+  /* v3.7.7 line, part 5: this used to BE the mint tint directly on
+     :root (v3.7.4, then re-picked in part 1 of this line) — which is
+     exactly why "the background still looks white" was never fixable
+     by re-picking the hex again: #f3faf6 (v3.7.4's mint) and #f7fdf9
+     (part 1's mint) are both extremely pale, extremely close greens,
+     nearly indistinguishable from plain white and from EACH OTHER at
+     normal screen brightness. There was no bug to find — swapping one
+     near-white green for another near-white green is, correctly,
+     barely visible.
+     Now formalized as two real, distinct, user-switchable modes
+     instead: :root holds plain white (this file's original pre-v3.7.4
+     default) as "White Mode"; [data-theme="dark"] below overrides
+     these same two tokens to the approved #f7fdf9 mint as "Dark Mode"
+     — see the toggle in header.php and assets/js/main.js
+     initThemeToggle(). Every other file in the theme still only ever
+     reads --color-white / --color-bg / --color-gray-50, so this is
+     the ONLY place either mode's actual colors are defined. */
+  --color-white: #ffffff;
+  --color-gray-50:  #f7f7f9;
+  --color-gray-100: #f1f1f4;
+  --color-gray-200: #e3e3e8;
+  --color-gray-300: #cccdd2;
+  --color-gray-400: #98999f;
+  --color-gray-500: #6a6f73;
+  --color-gray-600: #4a4d52;
+  --color-gray-700: #302f2e;
+  --color-gray-800: #1c1d1f;
+  --color-gray-900: #100e0b;
+
+  /* Brand */
+  --color-brand-50:  #eef7ff;
+  --color-brand-100: #d9edff;
+  --color-brand-500: #1e6fd9; /* primary action color */
+  --color-brand-600: #185cb3;
+  --color-brand-700: #124a8f;
+
+  /* Semantic */
+  --color-success: #1e7e34;
+  --color-success-bg: #e9f7ee;
+  --color-warning: #a35b00;
+  --color-warning-bg: #fff4e5;
+  --color-danger:  #b3261e;
+  --color-danger-bg:  #fdecea;
+  --color-info:    #0c5adb;
+  --color-info-bg: #eaf1ff;
+
+  /* Surface / text aliases (use these in components, not raw grays) */
+  --color-bg:            var(--color-white);
+  --color-bg-subtle:     var(--color-gray-50);
+  --color-bg-muted:      var(--color-gray-100);
+  --color-border:        var(--color-gray-200);
+  --color-border-strong: var(--color-gray-300);
+  --color-text:          var(--color-gray-800);
+  --color-text-muted:    var(--color-gray-500);
+  --color-text-inverse:  var(--color-white);
+  --color-link:          var(--color-brand-500);
+  --color-link-hover:    var(--color-brand-600);
+}
+
+/* v3.7.7 line, part 5: "Dark Mode" toggle state — see the long note
+   above :root. Deliberately overrides ONLY these two source tokens
+   (not --color-bg etc. directly) so every alias/component below that
+   already reads --color-bg, --color-bg-subtle, or --color-text-inverse
+   inherits the swap automatically, same as the rest of this file. Set
+   on <html> by the inline no-flash script in header.php and by
+   initThemeToggle() in assets/js/main.js — never toggle this
+   attribute anywhere else, or the two can disagree. */
+[data-theme="dark"] {
+  /* v3.7.7 line, part 7: parts 5-6 (#f7fdf9, then #e3f7ec) were both
+     still LIGHT tints — this request ("#023020 ... a real dark mode")
+     is a genuinely dark background for the first time, so the aliases
+     below matter now in a way they didn't before: at part 6's pale
+     mint, the site's normal near-black text (--color-text, most raw
+     --color-gray-900 usages, --color-gray-600 descriptions, etc.) still
+     read fine against it. Against #023020 that same near-black text is
+     dark-on-dark and disappears. So this override block now also flips
+     --color-text / --color-text-muted / --color-border(-strong) /
+     --color-bg-muted — the aliases every component is SUPPOSED to read
+     per this file's header comment. Everywhere that instead read a raw
+     --color-gray-900/600/500 directly (found by grep across every CSS
+     file) was individually switched to the matching alias as part of
+     this same change — see the "v3.7.7 part 7" comments in base.css,
+     components.css and v3-7-0.css. A few raw-gray-900 spots were left
+     as-is on purpose: solid dark UI chrome (site footer, CTA box,
+     auth-split brand panel, video placeholder, active pagination/filter
+     pills) that's already dark in White Mode with its own light text —
+     those don't need to invert, they already work in both modes.
+     #023020 (page bg) and #eaf6ef (text) come from the same dark-green
+     family as the site's brand/accent green, matching the "on the same
+     accent color" request. */
+  --color-white:   #023020;
+  --color-gray-50: #054539; /* one step up from the page bg — alternating section backgrounds */
+
+  --color-bg-muted:      #0a5c4a; /* hover/active patches that were raw --color-gray-100 in White Mode */
+  --color-border:        #145b47;
+  --color-border-strong: #2f8567;
+  --color-text:          #eaf6ef; /* was --color-gray-800 in White Mode */
+  --color-text-muted:    #9fc9b6; /* was --color-gray-500 in White Mode */
+
+  /* Text/icons meant to read as "white" on a dark/colored surface (buttons,
+     hero overlays) stay crisp white in both modes — only the page/section
+     background itself (and the aliases above) pick up the dark green. */
+  --color-text-inverse: #ffffff;
+}
+
+:root {
+  /* ---------- Typography ---------- */
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-heading: 'Poppins', var(--font-family-base);
+  --font-family-devanagari: "Noto Sans Devanagari", var(--font-family-base);
+  --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Type scale — 1.200 (Minor Third), 16px base */
+  --font-size-xs:   0.75rem;   /* 12px */
+  --font-size-sm:   0.875rem;  /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-md:   1.125rem;  /* 18px */
+  --font-size-lg:   1.35rem;   /* ~21.6px */
+  --font-size-xl:   1.6rem;    /* ~25.6px */
+  --font-size-2xl:  2rem;      /* 32px */
+  --font-size-3xl:  2.5rem;    /* 40px */
+  --font-size-4xl:  3.25rem;   /* 52px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-semibold:600;
+  --font-weight-bold:    700;
+
+  --line-height-tight:  1.2;
+  --line-height-base:   1.5;
+  --line-height-relaxed:1.7;
+
+  /* ---------- Spacing Scale (4px base unit) ---------- */
+  --space-0:  0;
+  --space-1:  0.25rem; /* 4px */
+  --space-2:  0.5rem;  /* 8px */
+  --space-3:  0.75rem; /* 12px */
+  --space-4:  1rem;    /* 16px */
+  --space-5:  1.5rem;  /* 24px */
+  --space-6:  2rem;    /* 32px */
+  --space-7:  2.5rem;  /* 40px */
+  --space-8:  3rem;    /* 48px */
+  --space-9:  4rem;    /* 64px */
+  --space-10: 6rem;    /* 96px */
+
+  /* ---------- Border Radius ---------- */
+  --radius-none: 0;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 999px;
+
+  /* ---------- Elevation (shadows) ---------- */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(16, 14, 11, 0.06);
+  --shadow-sm: 0 1px 3px rgba(16, 14, 11, 0.08), 0 1px 2px rgba(16,14,11,0.04);
+  --shadow-md: 0 4px 8px rgba(16, 14, 11, 0.08), 0 2px 4px rgba(16,14,11,0.04);
+  --shadow-lg: 0 10px 20px rgba(16, 14, 11, 0.10), 0 4px 8px rgba(16,14,11,0.04);
+  --shadow-focus: 0 0 0 3px var(--color-brand-100);
+
+  /* ---------- Grid / Container / Breakpoints ---------- */
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1280px;
+  --container-2xl: 1440px;
+
+  --grid-columns: 12;
+  --grid-gutter: var(--space-5);
+
+  /* Breakpoint reference values (used in comments / JS matchMedia;
+     actual media queries below since CSS custom properties cannot
+     be used inside @media conditions) */
+  --bp-mobile:  480px;
+  --bp-tablet:  768px;
+  --bp-laptop:  1024px;
+  --bp-desktop: 1280px;
+
+  /* ---------- Motion ---------- */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 320ms ease;
+
+  /* ---------- Z-index scale ---------- */
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 310;
+  --z-toast: 400;
+}
+
+/* Dark surfaces (footer, code blocks) opt in locally by re-declaring
+   --color-text / --color-bg inside a .theme-dark wrapper — no global
+   dark mode is defined in Module 1. */

@@ -1,0 +1,236 @@
+/* =========================================================================
+   MODULE 12E — VISUAL IDENTITY & MEDIA SYSTEM
+   Extends (never replaces) the Module 12A design-token system and the
+   Module 12B/12C card/fallback components already in components.css.
+   Everything here is additive: new classes, or narrow, backward-
+   compatible refinements to existing ones (documented at each rule).
+   No color/spacing/radius value is hardcoded — every value below
+   references a design-tokens.css custom property, per this project's
+   own rule.
+   ========================================================================= */
+
+/* ---------- Icon sizing utilities ----------
+   The base `.icon` rule (components.css) is 1em square, which already
+   scales correctly wherever it sits inline in text. These modifiers
+   are for the handful of new, larger, standalone icon uses this
+   module introduces (fallback badges, empty-state icons, hero
+   fallbacks) where 1em isn't large enough to read as an illustration. */
+.icon-sm { width: 16px; height: 16px; }
+.icon-md { width: 24px; height: 24px; }
+.icon-lg { width: 32px; height: 32px; }
+.icon-xl { width: 48px; height: 48px; }
+
+/* ---------- Branded fallback icon badge ----------
+   Sits inside the existing `.card-media--fallback` block (Module 12B)
+   alongside its monogram `<span>` — additive, so any markup shipped
+   before this module (bare monogram, no badge) still renders
+   correctly; the badge only appears where a template explicitly opts
+   in via eduplatform_render_media_fallback()'s $icon_slug argument. */
+.card-media__icon-badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-brand-500);
+}
+.card-media__icon-badge .icon { width: 16px; height: 16px; }
+.card-media--fallback { position: relative; }
+
+/* Subject cards: tint the fallback icon badge (and the monogram) with
+   the subject's own accent color when `subject_color_tag` is set,
+   consistent with the existing `--subject-accent` custom property
+   Module 12B already wires up via inline `style` — no new field. */
+.subject-card .card-media--fallback,
+.grade-card.subject-card .card-media--fallback {
+  background: var(--color-gray-100); /* fallback for browsers without color-mix() support */
+  background: color-mix(in srgb, var(--subject-accent, var(--color-gray-100)) 12%, var(--color-gray-100));
+}
+.subject-card .card-media__icon-badge { color: var(--subject-accent, var(--color-brand-500)); }
+
+/* ---------- PDF branded cover (Step 7) ----------
+   Used by template-parts/content-pdf_note.php when a PDF Note has no
+   featured image — previously this card had no media block at all in
+   that case (a real gap this module closes, not a redesign of the
+   card). Kept visually in the same family as `.card-media--fallback`
+   (same aspect ratio, same muted surface) but with its own class since
+   it shows a fixed "PDF" identity rather than a per-post monogram. */
+.pdf-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.pdf-cover .icon { color: var(--color-danger); }
+.pdf-cover__badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+/* ---------- Hero media fallback (Step 11) ----------
+   Grade/Subject/Teacher/PDF Note/News hero sections previously
+   rendered nothing at all in their media slot when the post had no
+   featured image (an empty gap in the two-column hero, not a broken
+   image — but still short of the module's "never an empty media
+   container" fallback requirement). This mirrors `.card-media--fallback`
+   at hero scale. */
+.hero-media--fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--color-gray-50);
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 3;
+  color: var(--color-gray-400);
+}
+.hero-media--fallback .icon { color: var(--color-brand-500); }
+.hero-media--fallback span {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+}
+/* Teacher hero fallback keeps the existing circular portrait shape
+   (Module 8) rather than the rectangular default above. */
+.teacher-hero__media.hero-media--fallback { aspect-ratio: 1 / 1; border-radius: var(--radius-full); }
+
+/* ---------- Consistent media ratios (Step 12) ----------
+   Teacher portraits move from a square crop to the portrait ratio the
+   module spec calls for; every other card type already uses the
+   correct ratio via the shared `.card-media` 16:9 default (Module 1)
+   and is left unchanged. This only touches `.teacher-card__media`
+   (archive/listing cards) — `.teacher-hero__media`'s circular 1:1
+   profile-photo treatment (Module 8) is a deliberately different,
+   already-correct use case and is not touched. */
+.teacher-card__media { aspect-ratio: 4 / 5; }
+
+/* ---------- News category pill ----------
+   Small, optional visual anchor for a News card's Grade/Subject/date
+   meta line so News reads less like a generic blog list and more like
+   a section of a publication, per Step 8. Reuses the existing
+   `.grade-card__badge` pill treatment's visual language via a new,
+   differently-named class (news needs its own color, not the grade
+   accent) rather than repurposing that class outright. */
+.news-card__tag {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+/* ---------- Empty-state icon (Step 10) ----------
+   `.empty-state--card` (Module 12D) already supports an `.icon` child
+   with sizing/color rules; `.empty-state` and `.empty-state--page`
+   (Modules 3/12A/12C) had no icon slot at all. This adds one, additive,
+   so any future or existing plain empty-state can opt in without a
+   markup change to the base class. */
+.empty-state .icon,
+.empty-state--page .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-gray-300);
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Accessible, keyboard-focusable cards (Step 18) ----------
+   Grade/Subject cards on the homepage render as a single `<a class="card">`
+   (Module 12B) — already fully keyboard accessible as one native link.
+   This just confirms the shared `:focus-visible` treatment
+   (base.css) also applies with the new icon badge in the mix; no new
+   rule is needed since the badge is `aria-hidden` and non-interactive.
+   Documented here (rather than left silent) so a future module
+   doesn't assume this needs separate handling. */
+
+/* ---------- Reduced motion (Step 18) ----------
+   The global `prefers-reduced-motion` rule in base.css (Module 12A)
+   already disables the `.card:hover` transform/shadow transition and
+   every other current animation; nothing new here needs its own
+   opt-out since this module adds no new animation or transition. */
+
+/* ---------- Responsive checks (Step 17) ----------
+   Every rule above uses existing breakpoint-safe patterns (aspect-ratio,
+   flex, existing `.grid`/`.col-*` classes) and introduces no fixed
+   pixel widths that could overflow on mobile. The one deliberate
+   fixed-size element, `.card-media__icon-badge` (28px), is an absolute-
+   positioned badge inside an already-responsive `.card-media` box, so
+   it scales with the card, not the viewport, at every breakpoint. */
+
+/* =========================================================================
+   MODULE 13D — VIDEO FACADE (LITE EMBED)
+   Poster + play button shown instead of a live YouTube/Vimeo iframe
+   until the visitor interacts (assets/js/main.js initVideoFacade()).
+   Sits directly inside .video-player (components.css), so it reuses
+   that container's position:relative/aspect-ratio/overflow — this
+   only needs to fill it, matching the existing .video-player iframe/
+   video absolute-fill rule.
+   ========================================================================= */
+.video-facade {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.video-facade__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-facade__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 14, 11, 0.7);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+.video-facade__play .icon { width: 28px; height: 28px; }
+.video-facade:hover .video-facade__play,
+.video-facade:focus-visible .video-facade__play {
+  background: var(--color-brand-600);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+/* Same shared :focus-visible treatment as the rest of the theme
+   (base.css) — the facade is a keyboard-activatable button-role div,
+   so it needs a visible ring like any other. */
+.video-facade:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+/* Reduced motion (Step 18): skip the hover/focus scale, keep the
+   color change only, matching base.css's global reduced-motion rule. */
+@media (prefers-reduced-motion: reduce) {
+  .video-facade__play,
+  .video-facade:hover .video-facade__play,
+  .video-facade:focus-visible .video-facade__play {
+    transition: none;
+    transform: translate(-50%, -50%);
+  }
+}

@@ -1,0 +1,27 @@
+/*
+Theme Name: EduPlatform
+Theme URI: https://radheshyamyadav.com.np
+Author: Radheshyam Yadav
+Author URI: https://radheshyamyadav.com.np
+Description: A production-ready, minimal, Udemy-inspired educational platform theme built for content-heavy teaching sites (grades, subjects, videos, PDF notes, question banks, notices, news). Built with performance, accessibility, and long-term maintainability as first-class requirements.
+Version: 3.5.0
+Requires at least: 6.4
+Tested up to: 6.6
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: eduplatform
+Tags: education, blog, custom-menu, custom-logo, featured-images, translation-ready, threaded-comments, responsive-layout, accessibility-ready
+
+This is the required WordPress stylesheet header. All actual design-system
+tokens and component styles live in /assets/css/ and are enqueued via
+inc/enqueue-scripts.php. This file intentionally stays thin so the theme
+header is always parsed correctly by WordPress regardless of build tooling.
+*/
+
+/* Minimal reset kept here so the theme renders sanely even if the
+   compiled asset pipeline fails to load. Everything else is in
+   assets/css/design-tokens.css and assets/css/style.css */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img, svg, video { max-width: 100%; height: auto; display: block; }

@@ -1,0 +1,959 @@
+/* =========================================================================
+   v3.7.0 LINE — CBSE/NCERT badge, Ads zones, Simulation flow,
+   colorful/gradient button opt-in, Subject curriculum sub-headings.
+   Loads after components.css so it can extend those rules without
+   !important — see inc/enqueue-scripts.php.
+   ========================================================================= */
+
+/* --- CBSE/NCERT grade-grid badge -------------------------------------- */
+.grade-card__badge--cbse {
+  background: var(--wp-secondary-color, var(--color-brand-700));
+}
+
+/* --- Colorful/gradient primary button (Website Profile -> Hero -> Button Style) */
+.eduplatform-btn-gradient .btn-primary {
+  background: linear-gradient(135deg, var(--wp-gradient-start, var(--color-brand-500)), var(--wp-gradient-end, var(--color-brand-700)));
+  border-color: transparent;
+}
+.eduplatform-btn-gradient .btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* --- Ads ---------------------------------------------------------------- */
+.ads-strip-section {
+  padding-block: var(--space-6, 1.5rem);
+}
+.ads-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+}
+.ad-zone {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md, 10px);
+  background: var(--color-bg-subtle);
+}
+.ad-zone--small { flex-basis: 300px; max-width: 320px; min-height: 100px; }
+.ad-zone__image,
+.ad-zone__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ad-zone__fallback {
+  text-align: center;
+  padding: var(--space-3);
+}
+.ad-zone__fallback-label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+.ad-zone__fallback-contact {
+  display: block;
+  color: var(--color-link);
+  font-size: 0.9rem;
+}
+
+/* --- Simulation flow (Curriculum -> Grade -> Subject -> Viewer) -------- */
+.simulation-flow {
+  padding-block: var(--space-7, 3rem);
+}
+.simulation-step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+.simulation-choice-card {
+  padding: var(--space-5);
+  text-align: center;
+  border-radius: var(--radius-md, 10px);
+}
+.simulation-choice-card--empty {
+  opacity: 0.6;
+}
+.simulation-viewer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  margin-top: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+}
+.simulation-viewer__frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* --- Subject page: Nepali Syllabus / NCERT sub-headings ---------------- */
+.subject-curriculum-group__subheading {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- PDF preview fullscreen button -------------------------------------- */
+.pdf-preview {
+  position: relative;
+}
+.pdf-preview iframe {
+  width: 100%;
+  min-height: 70vh;
+  border: 0;
+}
+.pdf-preview__fullscreen-btn {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+}
+.pdf-preview__fullscreen-btn .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--color-text);
+}
+.pdf-preview:fullscreen iframe {
+  min-height: 100vh;
+}
+
+/* =========================================================================
+   v3.7.1 LINE — Nav single-line fix, colorful/centered landing page,
+   logo-derived accent color usage, sticky footer ad bar, popup ad.
+   Loaded after components.css/hero-minimal.css so these can safely
+   extend those rules without !important.
+   ========================================================================= */
+
+/* --- Nav: keep every item on one line; shrink gracefully instead of
+   wrapping to a second row as more nav items are added. ------------- */
+.site-header__inner {
+  flex-wrap: nowrap;
+}
+.primary-nav {
+  min-width: 0; /* allow the flex child to actually shrink */
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  padding-block: 8px; /* room for the active-item underline (overflow-x:auto would clip it) */
+}
+.primary-nav::-webkit-scrollbar { display: none; }
+.primary-nav ul {
+  flex-wrap: nowrap;
+}
+.primary-nav a {
+  white-space: nowrap;
+}
+@media (max-width: 1280px) {
+  .primary-nav ul { gap: var(--space-3); }
+  .primary-nav a { font-size: 0.8125rem; }
+}
+@media (max-width: 1100px) {
+  .primary-nav ul { gap: var(--space-2); }
+  .primary-nav a { font-size: 0.75rem; }
+}
+
+/* --- Landing page: only the hero is center-aligned; every other
+   section keeps its original left-aligned layout. ------------------- */
+.hero-minimal__content {
+  text-align: center;
+  margin-inline: auto;
+}
+.hero-minimal__trust-bar,
+.hero-minimal__actions {
+  justify-content: center;
+}
+.hero-minimal--has-portrait .hero-minimal__content {
+  text-align: left; /* two-column portrait layout reads better left-aligned */
+}
+
+/* Accent-colored badges/labels on the front page — pulls the third
+   logo color (orange) into small recurring details rather than a
+   full section repaint, so it reads as "colorful" without fighting
+   the primary/secondary gradient already used on buttons + hero. */
+.is-front-page .grade-card__badge,
+.is-front-page .card-cta {
+  color: var(--wp-accent-color, var(--color-brand-500));
+}
+.is-front-page .grade-card,
+.is-front-page .simulation-choice-card {
+  border-top: 3px solid var(--wp-primary-color, var(--color-brand-500));
+}
+.is-front-page .grade-card:nth-child(3n+2),
+.is-front-page .simulation-choice-card:nth-child(3n+2) {
+  border-top-color: var(--wp-secondary-color, var(--color-brand-700));
+}
+.is-front-page .grade-card:nth-child(3n+3),
+.is-front-page .simulation-choice-card:nth-child(3n+3) {
+  border-top-color: var(--wp-accent-color, var(--color-brand-500));
+}
+
+/* --- Sticky footer ad bar (Advertisement -> Footer Strip zone) ----- */
+.footer-ad-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-header, 100);
+  background: var(--color-white);
+  border-top: 1px solid var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+}
+.footer-ad-bar .ad-zone { border: none; background: none; }
+.footer-ad-bar__close {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* --- Popup ad ------------------------------------------------------- */
+.popup-ad-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(16,14,11,0.55);
+  z-index: var(--z-modal-backdrop, 200);
+  align-items: center;
+  justify-content: center;
+}
+.popup-ad-backdrop.is-open { display: flex; }
+.popup-ad {
+  position: relative;
+  max-width: min(90vw, 480px);
+  background: var(--color-white);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+}
+.popup-ad__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--color-white);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* =========================================================================
+   v3.7.2 LINE — Vivid colorful hero background (logo palette), with
+   contrast-safe overrides for text/buttons/decor on top of it. Scoped
+   to :not(.hero-minimal--banner) so an admin-uploaded Hero Background
+   Image (Website Profile -> Hero) still gets its own overlay/behavior
+   unchanged.
+   ========================================================================= */
+.hero-minimal:not(.hero-minimal--banner) {
+  background: linear-gradient(135deg,
+    var(--wp-primary-color, var(--color-brand-500)) 0%,
+    var(--wp-secondary-color, var(--color-brand-700)) 55%,
+    var(--wp-accent-color, var(--color-brand-500)) 100%);
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__badge {
+  background: rgba(255,255,255,0.92);
+  color: var(--wp-primary-color, var(--color-brand-500));
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__heading,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__subheading,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__description,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__trust-item {
+  color: #fff;
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__trust-item .icon {
+  fill: #fff;
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__actions .btn-primary {
+  background: #fff;
+  color: var(--wp-primary-color, var(--color-brand-500));
+  border-color: #fff;
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__actions .btn-primary:hover {
+  background: rgba(255,255,255,0.88);
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__actions .btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.85);
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__actions .btn-secondary:hover {
+  background: rgba(255,255,255,0.15);
+}
+/* Decorative blobs/grid: white "shine" instead of colored-on-colored. */
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__blob--a,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__blob--b,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__blob--c,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__blob--d,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__blob--e {
+  background: rgba(255,255,255,0.28);
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px);
+}
+/* Motif icons: white glyphs at slightly higher opacity so they still
+   read against the colorful background instead of blending into it. */
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__motif-icon {
+  color: #fff;
+  opacity: 0.22;
+}
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__motif-icon .icon {
+  fill: #fff;
+}
+
+/* =========================================================================
+   v3.7.3 LINE — Full-viewport hero, cursive multi-color slogan,
+   "Guided by teachers" avatar row. All center-aligned within
+   .hero-minimal__content per the v3.7.2 line's centering scope.
+   ========================================================================= */
+
+/* Occupy the full desktop viewport height. Left off small screens —
+   forcing 100vh on a hero with this much stacked content (slogan +
+   description + two buttons + trust bar + teacher row) would push
+   everything else on the page far below the fold on a phone. */
+@media (min-width: 992px) {
+  .hero-minimal {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  .hero-minimal__inner {
+    width: 100%;
+  }
+}
+
+/* Slogan: cursive display font (Dancing Script, enqueued front-page-
+   only — see inc/enqueue-scripts.php), two lines, two colors, so it
+   reads as a designed wordmark rather than a plain page heading. */
+.hero-minimal__slogan {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  line-height: 1.25;
+  display: block;
+}
+.hero-minimal__slogan-line {
+  display: block;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+.hero-minimal__slogan-line--1 {
+  color: #fff;
+}
+.hero-minimal__slogan-line--2 {
+  /* Gradient text for a modern two-tone finish. v3.7.4 line: follows
+     the accent color, now green per the site's color revamp — a
+     lighter mint second stop keeps it a gradient rather than a flat
+     fill. */
+  background: linear-gradient(90deg, var(--wp-accent-color, #16a34a), #bbf7d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--wp-accent-color, #16a34a); /* fallback for browsers without background-clip:text */
+}
+.hero-minimal--banner .hero-minimal__slogan-line--1,
+.hero-minimal--banner .hero-minimal__slogan-line--2 {
+  /* Banner mode already has its own dark overlay + white-text
+     convention — keep the slogan legible there too, just without the
+     gradient fill (which assumes the vivid non-banner background). */
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  background: none;
+}
+
+/* "Guided by teachers..." + avatar row. */
+.hero-minimal__teachers {
+  margin-top: var(--space-6, 1.5rem);
+}
+.hero-minimal__teachers-label {
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+.hero-minimal__teachers-avatars {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-minimal__teacher-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(16,14,11,0.25);
+  margin-left: -0.6rem; /* overlapping "avatar stack" look */
+  background: var(--wp-secondary-color, var(--color-brand-700));
+}
+.hero-minimal__teacher-avatar:first-child {
+  margin-left: 0;
+}
+.hero-minimal__teacher-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-minimal__teacher-avatar-fallback {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.hero-minimal--banner .hero-minimal__teacher-avatar {
+  border-color: rgba(255,255,255,0.8);
+}
+
+/* =========================================================================
+   v3.7.5 LINE — Curriculum badge (Nepali Syllabus / CBSE-NCERT), shown
+   on every Grade/Subject/Video/PDF Note card and hero — see
+   eduplatform_render_curriculum_badge() in inc/template-tags.php.
+   ========================================================================= */
+.curriculum-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.2em 0.65em;
+  border-radius: 999px;
+  margin-bottom: var(--space-2, 0.5rem);
+}
+.curriculum-badge--nepali {
+  background: color-mix(in srgb, var(--wp-primary-color, var(--color-brand-500)) 15%, transparent);
+  color: var(--wp-primary-color, var(--color-brand-500));
+}
+.curriculum-badge--cbse {
+  background: color-mix(in srgb, var(--wp-accent-color, var(--color-brand-500)) 18%, transparent);
+  color: var(--wp-accent-color, var(--color-brand-500));
+}
+/* On the hero (white text on a colored gradient), give the badge its
+   own solid pill instead of the tinted-background version above,
+   which would be invisible against a similarly-colored background. */
+.hero-minimal__content .curriculum-badge,
+.subject-hero__content .curriculum-badge,
+.grade-hero__content .curriculum-badge {
+  background: rgba(255,255,255,0.9);
+}
+.hero-minimal__content .curriculum-badge--nepali,
+.subject-hero__content .curriculum-badge--nepali,
+.grade-hero__content .curriculum-badge--nepali {
+  color: var(--wp-primary-color, var(--color-brand-500));
+}
+.hero-minimal__content .curriculum-badge--cbse,
+.subject-hero__content .curriculum-badge--cbse,
+.grade-hero__content .curriculum-badge--cbse {
+  color: var(--wp-accent-color, var(--color-brand-500));
+}
+
+/* =========================================================================
+   v3.7.6 LINE — "Guided by teachers" green highlight, teacher hover
+   tooltip, beautified Book Free Consultation button.
+   ========================================================================= */
+
+.hero-minimal__teachers-label {
+  display: inline-block;
+}
+.hero-minimal__teachers-label-bg {
+  position: relative;
+  display: inline-block;
+  padding: 0.35em 0.9em;
+  border-radius: 10px;
+  color: #bbf7d0; /* light/mint green text */
+  font-weight: 500;
+}
+.hero-minimal__teachers-label-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 163, 74, 0.35); /* light green rectangle... */
+  filter: blur(6px);                    /* ...with a soft blurred edge */
+  border-radius: 10px;
+  z-index: -1;
+}
+.hero-minimal__teachers-label-bg strong {
+  color: #fff;
+}
+.hero-minimal--banner .hero-minimal__teachers-label-bg {
+  color: #16a34a;
+}
+.hero-minimal--banner .hero-minimal__teachers-label-bg::before {
+  background: rgba(187, 247, 208, 0.55);
+}
+
+/* Teacher avatar hover/focus tooltip — pure CSS, no JS, so it works
+   the same via keyboard focus as via mouse hover. */
+.hero-minimal__teacher-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.hero-minimal__teacher-avatar-wrap:focus-within,
+.hero-minimal__teacher-avatar-wrap:hover {
+  z-index: 5; /* lift above neighboring overlapped avatars */
+}
+.hero-minimal__teacher-avatar-wrap:focus-within .hero-minimal__teacher-avatar,
+.hero-minimal__teacher-avatar-wrap:hover .hero-minimal__teacher-avatar {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(16,14,11,0.3);
+}
+.hero-minimal__teacher-avatar {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.hero-minimal__teacher-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  background: #fff;
+  color: var(--color-text, #100e0b);
+  padding: 0.4em 0.75em 0.4em 0.4em;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(16,14,11,0.22);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.hero-minimal__teacher-avatar-wrap:focus-within .hero-minimal__teacher-tooltip,
+.hero-minimal__teacher-avatar-wrap:hover .hero-minimal__teacher-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.hero-minimal__teacher-tooltip-img {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.hero-minimal__teacher-tooltip-img.hero-minimal__teacher-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wp-secondary-color, var(--color-brand-700));
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+/* Book Free Consultation — beautified: icon, pill shape, subtle
+   hover lift, alongside the existing white-outline treatment for the
+   colorful hero (see the v3.7.2 line's .hero-minimal__actions .btn-secondary rule). */
+.hero-minimal__consultation-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  border-radius: 999px;
+  border-width: 2px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.hero-minimal__consultation-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(16,14,11,0.18);
+}
+.hero-minimal__consultation-btn-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   v3.7.7 line — Meet Your Teachers, curriculum tabs
+   ========================================================================= */
+.curriculum-tabs__header { margin-bottom: var(--space-5, 1.25rem); }
+.curriculum-tabs__kicker { margin: 0 0 0.35rem; font-weight: 400; font-size: var(--font-size-lg, 1.125rem); color: var(--color-text-muted); } /* v3.7.7 part 7: was a literal color */
+.curriculum-tabs__title { margin: 0; font-weight: 800; font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.15; }
+.curriculum-tabs__title-a { color: var(--color-text); } /* v3.7.7 part 7: was a literal color, invisible in Dark Mode */
+.curriculum-tabs__title-b { color: var(--wp-accent-color, #16a34a); } /* flat second color, not a gradient */
+.curriculum-tabs__bar { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.75rem; margin-bottom: var(--space-6, 1.5rem); scrollbar-width: thin; }
+.curriculum-tabs__tab {
+  flex: none; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.95rem;
+  padding: 0.6rem 1.25rem; border-radius: 999px; border: 0;
+  background: var(--color-gray-100, #f3f4f6); color: var(--color-gray-700, #374151);
+  transition: background .2s, color .2s;
+}
+.curriculum-tabs__tab:hover { background: var(--color-gray-200, #e5e7eb); }
+.curriculum-tabs__tab.is-active { background: var(--wp-accent-color, #16a34a); color: #fff; }
+.curriculum-tabs__tab:focus-visible { outline: 2px solid var(--wp-accent-color, #16a34a); outline-offset: 2px; }
+.curriculum-tabs [hidden] { display: none !important; }
+
+.teachers-showcase { overflow-x: clip; }
+.teachers-showcase__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.teachers-showcase__header h2 { font-weight: 800; font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+.teachers-showcase__accent { color: var(--wp-accent-color, #16a34a); }
+.teachers-showcase__all { font-weight: 600; color: inherit; text-decoration: none; white-space: nowrap; }
+.teachers-showcase__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.75rem; padding-right: 1.5rem; }
+.teacher-tile { position: relative; }
+.teacher-tile:hover, .teacher-tile:focus-within { z-index: 2; }
+.teacher-tile__link { position: relative; display: block; text-decoration: none; color: inherit; }
+.teacher-tile__photo {
+  position: relative; z-index: 1; display: block; aspect-ratio: 480 / 565; border-radius: 24px; overflow: hidden;
+  background: var(--wp-accent-color, #1c9a6c);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+.teacher-tile__img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.teacher-tile__monogram { display: flex; align-items: center; justify-content: center; height: 100%; font: 800 4rem var(--font-heading, inherit); color: rgba(255,255,255,.85); }
+.teacher-tile__tag {
+  position: absolute; top: 18%; left: calc(100% - 14px); z-index: 0;
+  display: flex; gap: 0.35rem; height: 230px; padding: 0.9rem 0.7rem 0.9rem 1.1rem;
+  background: #fff; border-radius: 0 18px 18px 0; box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  writing-mode: vertical-rl; transform: rotate(180deg) translateY(0);
+  opacity: 0; transform-origin: center; pointer-events: none;
+  transition: opacity .25s, left .25s;
+}
+.teacher-tile__name, .teacher-tile__subjects { display: block; max-block-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teacher-tile__name { font-weight: 800; font-size: 1rem; color: var(--color-gray-900, #111827); }
+.teacher-tile__first { color: var(--wp-accent-color, #16a34a); }
+.teacher-tile__subjects { font-size: 0.8rem; color: var(--color-gray-600, #4b5563); }
+.teacher-tile:hover .teacher-tile__tag,
+.teacher-tile:focus-within .teacher-tile__tag { opacity: 1; left: calc(100% - 4px); }
+@media (max-width: 1023px) { .teachers-showcase__grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; } }
+@media (max-width: 520px)  { .teachers-showcase__grid { grid-template-columns: 1fr; padding-right: 2.5rem; } }
+@media (hover: none) {
+  .teacher-tile__tag { opacity: 1; left: calc(100% - 4px); }
+}
+
+/* =========================================================================
+   v3.7.7 line — White/Dark mode background + beautified hero CTAs
+   Both modes' actual colors live in design-tokens.css (:root vs
+   [data-theme="dark"], both feeding --color-white/--color-bg). This
+   file only ever reads that token, never a literal hex, so it doesn't
+   care which mode is active.
+   ========================================================================= */
+body, .site-header { background: var(--color-bg); }
+.card { background: #fff; } /* cards stay pure white in both modes so they lift off the page */
+
+/* Enroll Now — glowing pill with a light sweep and a nudging arrow. */
+.hero-minimal .hero-minimal__actions .hero-minimal__enroll-btn,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__actions .hero-minimal__enroll-btn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 0.6em;
+  border-radius: 999px; padding-inline: 2rem; font-weight: 700; letter-spacing: 0.01em;
+  background: linear-gradient(180deg, #ffffff, #f7fdf9);
+  color: var(--wp-primary-color, var(--color-brand-500)); border: 0;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.20), 0 0 0 5px rgba(255,255,255,0.18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hero-minimal .hero-minimal__actions .hero-minimal__enroll-btn::before {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.85) 50%, transparent 70%);
+  transition: transform .6s ease; pointer-events: none;
+}
+.hero-minimal .hero-minimal__actions .hero-minimal__enroll-btn::after {
+  content: "\2192"; font-size: 1.15em; transition: transform .2s ease;
+}
+.hero-minimal .hero-minimal__actions .hero-minimal__enroll-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.26), 0 0 0 7px rgba(255,255,255,0.22);
+}
+.hero-minimal .hero-minimal__actions .hero-minimal__enroll-btn:hover::before { transform: translateX(120%); }
+.hero-minimal .hero-minimal__actions .hero-minimal__enroll-btn:hover::after { transform: translateX(4px); }
+
+/* Book Free Consultation — frosted glass (blur) pill. */
+.hero-minimal .hero-minimal__actions .hero-minimal__consultation-btn,
+.hero-minimal:not(.hero-minimal--banner) .hero-minimal__actions .hero-minimal__consultation-btn {
+  padding-inline: 1.75rem; font-weight: 700; color: #fff;
+  background: rgba(255,255,255,0.16);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border: 1.5px solid rgba(255,255,255,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.14);
+}
+.hero-minimal .hero-minimal__actions .hero-minimal__consultation-btn:hover {
+  background: rgba(255,255,255,0.28); transform: translateY(-3px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 14px 30px rgba(0,0,0,0.22);
+}
+.hero-minimal__enroll-btn:focus-visible, .hero-minimal__consultation-btn:focus-visible {
+  outline: 3px solid #fff; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-minimal__enroll-btn, .hero-minimal__enroll-btn::before, .hero-minimal__enroll-btn::after,
+  .hero-minimal__consultation-btn { transition: none; }
+}
+
+/* =========================================================================
+   v3.7.7 line, part 2 — sitewide bg safety net, Our Sponsors marquee,
+   compact Latest Videos/PDF Notes cards, teacher slider arrows,
+   redesigned "by the Numbers" stat card.
+   ========================================================================= */
+
+/* ---- sitewide background: explicit safety net on every structural
+   wrapper, on top of the --color-bg token in design-tokens.css, so
+   nothing between <body> and a card can show a stray background.
+   Reads the same token as everywhere else, so it correctly follows
+   whichever mode (White/Dark) is active — never a literal hex. ---- */
+html, body, #page, .site, .site-content, .site-main {
+  background-color: var(--color-bg) !important;
+}
+
+/* ---- Our Sponsors ---- */
+.sponsors-section { padding-block: var(--space-8); }
+.sponsors-section__tagline {
+  text-align: center; margin: 0 0 0.35rem; font-size: var(--font-size-lg, 1.05rem);
+  font-weight: 600; color: var(--wp-primary-color, var(--color-brand-600));
+}
+/* ---- Landing page: header merges into the hero instead of sitting
+   in its own separate bar (v3.7.7 part 8). Header stays position:
+   sticky and in-flow (unchanged) — the hero is pulled up underneath
+   it with a negative top margin equal to the header's height, then
+   padded back down by the same amount so its own content still clears
+   the nav. Because the header's background goes transparent here, and
+   the DEFAULT (non-banner) hero already shares the exact same
+   --color-bg/--color-text tokens the header uses, no separate color
+   copy is needed for that case — they're already identical by
+   construction. Only the banner (uploaded photo) variant needs its
+   own override, since that hero is dark with white text; see
+   body.has-hero-banner below. Every other page keeps the normal solid
+   sticky header — this only applies on the front page. ---- */
+:root { --eduplatform-header-h: 4.5rem; }
+body.home .site-header {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+body.home .hero-minimal {
+  margin-top: calc(-1 * var(--eduplatform-header-h));
+  padding-top: calc(var(--eduplatform-header-h) + var(--space-9));
+}
+body.home.has-hero-banner .hero-minimal--banner {
+  padding-top: calc(var(--eduplatform-header-h) + var(--space-10));
+}
+/* Banner (photo) hero: dark scrim behind it already, so the merged
+   nav needs to read as light text, matching .hero-minimal--banner's
+   own heading/description treatment a few rules up in hero-minimal.css. */
+body.has-hero-banner .site-header .primary-nav a,
+body.has-hero-banner .site-header .site-branding__title,
+body.has-hero-banner .site-header .header-account-link,
+body.has-hero-banner .site-header .header-search-toggle,
+body.has-hero-banner .site-header .mobile-nav-toggle {
+  color: #ffffff; /* real white: --color-white turns dark green in Dark Mode */
+}
+body.has-hero-banner .site-header .primary-nav .current-menu-item > a {
+  color: #ffffff;
+}
+body.has-hero-banner .site-header .primary-nav > ul > li > a::after {
+  background: #ffffff;
+}
+
+/* Nav links (Home, Subjects, ...) in solid white wherever the header is
+   dark: Dark Mode (header bg is dark green but links were near-black
+   gray-700) and the photo-banner hero. */
+[data-theme="dark"] .site-header .primary-nav a,
+[data-theme="dark"] .site-header .site-branding__title,
+[data-theme="dark"] .site-header .header-account-link,
+[data-theme="dark"] .site-header .header-search-toggle,
+[data-theme="dark"] .site-header .mobile-nav-toggle,
+[data-theme="dark"] .mobile-nav a {
+  color: #ffffff;
+}
+body.has-hero-banner .site-header .theme-toggle__track { background: rgba(255,255,255,0.25); }
+body.has-hero-banner .site-header .mobile-nav-toggle svg,
+body.has-hero-banner .site-header .header-account-link svg { fill: currentColor; }
+@media (max-width: 767px) {
+  :root { --eduplatform-header-h: 4rem; }
+}
+
+.sponsors-section__title {
+  text-align: center; margin: 0 0 var(--space-6); font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2rem); color: var(--color-text); /* v3.7.7 part 7: was raw gray-900 */
+}
+.sponsors-track__viewport {
+  overflow: hidden; position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.sponsors-track {
+  display: flex; align-items: center; gap: clamp(2.5rem, 6vw, 4.5rem);
+  width: max-content; padding-block: var(--space-4);
+  animation: eduplatform-sponsors-scroll 32s linear infinite;
+}
+.sponsors-track__viewport:hover .sponsors-track,
+.sponsors-track__viewport:focus-within .sponsors-track { animation-play-state: paused; }
+.sponsors-track__item { flex: none; display: flex; align-items: center; height: 56px; }
+.sponsors-track__item a { display: flex; align-items: center; height: 100%; }
+.sponsors-track__logo {
+  max-height: 100%; max-width: 160px; width: auto; height: auto; object-fit: contain;
+  filter: grayscale(1) opacity(0.55); transition: filter .2s ease;
+}
+.sponsors-track__item:hover .sponsors-track__logo,
+.sponsors-track__item a:focus-visible .sponsors-track__logo { filter: grayscale(0) opacity(1); }
+.sponsors-track__wordmark { font-weight: 700; font-size: 1.1rem; color: var(--color-text-muted); white-space: nowrap; } /* v3.7.7 part 7: was raw gray-500, this text sits directly on the page background */
+@keyframes eduplatform-sponsors-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); } /* the track is the logo list rendered twice, so -50% is exactly one full loop */
+}
+@media (prefers-reduced-motion: reduce) { .sponsors-track { animation: none; overflow-x: auto; } }
+
+/* ---- Latest Videos / Latest PDF Notes: kicker + two-tone title ---- */
+.latest-content-section__header { align-items: flex-end; gap: var(--space-4); flex-wrap: wrap; }
+.latest-content-section__kicker { margin: 0 0 0.25rem; font-weight: 400; font-size: var(--font-size-lg, 1.05rem); color: var(--color-text-muted); } /* v3.7.7 part 7: was raw gray-600 */
+.latest-content-section__header h2 { margin: 0; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--color-text); } /* v3.7.7 part 7: was raw gray-900 */
+.latest-content-section__accent { color: var(--wp-accent-color, var(--color-brand-600)); }
+
+/* ---- compact card variant: smaller media + tighter type + small meta icons ---- */
+.latest-content-section--compact .card-media,
+.latest-content-section--compact .card-media--fallback { aspect-ratio: 16 / 10; }
+.latest-content-section--compact .card-media--fallback .icon { width: 28px; height: 28px; }
+.latest-content-section--compact .card-body { padding: var(--space-4); gap: var(--space-2); }
+.latest-content-section--compact .card-title { font-size: var(--font-size-base, 1rem); line-height: 1.35; }
+.latest-content-section--compact .video-card__meta { gap: var(--space-1); }
+.latest-content-section--compact .video-card__meta span {
+  display: inline-flex; align-items: center; gap: 0.3em;
+  font-size: 0.72rem; padding: 2px var(--space-2);
+}
+.latest-content-section--compact .video-card__meta .icon-sm { width: 13px; height: 13px; flex: none; opacity: 0.75; }
+.latest-content-section--compact .card-cta { font-size: 0.85rem; }
+
+/* ---- Meet Your Teachers: right-arrow slider ---- */
+.teachers-showcase__viewport { overflow: hidden; }
+.teachers-showcase__grid[data-teacher-track] {
+  display: flex; gap: 2.75rem; overflow-x: auto; scroll-snap-type: x proximity;
+  scroll-behavior: smooth; scrollbar-width: none; padding-right: 1.5rem;
+}
+.teachers-showcase__grid[data-teacher-track]::-webkit-scrollbar { display: none; }
+.teachers-showcase__grid[data-teacher-track] .teacher-tile { flex: 0 0 clamp(160px, 22vw, 220px); scroll-snap-align: start; }
+.teachers-showcase__nav {
+  position: absolute; top: 50%; right: -14px; transform: translateY(-50%);
+  z-index: 3; display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  background: #fff; color: var(--wp-accent-color, var(--color-brand-600));
+  box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.teachers-showcase__nav:hover { transform: translateY(-50%) scale(1.08); box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
+.teachers-showcase__nav:focus-visible { outline: 3px solid var(--wp-accent-color, var(--color-brand-600)); outline-offset: 2px; }
+.teachers-showcase__nav--prev { right: auto; left: -14px; }
+.teachers-showcase__nav-icon { width: 22px; height: 22px; }
+.teachers-showcase__nav-icon--prev { transform: rotate(180deg); }
+.teachers-showcase { position: relative; }
+.teachers-showcase .container { position: relative; }
+@media (max-width: 640px) {
+  .teachers-showcase__nav { width: 40px; height: 40px; }
+  .teachers-showcase__nav--next { right: 4px; }
+  .teachers-showcase__nav--prev { left: 4px; }
+}
+
+/* ---- EduPlatform by the Numbers: icon-tile card w/ dividers ---- */
+.stats-card {
+  display: flex; align-items: stretch; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--space-6); background: var(--color-gray-50, #eef8f2);
+  border-radius: var(--radius-lg, 16px); padding: var(--space-6) var(--space-7, 2rem);
+}
+.stats-card .stat-item { flex: 1 1 200px; display: flex; align-items: center; gap: var(--space-3); border: 0; padding: 0; text-align: left; }
+.stats-card__divider { display: none; }
+@media (min-width: 900px) {
+  .stats-card__divider { display: block; flex: none; width: 1px; align-self: center; height: 44px; background: var(--color-border, #d8ded9); }
+}
+.stat-item__icon {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--radius-md, 10px);
+  background: var(--wp-accent-color, var(--color-brand-600)); color: #fff;
+}
+.stat-item__icon .icon { width: 22px; height: 22px; }
+.stat-item__text { display: flex; flex-direction: column; }
+.stat-item__count-row { display: flex; align-items: baseline; gap: 1px; }
+.stats-card .stat-item__count { display: inline; font-size: var(--font-size-xl, 1.4rem); }
+.stats-card .stat-item__plus { font-size: var(--font-size-xl, 1.4rem); font-weight: var(--font-weight-bold); color: var(--color-text); } /* v3.7.7 part 7: was raw gray-900 */
+.stats-card .stat-item__label { margin-top: 0; font-size: var(--font-size-sm); }
+
+/* ---- TenSets Solution: final "all subjects" step ---- */
+.tensets-subject-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4); margin-top: var(--space-5);
+}
+.tensets-subject-card {
+  padding: var(--space-5); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3);
+  border-radius: var(--radius-md, 10px);
+}
+.tensets-subject-card__btn { display: inline-flex; align-items: center; gap: 0.5em; }
+.tensets-subject-card__btn .icon-sm { width: 14px; height: 14px; }
+.tensets-subject-card__soon { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+/* ---- White Mode / Dark Mode toggle switch (header.php, .header-actions
+   and .mobile-nav__actions) ---- */
+.theme-toggle { flex: none; border: 0; background: transparent; padding: 0; cursor: pointer; line-height: 0; }
+.theme-toggle__track {
+  position: relative; display: flex; align-items: center; width: 52px; height: 28px;
+  border-radius: 999px; padding: 3px; background: var(--color-gray-200);
+  transition: background .25s ease;
+}
+.theme-toggle[aria-pressed="true"] .theme-toggle__track { background: var(--color-gray-800); }
+.theme-toggle__thumb {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform .25s ease;
+}
+.theme-toggle[aria-pressed="true"] .theme-toggle__thumb { transform: translateX(24px); }
+.theme-toggle__icon { position: absolute; width: 14px; height: 14px; transition: opacity .2s ease, transform .2s ease; }
+.theme-toggle__icon--sun { color: #f5a623; opacity: 1; transform: scale(1); }
+.theme-toggle__icon--moon { color: var(--color-gray-700); opacity: 0; transform: scale(0.5); }
+.theme-toggle[aria-pressed="true"] .theme-toggle__icon--sun { opacity: 0; transform: scale(0.5); }
+.theme-toggle[aria-pressed="true"] .theme-toggle__icon--moon { opacity: 1; transform: scale(1); }
+.theme-toggle:focus-visible .theme-toggle__track { outline: 2px solid var(--wp-accent-color, var(--color-brand-600)); outline-offset: 2px; }
+.mobile-nav__actions .theme-toggle { align-self: flex-start; margin-bottom: var(--space-3); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__track, .theme-toggle__thumb, .theme-toggle__icon { transition: none; }
+}
+
+/* ---- Navbar: white on the landing page only; dark on every other page ----
+   Other pages: normal dark link color; the active (clicked) item is shown
+   in the Website Profile gradient and gets a gradient underline.
+   Landing page: all links white, active underline white. */
+.site-header .primary-nav > ul > li > a::after {
+  background: linear-gradient(90deg, var(--wp-gradient-start, var(--color-brand-500)), var(--wp-gradient-end, var(--color-brand-600)));
+  height: 3px;
+  bottom: -4px;
+  border-radius: 2px;
+}
+/* Active page: underline always visible (hover still slides it in on others). */
+.site-header .primary-nav > ul > li.current-menu-item > a::after,
+.site-header .primary-nav > ul > li.current_page_item > a::after,
+.site-header .primary-nav > ul > li.current-menu-ancestor > a::after,
+.site-header .primary-nav > ul > li.current-page-ancestor > a::after,
+.site-header .primary-nav > ul > li.current-menu-parent > a::after {
+  right: 0;
+}
+/* Landing page (showcase): white. */
+body.home .site-header .primary-nav a,
+body.home .site-header .primary-nav .current-menu-item > a,
+body.home .site-header .primary-nav .current_page_item > a {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  background-image: none;
+}
+body.home .site-header .primary-nav > ul > li > a::after {
+  background: #ffffff;
+}

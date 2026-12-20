@@ -1,0 +1,14 @@
+/* Block editor preview styles — mirrors assets/css/base.css typography
+   so content authors see a WYSIWYG-accurate preview while writing. */
+@import url("design-tokens.css");
+
+.editor-styles-wrapper {
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+.editor-styles-wrapper h1 { font-size: var(--font-size-3xl); }
+.editor-styles-wrapper h2 { font-size: var(--font-size-2xl); }
+.editor-styles-wrapper h3 { font-size: var(--font-size-xl); }
+.editor-styles-wrapper a { color: var(--color-link); }

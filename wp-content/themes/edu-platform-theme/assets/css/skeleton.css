@@ -1,0 +1,98 @@
+/* =========================================================================
+   MODULE 12F — SKELETON LOADING SYSTEM
+   Loads after components.css and media-system.css so it can extend
+   their selectors without !important (same pattern media-system.css
+   itself used against components.css in Module 12E).
+
+   Two things live in this file:
+
+   1. A LIVE improvement applied to every existing image placeholder
+      container in the theme (.card-media, .aspect-video, .aspect-square,
+      hero media wrappers, teacher/dashboard avatars). These already had
+      a flat --color-gray-100 background reserving space before/instead
+      of an image (Module 12A/12E). That flat background now shimmers
+      for as long as it's visible — i.e. for the real, if brief, window
+      before a lazy-loaded image paints over it — instead of sitting
+      static. No markup changed anywhere; this is a background-only
+      override of selectors those modules already used.
+
+   2. A REUSABLE `.skeleton` utility (block/text/circle) for any future
+      module that adds AJAX-driven content (e.g. filtered video/PDF
+      results, a paginated dashboard widget). EduPlatform's archives and
+      dashboard currently render everything server-side on full page
+      load — there is no live AJAX interaction anywhere in the theme
+      today, per this module's own "no new features/architecture"
+      constraint — so group 2 has no call site yet. It's shipped now,
+      documented, and ready so that a future module doesn't have to
+      invent a skeleton pattern from scratch or improvise one that
+      doesn't match this design system.
+   ========================================================================= */
+
+@keyframes eduplatform-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---------- 1. Live: media-placeholder shimmer ----------
+   Same visual weight as the gray-100 background it replaces, so a
+   page with images that load instantly looks identical to before —
+   the shimmer is only visible during the actual loading window. */
+.card-media,
+.aspect-video,
+.aspect-square,
+.grade-hero__media,
+.subject-hero__media,
+.teacher-hero__media,
+.history-card__thumb {
+  background: linear-gradient(
+    100deg,
+    var(--color-gray-100) 30%,
+    var(--color-gray-50) 50%,
+    var(--color-gray-100) 70%
+  );
+  background-size: 200% 100%;
+  animation: eduplatform-shimmer 1.6s ease-in-out infinite;
+}
+/* Once a real <img> is inside and has painted, the shimmer sits
+   behind it and is invisible — no JS "loaded" class needed. A card
+   that resolves to the existing text/icon fallback (no image at all)
+   keeps shimmering, which would be misleading, so fallback states
+   opt back out explicitly. */
+.card-media--fallback {
+  animation: none;
+  background: var(--color-gray-100);
+}
+
+/* ---------- 2. Reusable utility (no current call site — see file
+   header). Kept deliberately simple: three shapes, one shimmer. */
+.skeleton {
+  display: block;
+  background: linear-gradient(
+    100deg,
+    var(--color-gray-100) 30%,
+    var(--color-gray-50) 50%,
+    var(--color-gray-100) 70%
+  );
+  background-size: 200% 100%;
+  animation: eduplatform-shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+.skeleton-text {
+  height: 0.9em;
+  margin-bottom: var(--space-2);
+}
+.skeleton-text:last-child { margin-bottom: 0; width: 70%; }
+.skeleton-circle { border-radius: var(--radius-full); }
+.skeleton-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.skeleton-card .card-media { animation: none; } /* the outer .skeleton-card already shimmers as one card-shaped block */
+
+/* Respect reduced motion: base.css's global rule already zeroes every
+   animation-duration to 0.01ms, which for a background-position
+   keyframe just means it holds at its start frame — a static, slightly
+   uneven gray rather than a moving shimmer. That reads as an inert
+   placeholder rather than motion, which is the correct outcome here,
+   so no separate override is needed in this file. */
