@@ -1,0 +1,162 @@
+.mgw-pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.mgw-pdf-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mgw-pdf-modal__dialog {
+  width: 100%;
+  max-width: 1120px;
+  height: 92vh;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+}
+
+[data-theme="dark"] .mgw-pdf-modal__dialog {
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.mgw-pdf-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  flex-shrink: 0;
+}
+
+.mgw-pdf-modal__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mgw-pdf-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mgw-pdf-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mgw-pdf-modal__btn:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: #2563eb;
+}
+
+.mgw-pdf-modal__btn--primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.mgw-pdf-modal__btn--primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.mgw-pdf-modal__close {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.mgw-pdf-modal__body {
+  position: relative;
+  flex: 1 1 auto;
+  background: #f1f5f9;
+  min-height: 0;
+}
+
+[data-theme="dark"] .mgw-pdf-modal__body {
+  background: #020617;
+}
+
+.mgw-pdf-modal__frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.mgw-pdf-modal__empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+body.mgw-pdf-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .mgw-pdf-modal {
+    padding: 0;
+  }
+  .mgw-pdf-modal__dialog {
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  .mgw-pdf-modal__header {
+    padding: 10px 12px;
+  }
+  .mgw-pdf-modal__title {
+    font-size: 0.9rem;
+  }
+  .mgw-pdf-modal__btn--label {
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}
