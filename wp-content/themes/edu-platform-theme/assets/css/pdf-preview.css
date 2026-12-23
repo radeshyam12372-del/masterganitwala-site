@@ -112,6 +112,18 @@
   border-color: #1d4ed8;
 }
 
+.mgw-pdf-modal__btn--locked {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.mgw-pdf-modal__btn--locked:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
 .mgw-pdf-modal__close {
   width: 34px;
   height: 34px;

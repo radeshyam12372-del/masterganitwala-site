@@ -147,7 +147,7 @@
             '<span class="mgw-pdf-modal__meta" data-mgw-pdf-meta></span>' +
             '<button type="button" class="mgw-pdf-modal__btn" data-mgw-pdf-zoom-out aria-label="Zoom out">&minus;</button>' +
             '<button type="button" class="mgw-pdf-modal__btn" data-mgw-pdf-zoom-in aria-label="Zoom in">+</button>' +
-            '<a class="mgw-pdf-modal__btn mgw-pdf-modal__btn--primary mgw-pdf-modal__btn--label" data-mgw-pdf-download href="#" download>Download</a>' +
+            '<span class="mgw-pdf-modal__btn mgw-pdf-modal__btn--locked mgw-pdf-modal__btn--label" data-mgw-pdf-download title="PDF download is temporarily locked">&#128274; Download Locked</span>' +
             '<button type="button" class="mgw-pdf-modal__btn mgw-pdf-modal__close" data-mgw-pdf-close aria-label="Close preview">&times;</button>' +
           '</div>' +
         '</div>' +
@@ -177,9 +177,16 @@
       }
     });
 
+    modal.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && modal.classList.contains('is-open')) {
         closeModal();
+      }
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P') && modal.classList.contains('is-open')) {
+        e.preventDefault();
       }
     });
 
@@ -201,8 +208,6 @@
     document.body.classList.add('mgw-pdf-modal-open');
 
     if (url) {
-      downloadEl.href = url;
-      downloadEl.setAttribute('download', fileNameFromUrl(url));
       downloadEl.style.display = 'inline-flex';
       renderPdfInto(bodyEl, url, activeZoom, function (m) { metaEl.textContent = m; });
     } else {
@@ -238,6 +243,13 @@
 
   // Intercept Preview / PDF clicks globally so users always stay on the same page
   document.addEventListener('click', function (e) {
+    var lockedBtn = e.target.closest('[data-download-locked]');
+    if (lockedBtn) {
+      e.preventDefault();
+      alert('PDF download is temporarily locked. Please use "Preview" to read online.');
+      return;
+    }
+
     var link = e.target.closest('a, button');
     if (!link) return;
 
